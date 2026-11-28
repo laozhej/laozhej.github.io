@@ -1,6 +1,6 @@
 ---
 // Sakura Archive's About page: the owner's own file in the archive. It opens with the owner's card taped onto the page
-// on the left and a manga page drawn in code on the right (the owner's layout, 2026-11-28), then binder tabs into five
+// on the left and a frameless Ema character portrait on the right (updated 2026-11-29 at owner's request), then binder tabs into five
 // chapters, each laid out for what it holds: a wall of polaroids for the characters, a strip of taped posters for the
 // anime, admission tickets for the games, a tray of tools beside a pinned memo for what is happening now.
 // Everything shown comes from the shared profile data; only the art, the paper and the tones live here.
@@ -13,7 +13,6 @@ import { keepTails } from "@/core/i18n/wrap.mjs";
 import { site } from "@/lib/site";
 import PageLayout from "../layouts/EmaLayout.astro";
 import EmaAvatar from "../components/EmaAvatar.astro";
-import AboutManga from "../components/AboutManga.astro";
 import "../styles/shelf.css";
 import "../styles/about.css";
 
@@ -71,9 +70,8 @@ const WALL = 12;
           <ul>{profileStatus.map((item) => <li><Icon name="tabler:pin" size={16} aria-hidden="true" /><span>{keepTails(item)}</span></li>)}</ul>
         </div>
       </div>
-      <figure class="about-manga" aria-hidden="true">
-        <span class="about-manga-tape"></span>
-        <AboutManga />
+      <figure class="about-portrait" aria-hidden="true">
+        <img class="about-portrait-img" src="/themes/ema/assets/about-portrait.webp" alt="" width="705" height="1200" decoding="async" fetchpriority="high" />
       </figure>
     </section>
 

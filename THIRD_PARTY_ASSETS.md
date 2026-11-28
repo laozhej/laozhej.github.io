@@ -22,6 +22,10 @@
 
 樱色档案的站主头像取自画师游亜于 2025-10-24 发布的《わんこエマちゃん》。按站主于 2026-11-27 在附件里圈出的范围裁切无标注的原图，缩小并转为圆形 WebP。2026-11-28 按站主要求把原图中的方格背景改为纯白，保留人物的白色描边和手写字。公开使用授权待核实。[Pixiv 原作](https://www.pixiv.net/artworks/136654991) · [裁切坐标与文件校验](public/themes/ema/ASSETS.json)
 
+### 个人页立绘
+
+2026-11-29，按站主要求，樱色档案关于页（个人页）首屏右侧以画师 Mery（Pixiv 用户 `24907809`）于 2026-11-17 发布的《사쿠라바 에마》（`p0`，经核对 Pixiv 元数据 `aiType=1` 为非生成式 AI 作品，与站主上传图逐像素一致）替换原代码绘制的线稿分镜格。处理仅包含确定性外边缘泛洪去白底、1px 白边去杂色与 WebP 编码（`public/themes/ema/assets/about-portrait.webp`），未使用生成式 AI。原作品版权归画师 Mery 与原角色权利人 Acacia 所有，**公开网站使用授权待核实**。[Pixiv 原作](https://www.pixiv.net/artworks/152171335) · [文件校验](public/themes/ema/ASSETS.json)
+
 ### 首页漫画分镜与胶囊区背景
 
 2026-11-28，按站主要求，樱色档案首页舞台背景分镜（`public/themes/ema/storyboard/panel-01-*.webp` 至 `panel-10-*.webp`）与首页胶囊下落区背景（`signal-backdrop-ema.webp`）采用站主提供的 8 件 Pixiv 人类绘制同人漫画与插画（经逐一核对 Pixiv 元数据均为非生成式 AI 作品）。仅进行矩形分镜裁切、白底展平、等比例 Lanczos3 缩放与 WebP 编码，未使用生成式 AI；浅深色融纸色调由页面样式控制。原作品版权归各自画师与原角色权利人所有，**公开网站使用授权待核实**。详细裁切坐标、原始与输出 SHA-256 见 [艾玛主题素材清单](public/themes/ema/ASSETS.json)：

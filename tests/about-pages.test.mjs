@@ -60,12 +60,11 @@ test("Arknights' About page uses the supplied portrait as its decorative dossier
   assert.doesNotMatch(page, /<img[^>]+(logo|rhodes|prts)/i);
 });
 
-test("Ema's About page keeps to one family of sakura tones and draws its manga page in code", () => {
+test("Ema's About page keeps to one family of sakura tones and renders the frameless Ema portrait beside the profile card", () => {
   const page = read("src/themes/ema/pages/AboutPage.astro");
   assert.doesNotMatch(page, /tone-(blue|green|yellow|lavender|orange|slate)/, "the owner asked that the colours stay with the pink (2026-11-28)");
   const css = read("src/themes/ema/styles/about.css");
   for (const tone of ["blush", "rose", "petal", "cream"]) assert.match(css, new RegExp(`\\.ema-about \\.sk-${tone} \\{--fill:`), tone);
-  const manga = read("src/themes/ema/components/AboutManga.astro");
-  assert.doesNotMatch(manga, /<img|href=|url\(http/, "no pictures from anywhere: the page is drawn here");
-  assert.match(page, /<figure class="about-manga" aria-hidden="true">/);
+  assert.match(page, /<figure class="about-portrait" aria-hidden="true">/);
+  assert.match(page, /<img class="about-portrait-img" src="\/themes\/ema\/assets\/about-portrait\.webp" alt="" /);
 });

@@ -620,6 +620,108 @@
       "sha256": "f024874ea641d3a6442a853ffa0f3b24ad139f6c18fca88f3246e96e7fa6f6e9",
       "bytes": 167288,
       "verified_on": "2026-11-29"
+    },
+    {
+      "id": "chapter-plate-01",
+      "title": "Sakura Archive homepage chapter plate 01 (Journal)",
+      "file": "plates/chapter-01-journal.webp",
+      "placement": "home-chapter-plate",
+      "chapter_key": "journal",
+      "source_status": "Unconfirmed. Supplied by the site owner as local file 001.jpg on 2026-11-29; original publication URL, creator attribution and non-AI provenance have not been independently verified.",
+      "permission_status": "Permission for public website use is unconfirmed. Supplied by the site owner on 2026-11-29.",
+      "original_dimensions": [
+        816,
+        1200
+      ],
+      "original_sha256": "1670ea3f5af6285d3ea054081947e5b3ec20fb8193f727af70c753aaecb9dcbb",
+      "dimensions": [
+        816,
+        1200
+      ],
+      "has_alpha": false,
+      "format": "image/webp",
+      "processing": "Proportional WebP encoding at original dimensions (816x1200, sharp webp quality 88, effort 6). No generative AI.",
+      "generative_ai_used": false,
+      "sha256": "75959d5f5763e6babaa14d414235e449378832dfe86a5617e5458577faa30354",
+      "bytes": 201764,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "id": "chapter-plate-02",
+      "title": "Sakura Archive homepage chapter plate 02 (Works)",
+      "file": "plates/chapter-02-works.webp",
+      "placement": "home-chapter-plate",
+      "chapter_key": "works",
+      "source_status": "Unconfirmed. Supplied by the site owner as local file 002.jpg on 2026-11-29; original publication URL, creator attribution and non-AI provenance have not been independently verified.",
+      "permission_status": "Permission for public website use is unconfirmed. Supplied by the site owner on 2026-11-29.",
+      "original_dimensions": [
+        837,
+        1200
+      ],
+      "original_sha256": "b328a6d287deb3246e05344d5c839aca9d8cff25b6af80c86c56788857aaed3e",
+      "dimensions": [
+        837,
+        1200
+      ],
+      "has_alpha": false,
+      "format": "image/webp",
+      "processing": "Proportional WebP encoding at original dimensions (837x1200, sharp webp quality 88, effort 6). No generative AI.",
+      "generative_ai_used": false,
+      "sha256": "35c9bcbfe2f75e20d8fadb5d38b42be1e62a90a8ae75263c279a55682f6b75d2",
+      "bytes": 138402,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "id": "chapter-plate-03",
+      "title": "Sakura Archive homepage chapter plate 03 (Collection)",
+      "file": "plates/chapter-03-collection.webp",
+      "placement": "home-chapter-plate",
+      "chapter_key": "games",
+      "attribution": "Visible signature on image: X: @imT0nyS / Pixiv.Bili: T0nyS (unverified).",
+      "source_status": "Unconfirmed. Supplied by the site owner as local file 003.jpg on 2026-11-29; original publication URL and non-AI provenance have not been independently verified.",
+      "permission_status": "Permission for public website use is unconfirmed. Supplied by the site owner on 2026-11-29.",
+      "original_dimensions": [
+        849,
+        1200
+      ],
+      "original_sha256": "8fa7e9accf8ad92ec5a33667778b4dfc248bb9c38a33c4602c6ea97f3866d721",
+      "dimensions": [
+        849,
+        1200
+      ],
+      "has_alpha": false,
+      "format": "image/webp",
+      "processing": "Proportional WebP encoding at original dimensions (849x1200, sharp webp quality 88, effort 6). No generative AI.",
+      "generative_ai_used": false,
+      "sha256": "d57bbb493b21ad6d911fcd03816d00f79c03e714db498327fc168e823b706cb5",
+      "bytes": 179652,
+      "verified_on": "2026-11-29"
+    },
+    {
+      "id": "chapter-plate-04",
+      "title": "Sakura Archive homepage chapter plate 04 (Profile)",
+      "file": "plates/chapter-04-profile.webp",
+      "placement": "home-chapter-plate",
+      "chapter_key": "about",
+      "attribution": "Visible signature on image: X: imT0nyS / Pixiv.Bili: T0nyS (unverified).",
+      "source_status": "Unconfirmed. Supplied by the site owner as local file 004.jpg on 2026-11-29; original publication URL and non-AI provenance have not been independently verified.",
+      "permission_status": "Permission for public website use is unconfirmed. Supplied by the site owner on 2026-11-29.",
+      "original_dimensions": [
+        436,
+        1200
+      ],
+      "original_sha256": "85eff6b1338bcc2c7911055e52213a79ed34b5ec6de2b5f30ea99c7763f3d431",
+      "dimensions": [
+        436,
+        1200
+      ],
+      "has_alpha": false,
+      "format": "image/webp",
+      "processing": "Proportional WebP encoding at original dimensions (436x1200, sharp webp quality 88, effort 6). No generative AI.",
+      "generative_ai_used": false,
+      "sha256": "13c9f54e88dcfcbf4fa40bd5d886eff8d78283a4b786584292d89e7833a36ed7",
+      "bytes": 128386,
+      "verified_on": "2026-11-29"
     }
   ]
 }

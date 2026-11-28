@@ -27,8 +27,7 @@ import "../styles/stage.css";
 
 const { locale, t, formatDate, categoryLabel } = getI18n(Astro.url.pathname);
 const href = (path: string) => getThemePath("ema", path, locale);
-const { profileIdentity, profileTech, favoriteGames, collection, gameShelf, animeFavorites, xpFavorites, projectEntries, projectTechLines } = getSiteContent(locale);
-const project = projectEntries[0];
+const { profileIdentity, profileTech, favoriteGames, gameShelf, animeFavorites, xpFavorites, projectTechLines } = getSiteContent(locale);
 const posts = (await getPublishedPosts(locale)).slice(0, 3);
 const sakuraNotesEnabled = false;
 const notes = sakuraNotesEnabled ? getNotes(locale) : [];
@@ -53,15 +52,16 @@ const signals = [
   `echo "${t("home.statement2")}"`,
 ];
 
-// The chapter rail: four pages of the archive, each previewed with shared data only. The collection's plate shows how
-// many works its shelves hold and the favorite games, which lead the games shelf.
-const shortTitle = project ? project.title.split(" · ")[0] : "";
-const projectLine = project ? projectTechLines.find((line) => line.key === project.line)?.label ?? "" : "";
+// The chapter rail: four pages of the archive, each backed by its owner-supplied plate illustration.
+const chapterPlate = (key: string) => {
+  const asset = emaAssets.assets.find((item) => item.placement === "home-chapter-plate" && item.chapter_key === key)!;
+  return { src: `/themes/ema/${asset.file}`, width: asset.dimensions[0], height: asset.dimensions[1] };
+};
 const chapters = [
-  { route: "/blog/", latin: "Journal", title: t("blog.label"), note: t("blog.intro"), plate: "journal" },
-  { route: "/projects/", latin: "Works", title: t("projects.label"), note: t("projects.intro"), plate: "works" },
-  { route: "/collection/", latin: "Collection", title: t("nav.collection"), note: t("collection.intro"), plate: "games" },
-  { route: "/about/", latin: "Profile", title: t("footer.about"), note: t("about.intro"), plate: "about" },
+  { route: "/blog/", latin: "Journal", title: t("blog.label"), note: t("blog.intro"), plate: "journal", art: chapterPlate("journal") },
+  { route: "/projects/", latin: "Works", title: t("projects.label"), note: t("projects.intro"), plate: "works", art: chapterPlate("works") },
+  { route: "/collection/", latin: "Collection", title: t("nav.collection"), note: t("collection.intro"), plate: "games", art: chapterPlate("games") },
+  { route: "/about/", latin: "Profile", title: t("footer.about"), note: t("about.intro"), plate: "about", art: chapterPlate("about") },
 ];
 
 // Falling tags: tools, favourite games, the first characters and the site's own lines, de-duplicated.
@@ -172,32 +172,7 @@ const sitePath = localizePath(Astro.url.pathname, locale).replace(/\/$/, "") || 
             <a class="k-leaf" data-k-leaf data-plate={chapter.plate} data-active={index === 0 ? "true" : undefined} href={href(chapter.route)}>
               <span class="k-leaf-no">{pad(index + 1)} / {chapter.latin}</span>
               <div class="k-plate" aria-hidden="true">
-                {chapter.plate === "journal" && (
-                  <div class="k-plate-journal">
-                    <strong>{pad(posts.length)}</strong><span>{t(posts.length === 1 ? "common.entriesOne" : "common.entries")}</span>
-                    {posts.length > 0 ? <ul>{posts.map((post) => <li lang={post.data.locale}>{post.data.title}</li>)}</ul> : <p>{t("blog.empty")}</p>}
-                  </div>
-                )}
-                {chapter.plate === "works" && project && (
-                  <div class="k-plate-works">
-                    <div class="k-plate-window"><span class="k-dots"><i></i><i></i><i></i></span><b>{shortTitle}</b><small>{project.type}</small></div>
-                    <p><span class="k-plate-chip">{project.status}</span>{projectLine && <span class="k-plate-chip is-line">{projectLine}</span>}</p>
-                    <ul>{project.details.map((detail) => <li>{detail}</li>)}</ul>
-                  </div>
-                )}
-                {chapter.plate === "games" && (
-                  <div class="k-plate-games">
-                    <strong>{pad(collection.total)}</strong><span>{t(collection.total === 1 ? "collection.unit.totalOne" : "collection.unit.total")}</span>
-                    <ol>{favoriteGames.map((game, i) => <li><b>{pad(i + 1)}</b>{game.title}</li>)}</ol>
-                  </div>
-                )}
-                {chapter.plate === "about" && (
-                  <div class="k-plate-about">
-                    <EmaAvatar class="k-plate-face" alt="" />
-                    <b>{profileIdentity.displayName}</b><small>{profileIdentity.alias}</small>
-                    <ul>{profileTech.map((tool) => <li>{tool.name}</li>)}</ul>
-                  </div>
-                )}
+                <img class="k-plate-art" src={chapter.art.src} width={chapter.art.width} height={chapter.art.height} alt="" loading="lazy" decoding="async" />
               </div>
               <span class="k-stamp" aria-hidden="true"><i></i>{chapter.latin}</span>
               <div class="k-leaf-caption"><h3>{keepTails(chapter.title)}</h3><p>{keepTails(chapter.note)}</p></div>

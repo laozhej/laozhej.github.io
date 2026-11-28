@@ -56,9 +56,8 @@ test("the Ema avatar has recorded dimensions and takes its name from the localiz
   assert.equal(names.size, 4, "each locale reads the owner's name in its own spelling");
 });
 
-test("the identity card, Profile leaf and About page share the same avatar component", () => {
+test("the identity card and About page share the same avatar component", () => {
   assert.match(homePage, /<EmaAvatar class="k-avatar-face" alt=\{profileIdentity\.displayName\}/);
-  assert.match(homePage, /<EmaAvatar class="k-plate-face" alt=""/);
   assert.match(aboutPage, /<EmaAvatar class="about-avatar-mark" alt=\{profileIdentity\.displayName\}/);
   const component = readFileSync(new URL("../src/themes/ema/components/EmaAvatar.astro", import.meta.url), "utf8");
   assert.match(component, /id === "profile-avatar"/);

@@ -235,3 +235,19 @@ test("stage.css keeps the replay pill tucked under the clock and hidden after th
   assert.match(css, /@media \(hover: hover\) and \(pointer: fine\) \{\s*#ema-stage \.k-rain-again \{ opacity: 0;/);
   assert.match(css, /#ema-stage \.k-rain-again:is\(\[data-rain-intro="true"\], :hover, :focus-visible\) \{\s*opacity: 1;/);
 });
+
+test("the four homepage chapter plates use the recorded plate illustrations in order", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../public/themes/ema/ASSETS.json", import.meta.url), "utf8"));
+  const plates = manifest.assets.filter((entry) => entry.placement === "home-chapter-plate");
+  assert.deepEqual(
+    plates.map((entry) => [entry.chapter_key, entry.file]),
+    [
+      ["journal", "plates/chapter-01-journal.webp"],
+      ["works", "plates/chapter-02-works.webp"],
+      ["games", "plates/chapter-03-collection.webp"],
+      ["about", "plates/chapter-04-profile.webp"],
+    ],
+  );
+  const html = readFileSync(new URL("../src/themes/ema/pages/HomePage.astro", import.meta.url), "utf8");
+  assert.match(html, /class="k-plate-art"/);
+});

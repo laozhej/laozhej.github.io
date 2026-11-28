@@ -1,0 +1,564 @@
+/* Sakura Archive Journal page (文字归档, 2026-11-29): an independent sakura-paper archive binder.
+   Uses the theme's cream paper, one family of sakura tones (shelf.css: sk-blush, sk-rose, sk-petal, sk-cream),
+   three radius/shadow steps (--ema-r-*, --ema-shadow-*) and six text sizes (--blank-fs-*).
+   Every rule is scoped under .ema-journal or html[data-theme="ema"] so no other theme or page is affected. */
+.ema-journal {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+  color: var(--blank-ink);
+}
+.ema-journal [hidden]:not([data-site-filter-form]) { display: none !important; }
+html:not([data-site-js="true"]) .ema-journal [data-site-filter-form][hidden] { display: none !important; }
+html[data-site-js="true"] .ema-journal [data-site-filter-form][hidden] { display: block; }
+.ema-journal :is(h2, p, ol, ul) { margin: 0; }
+.ema-journal :is(ol, ul) { padding: 0; list-style: none; }
+
+/* Binder filter card: search pill, sort selector, RSS button, then category tabs below a dashed sakura rule. */
+.ema-journal .ema-journal-tools {
+  padding: 18px 20px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-md);
+  background: var(--ema-card);
+  box-shadow: var(--ema-shadow-flat);
+}
+.ema-journal .ema-journal-form {
+  display: grid;
+  gap: 16px;
+}
+.ema-journal .ema-journal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+.ema-journal .ema-journal-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px 0 14px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-pill);
+  background: color-mix(in srgb, var(--blank-paper) 74%, var(--ema-card));
+  color: var(--blank-muted);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.ema-journal .ema-journal-search > svg { flex: none; color: var(--ema-pink); }
+.ema-journal .ema-journal-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--blank-ink);
+  font: inherit;
+  font-size: var(--blank-fs-sm, 0.875rem);
+  line-height: 1.5;
+}
+.ema-journal .ema-journal-search input::placeholder { color: var(--blank-muted); opacity: 1; }
+.ema-journal .ema-journal-search input::-webkit-search-cancel-button { display: none; }
+.ema-journal .ema-journal-search input:focus-visible { outline: 0; }
+.ema-journal .ema-journal-search:focus-within {
+  border-color: var(--ema-pink);
+  background: var(--ema-card);
+  box-shadow: 0 0 0 3px var(--ema-blush);
+}
+.ema-journal .ema-journal-clear {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--blank-muted);
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+.ema-journal .ema-journal-clear::before { content: ""; position: absolute; inset: -4px; }
+
+.ema-journal .ema-journal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ema-journal .ema-journal-sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-card);
+  color: var(--blank-muted);
+  transition: border-color 180ms ease;
+}
+.ema-journal .ema-journal-sort:focus-within {
+  border-color: var(--ema-pink);
+  box-shadow: 0 0 0 3px var(--ema-blush);
+}
+.ema-journal .ema-journal-sort label {
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.4 var(--blank-mono);
+  letter-spacing: 0.06em;
+  color: var(--blank-muted);
+  white-space: nowrap;
+}
+.ema-journal .ema-journal-sort select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 4px 22px 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--blank-ink);
+  font: 600 var(--blank-fs-sm, 0.875rem)/1.4 var(--blank-sans);
+  cursor: pointer;
+}
+.ema-journal .ema-journal-sort select:focus-visible { outline: 0; }
+.ema-journal .ema-journal-sort > svg {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: var(--ema-pink);
+}
+
+.ema-journal .ema-journal-rss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--ema-pink-soft);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-blush);
+  color: var(--ema-pink);
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.3 var(--blank-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms var(--blank-ease);
+}
+
+.ema-journal .ema-journal-cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px dashed var(--ema-pink-soft);
+}
+.ema-journal .ema-journal-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-sm);
+  background: color-mix(in srgb, var(--blank-paper) 55%, var(--ema-card));
+  color: var(--blank-ink);
+  font: 600 var(--blank-fs-sm, 0.875rem)/1.3 var(--blank-sans);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 140ms var(--blank-ease);
+}
+.ema-journal .ema-journal-cat svg { flex: none; color: var(--ema-pink); }
+.ema-journal .ema-journal-cat .ema-cat-check { display: none; }
+.ema-journal .ema-journal-cat-count {
+  padding: 1px 7px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-card);
+  color: var(--blank-muted);
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.4 var(--blank-mono);
+  font-variant-numeric: tabular-nums;
+}
+.ema-journal .ema-journal-cat[aria-pressed="true"] {
+  border-color: var(--ema-pink);
+  background: var(--ema-blush);
+  color: var(--ema-pink);
+}
+.ema-journal .ema-journal-cat[aria-pressed="true"] .ema-cat-check { display: block; }
+.ema-journal .ema-journal-cat[aria-pressed="true"] .ema-cat-icon { display: none; }
+.ema-journal .ema-journal-cat[aria-pressed="true"] .ema-journal-cat-count {
+  border-color: var(--ema-pink-soft);
+  background: var(--ema-card);
+  color: var(--ema-pink);
+}
+
+/* Index divider bar with blossom mark and live count pill. */
+.ema-journal .ema-journal-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.ema-journal .ema-journal-bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.5 var(--blank-mono);
+  letter-spacing: 0.14em;
+  color: var(--ema-pink);
+}
+.ema-journal .ema-journal-bar-label::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--ema-blossom) center / contain no-repeat;
+}
+.ema-journal .ema-journal-bar-rule {
+  flex: 1;
+  min-width: 16px;
+  border-top: 1px dashed var(--ema-pink-soft);
+}
+.ema-journal .ema-journal-count {
+  padding: 2px 11px;
+  border: 1px solid var(--ema-pink-soft);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-blush);
+  color: var(--ema-pink);
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.6 var(--blank-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Entry list: one featured taped archive sheet for the latest entry, followed by ruled sakura index slips. */
+.ema-journal .ema-journal-list {
+  display: grid;
+  gap: 18px;
+}
+.ema-journal .ema-entry-item { min-width: 0; }
+
+.ema-journal .ema-entry-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--blank-line);
+  border-left: 4px solid var(--line, var(--ema-pink-soft));
+  border-radius: var(--ema-r-md);
+  background: var(--ema-card);
+  box-shadow: var(--ema-shadow-flat);
+  color: var(--blank-ink);
+  text-decoration: none;
+  transition: transform 200ms var(--blank-ease), border-color 180ms ease, box-shadow 200ms ease, background-color 180ms ease;
+}
+
+/* Latest entry: taped sakura sheet with subtle screentone dots and perforated spine. */
+.ema-journal .ema-entry-card--featured {
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 18px 28px;
+  padding: 30px 30px 26px;
+  border: 1px solid color-mix(in srgb, var(--ema-pink) 36%, var(--blank-line));
+  border-left-width: 1px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--ema-pink-soft) 45%, transparent) 0.9px, transparent 1.3px) 0 0 / 12px 12px,
+    var(--ema-card);
+  box-shadow: var(--ema-shadow-flat);
+}
+.ema-journal .ema-entry-tape {
+  position: absolute;
+  top: -10px;
+  left: 28px;
+  width: 78px;
+  height: 20px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ema-pink-soft) 86%, transparent) 0 6px,
+    color-mix(in srgb, var(--ema-blush) 88%, transparent) 6px 12px
+  );
+  box-shadow: 0 1px 2px rgba(96, 74, 60, 0.16);
+  rotate: -3.5deg;
+  pointer-events: none;
+}
+html[data-color-mode="dark"] .ema-journal .ema-entry-tape {
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ema-pink-soft) 88%, transparent) 0 6px,
+    color-mix(in srgb, var(--ema-blush) 92%, transparent) 6px 12px
+  );
+}
+
+.ema-journal .ema-entry-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-right: 24px;
+  border-right: 1.5px dashed var(--ema-pink-soft);
+}
+.ema-journal .ema-entry-blossom {
+  width: 22px;
+  height: 22px;
+  background: var(--ema-blossom) center / contain no-repeat;
+}
+.ema-journal .ema-entry-serial {
+  font: 400 2.5rem/1 var(--ema-title-font);
+  color: var(--ema-pink);
+  font-variant-numeric: tabular-nums;
+}
+.ema-journal .ema-entry-serial-tag {
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.2 var(--blank-mono);
+  letter-spacing: 0.12em;
+  color: var(--blank-muted);
+}
+
+.ema-journal .ema-entry-badge {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+  border: 1px solid var(--line, var(--ema-pink-soft));
+  border-radius: var(--ema-r-sm);
+  background: var(--fill, var(--ema-blush));
+  color: var(--tone-ink, var(--ema-pink));
+  text-align: center;
+}
+.ema-journal .ema-entry-badge b {
+  font: 400 1.65rem/1 var(--ema-title-font);
+  font-variant-numeric: tabular-nums;
+}
+.ema-journal .ema-entry-badge small {
+  font: 600 var(--blank-fs-xs, 0.75rem)/1 var(--blank-mono);
+  letter-spacing: 0.08em;
+}
+
+.ema-journal .ema-entry-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.ema-journal .ema-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font: 500 var(--blank-fs-xs, 0.75rem)/1.6 var(--blank-mono);
+  color: var(--blank-muted);
+}
+.ema-journal .ema-entry-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border: 1px solid var(--line, var(--ema-pink-soft));
+  border-radius: var(--ema-r-pill);
+  background: var(--fill, var(--ema-blush));
+  color: var(--tone-ink, var(--ema-pink));
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.5 var(--blank-sans);
+}
+.ema-journal .ema-entry-latest-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border: 1px solid var(--ema-pink);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-pink);
+  color: var(--ema-on-pink);
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.5 var(--blank-sans);
+}
+.ema-journal .ema-entry-meta time { font-variant-numeric: tabular-nums; }
+.ema-journal .ema-entry-title {
+  color: var(--blank-ink);
+  font: 600 var(--blank-fs-xl, 1.5rem)/1.45 var(--blank-serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+.ema-journal .ema-entry-card--featured .ema-entry-title {
+  font-size: var(--blank-fs-2xl, 1.875rem);
+  line-height: 1.38;
+}
+.ema-journal .ema-entry-desc {
+  max-width: 66ch;
+  color: var(--blank-muted);
+  font-size: var(--blank-fs-sm, 0.875rem);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.ema-journal .ema-entry-card--featured .ema-entry-desc {
+  font-size: var(--blank-fs-md, 1rem);
+  line-height: 1.9;
+}
+
+.ema-journal .ema-entry-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-top: 6px;
+}
+.ema-journal .ema-entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.ema-journal .ema-entry-tags > span {
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--ema-pink-soft) 72%, var(--blank-line));
+  border-radius: var(--ema-r-pill);
+  background: color-mix(in srgb, var(--ema-blush) 62%, var(--ema-card));
+  color: var(--blank-muted);
+  font: 500 var(--blank-fs-xs, 0.75rem)/1.5 var(--blank-mono);
+}
+.ema-journal .ema-entry-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ema-pink);
+  font: 600 var(--blank-fs-sm, 0.875rem)/1.4 var(--blank-sans);
+  white-space: nowrap;
+}
+.ema-journal .ema-entry-read svg { transition: translate 180ms var(--blank-ease); }
+
+.ema-journal .ema-entry-go {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--blank-line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--blank-paper) 60%, var(--ema-card));
+  color: var(--ema-pink);
+  transition: background-color 180ms ease, border-color 180ms ease, translate 180ms var(--blank-ease);
+}
+
+/* Empty states (no matches or no published articles yet). */
+.ema-journal .ema-journal-empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 44px 24px;
+  border: 1.5px dashed color-mix(in srgb, var(--ema-pink) 42%, var(--blank-line));
+  border-radius: var(--ema-r-md);
+  background: color-mix(in srgb, var(--ema-card) 72%, transparent);
+  text-align: center;
+}
+.ema-journal .ema-journal-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px dashed var(--ema-pink-soft);
+  border-radius: 50%;
+  background: var(--ema-blush);
+  color: var(--ema-pink);
+}
+.ema-journal .ema-journal-empty p {
+  max-width: 44ch;
+  color: var(--blank-muted);
+  font: 400 var(--blank-fs-md, 1rem)/1.85 var(--blank-serif);
+}
+.ema-journal .ema-journal-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--ema-pink);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-pink);
+  color: var(--ema-on-pink);
+  font: 600 var(--blank-fs-sm, 0.875rem)/1.3 var(--blank-sans);
+  cursor: pointer;
+  transition: box-shadow 180ms ease, transform 120ms var(--blank-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ema-journal .ema-journal-clear:hover { color: var(--ema-pink); background: var(--ema-blush); }
+  .ema-journal .ema-journal-rss:hover { border-color: var(--ema-pink); background: var(--ema-pink); color: var(--ema-on-pink); }
+  .ema-journal .ema-journal-cat:hover { border-color: var(--ema-pink); color: var(--ema-pink); }
+  .ema-journal .ema-entry-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ema-pink);
+    box-shadow: var(--ema-shadow-lift);
+  }
+  .ema-journal .ema-entry-card:hover .ema-entry-title { color: var(--ema-pink); }
+  .ema-journal .ema-entry-card:hover .ema-entry-go {
+    border-color: var(--ema-pink);
+    background: var(--ema-blush);
+    translate: 3px 0;
+  }
+  .ema-journal .ema-entry-card--featured:hover .ema-entry-read svg { translate: 4px 0; }
+  .ema-journal .ema-journal-reset:hover { box-shadow: var(--ema-shadow-lift); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused="true"]) .ema-journal :is(.ema-journal-rss, .ema-journal-cat, .ema-journal-reset, .ema-entry-card):active {
+    transform: scale(0.985);
+  }
+}
+html[data-motion-paused="true"] .ema-journal :is(.ema-entry-card, .ema-entry-go, .ema-entry-read svg, .ema-journal-cat, .ema-journal-rss, .ema-journal-reset) {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ema-journal :is(.ema-entry-card, .ema-entry-go, .ema-entry-read svg, .ema-journal-cat, .ema-journal-rss, .ema-journal-reset) {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .ema-journal .ema-entry-card--featured {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 26px 22px 22px;
+  }
+  .ema-journal .ema-entry-spine {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0 0 12px;
+    border-right: 0;
+    border-bottom: 1.5px dashed var(--ema-pink-soft);
+  }
+  .ema-journal .ema-entry-serial { font-size: 1.75rem; }
+}
+
+@media (max-width: 760px) {
+  .ema-journal { gap: 22px; margin-top: 24px; }
+  .ema-journal .ema-journal-tools { padding: 14px; }
+  .ema-journal .ema-journal-row { gap: 10px; }
+  .ema-journal .ema-journal-search { flex: 1 1 100%; }
+  .ema-journal .ema-journal-actions { width: 100%; justify-content: space-between; }
+  .ema-journal .ema-journal-sort { flex: 1 1 auto; justify-content: space-between; }
+  .ema-journal .ema-journal-cats { gap: 8px; padding-top: 12px; }
+  .ema-journal .ema-journal-cat { padding: 7px 11px; font-size: var(--blank-fs-xs, 0.75rem); }
+  .ema-journal .ema-entry-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px;
+  }
+  .ema-journal .ema-entry-badge {
+    display: inline-flex;
+    align-items: baseline;
+    justify-self: start;
+    gap: 6px;
+    padding: 4px 10px;
+  }
+  .ema-journal .ema-entry-badge b { font-size: 1.15rem; }
+  .ema-journal .ema-entry-title { font-size: var(--blank-fs-lg, 1.25rem); }
+  .ema-journal .ema-entry-card--featured .ema-entry-title { font-size: var(--blank-fs-xl, 1.5rem); }
+  .ema-journal .ema-entry-card--featured .ema-entry-desc { font-size: var(--blank-fs-sm, 0.875rem); }
+  .ema-journal .ema-entry-go { display: none; }
+}

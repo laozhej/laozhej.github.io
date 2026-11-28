@@ -10,7 +10,7 @@ import { displayAddress } from "@/core/content/select-friends.mjs";
 import { keepTails } from "@/core/i18n/wrap.mjs";
 import { site } from "@/lib/site";
 import PageLayout from "../layouts/EmaLayout.astro";
-import PageHead from "@/themes/blank/components/PageHead.astro";
+import ArchiveHeading from "../components/ArchiveHeading.astro";
 import FriendAvatar from "@/core/components/FriendAvatar.astro";
 import "../styles/shelf.css";
 import "../styles/friends.css";
@@ -22,7 +22,7 @@ const tone = (index: number) => `sk-${tones[index % tones.length]}`;
 const pad = (value: number) => String(value).padStart(2, "0");
 ---
 <PageLayout title={`${t("friends.title")} | ${site.name}`} description={t("friends.description")}>
-  <PageHead index="06" title="Friends" label={t("friends.title")} description={t("friends.intro")} count={pad(page.listed.length)} unit={unit("friends.unit", page.listed.length)} />
+  <ArchiveHeading title="Friends" label={t("friends.title")} description={t("friends.intro")} count={pad(page.listed.length)} unit={unit("friends.unit", page.listed.length)} />
   <div class="ema-friends ema-shelf" data-site-friends data-copied={t("article.copied")} data-copy-failed={t("article.copyFailed")}>
     <section class="friends-section" aria-labelledby="ema-friends-heading">
       <div class="shelf-heading"><span class="shelf-chip sk-blush"><Icon name="tabler:heart-handshake" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">FRIEND CARDS</p><h2 id="ema-friends-heading">{t("friends.heading")}</h2></div></div>

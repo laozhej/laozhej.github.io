@@ -1,9 +1,176 @@
 ---
-// Shared page content and feature hooks, presented by the active theme layout. The header plate is the
-// pilot for the owner's art plan, P2 (2026-11-14); Blank and Endfield pass nothing into that slot.
-import Page from "@/themes/blank/pages/BlogIndexPage.astro";
+// Sakura Archive's Journal page (文字归档, 2026-11-29): an independent sakura-paper archive binder.
+// Keeps the frozen P2 Journal header plate (PagePlate) inside ArchiveHeading, pairs it with a cream filter card
+// (search, order, RSS and sakura-toned category pills), and lays out entries as a featured taped sheet for the
+// latest entry followed by ruled index slips. Everything reads from getPublishedPosts(locale) through the shared
+// data-site-* hooks so search, filtering, sorting, URL sync and View Transitions stay identical across themes.
+import { Icon } from "astro-icon/components";
+import { site } from "@/lib/site";
+import { localizePath } from "@/core/i18n";
+import { getThemedI18n as getI18n } from "@/core/themes/i18n";
+import { getPublishedPosts } from "@/core/content/blog";
+import { readingStats } from "@/core/content/reading-time.mjs";
+import { keepTails } from "@/core/i18n/wrap.mjs";
+import PageLayout from "../layouts/EmaLayout.astro";
 import ArchiveHeading from "../components/ArchiveHeading.astro";
-import EmaLayout from "../layouts/EmaLayout.astro";
 import PagePlate from "../components/PagePlate.astro";
+import "../styles/shelf.css";
+
+const { locale, t, unit, href, categoryLabel, formatDate } = getI18n(Astro.url.pathname);
+const posts = (await getPublishedPosts(locale)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const categories = Object.entries(categoryLabel).filter(([key]) => posts.some((post) => post.data.category === key));
+const empty = posts.length === 0;
+const pad = (value: number) => String(value).padStart(2, "0");
+
+// One family of sakura tones (shelf.css): blush, rose, petal and cream.
+const tones = ["blush", "rose", "petal", "cream"];
+const tone = (index: number) => `sk-${tones[index % tones.length]}`;
+const categoryIcons: Record<string, string> = {
+  tech: "tabler:code",
+  creative: "tabler:palette",
+  anime: "tabler:sparkles",
+  life: "tabler:feather",
+};
+
+// Entries are numbered oldest first (01 is the earliest), matching Endfield and Arknights so numbers stay stable.
+const rows = posts.map((post, index) => {
+  const stats = readingStats(post.body ?? "");
+  return {
+    post,
+    serial: pad(posts.length - index),
+    date: post.data.pubDate,
+    displayDate: formatDate(post.data.pubDate),
+    readTime: stats.count > 0 ? t("article.readingTime").replace("{n}", String(stats.minutes)) : "",
+    search: [post.data.title, post.data.description, categoryLabel[post.data.category], ...post.data.tags].join(" "),
+  };
+});
 ---
-<Page heading={ArchiveHeading} layout={EmaLayout} {...Astro.props}><PagePlate slot="head-art" motif="notebook" /><slot /></Page>
+<PageLayout title={`${t("nav.blog")} | ${site.name}`} description={t("blog.description")}>
+  <ArchiveHeading title="Journal" label={t("blog.label")} description={t("blog.intro")} count={pad(posts.length)} unit={unit("common.entries", posts.length)}>
+    <PagePlate slot="art" motif="notebook" />
+  </ArchiveHeading>
+
+  <section class="ema-journal ema-shelf" data-site-collection data-unit={t("common.articles")} data-unit-one={t("common.articlesOne")} aria-label={t("blog.archive")}>
+    {empty ? (
+      <div class="ema-journal-empty" id="blank-search">
+        <span class="ema-journal-empty-icon" aria-hidden="true"><Icon name="tabler:notebook" size={24} /></span>
+        <p>{t("blog.empty")}</p>
+      </div>
+    ) : (
+      <>
+        <search class="ema-journal-tools" data-site-filter-form hidden>
+          <form class="ema-journal-form">
+            <div class="ema-journal-row">
+              <div class="ema-journal-search">
+                <Icon name="tabler:search" size={18} aria-hidden="true" />
+                <label class="blank-sr-only" for="blank-search">{t("blog.searchLabel")}</label>
+                <input id="blank-search" type="search" name="q" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder={t("blog.searchPlaceholder")} data-site-query />
+                <button class="ema-journal-clear" type="button" data-site-clear aria-label={t("blog.clearSearch")} title={t("blog.clearSearch")} hidden><Icon name="tabler:x" size={16} aria-hidden="true" /></button>
+              </div>
+              <div class="ema-journal-actions">
+                <div class="ema-journal-sort">
+                  <label for="blank-sort">{t("blog.sort")}</label>
+                  <select id="blank-sort" name="sort" data-site-sort>
+                    <option value="newest">{t("blog.newest")}</option>
+                    <option value="oldest">{t("blog.oldest")}</option>
+                  </select>
+                  <Icon name="tabler:chevron-down" size={15} aria-hidden="true" />
+                </div>
+                <a class="ema-journal-rss" href={localizePath("/rss.xml", locale)} data-astro-reload>
+                  <Icon name="tabler:rss" size={15} aria-hidden="true" />
+                  <span>{t("blog.rss")}</span>
+                </a>
+              </div>
+            </div>
+            {categories.length > 0 && (
+              <fieldset class="ema-journal-cats">
+                <legend class="blank-sr-only">{t("blog.categories")}</legend>
+                <button class="ema-journal-cat" type="button" data-site-category="all" aria-pressed="true">
+                  <Icon class="ema-cat-check" name="tabler:check" size={15} aria-hidden="true" />
+                  <Icon class="ema-cat-icon" name="tabler:layout-grid" size={15} aria-hidden="true" />
+                  <span>{t("blog.all")}</span>
+                  <span class="ema-journal-cat-count">{posts.length}</span>
+                </button>
+                {categories.map(([key, label]) => {
+                  const count = posts.filter((post) => post.data.category === key).length;
+                  return (
+                    <button class="ema-journal-cat" type="button" data-site-category={key} aria-pressed="false">
+                      <Icon class="ema-cat-check" name="tabler:check" size={15} aria-hidden="true" />
+                      <Icon class="ema-cat-icon" name={categoryIcons[key] ?? "tabler:bookmark"} size={15} aria-hidden="true" />
+                      <span>{label}</span>
+                      <span class="ema-journal-cat-count">{count}</span>
+                    </button>
+                  );
+                })}
+              </fieldset>
+            )}
+          </form>
+        </search>
+
+        <div class="ema-journal-bar">
+          <span class="ema-journal-bar-label">{t("blog.index")}</span>
+          <span class="ema-journal-bar-rule" aria-hidden="true"></span>
+          <output class="ema-journal-count" data-site-count aria-live="polite" aria-atomic="true">{posts.length} {unit("common.articles", posts.length)}</output>
+        </div>
+
+        <ol class="ema-journal-list" data-site-entries>
+          {rows.map((row, index) => (
+            <li class="ema-entry-item" data-site-entry data-category={row.post.data.category} data-date={row.date.valueOf()} data-search={row.search}>
+              {index === 0 ? (
+                <a class="ema-entry-card ema-entry-card--featured sk-blush" href={href(`/blog/${row.post.slug}/`)}>
+                  <span class="ema-entry-tape" aria-hidden="true"></span>
+                  <span class="ema-entry-spine" aria-hidden="true">
+                    <span class="ema-entry-blossom"></span>
+                    <span class="ema-entry-serial-tag">NO.</span>
+                    <span class="ema-entry-serial">{row.serial}</span>
+                  </span>
+                  <span class="ema-entry-body">
+                    <span class="ema-entry-meta">
+                      <span class="ema-entry-latest-flag">{t("ema.recent.title")}</span>
+                      <span class="ema-entry-cat"><Icon name={categoryIcons[row.post.data.category] ?? "tabler:bookmark"} size={13} aria-hidden="true" />{categoryLabel[row.post.data.category]}</span>
+                      <time datetime={row.date.toISOString()}>{row.displayDate}</time>
+                      {row.readTime && <span class="site-read-meta">{row.readTime}</span>}
+                    </span>
+                    <h2 class="ema-entry-title" lang={row.post.data.locale}>{keepTails(row.post.data.title)}</h2>
+                    <p class="ema-entry-desc" lang={row.post.data.locale}>{keepTails(row.post.data.description)}</p>
+                    <span class="ema-entry-foot">
+                      {row.post.data.tags.length > 0 && <span class="ema-entry-tags">{row.post.data.tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}</span>}
+                      <span class="ema-entry-read">{t("common.readMore")}<Icon name="tabler:arrow-right" size={16} aria-hidden="true" /></span>
+                    </span>
+                  </span>
+                </a>
+              ) : (
+                <a class:list={["ema-entry-card", tone(index)]} href={href(`/blog/${row.post.slug}/`)}>
+                  <span class="ema-entry-badge" aria-hidden="true">
+                    <small>NO.</small>
+                    <b>{row.serial}</b>
+                  </span>
+                  <span class="ema-entry-body">
+                    <span class="ema-entry-meta">
+                      <span class="ema-entry-cat"><Icon name={categoryIcons[row.post.data.category] ?? "tabler:bookmark"} size={13} aria-hidden="true" />{categoryLabel[row.post.data.category]}</span>
+                      <time datetime={row.date.toISOString()}>{row.displayDate}</time>
+                      {row.readTime && <span class="site-read-meta">{row.readTime}</span>}
+                    </span>
+                    <h2 class="ema-entry-title" lang={row.post.data.locale}>{keepTails(row.post.data.title)}</h2>
+                    <p class="ema-entry-desc" lang={row.post.data.locale}>{keepTails(row.post.data.description)}</p>
+                    {row.post.data.tags.length > 0 && <span class="ema-entry-tags">{row.post.data.tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}</span>}
+                  </span>
+                  <span class="ema-entry-go" aria-hidden="true"><Icon name="tabler:arrow-right" size={18} /></span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <div class="ema-journal-empty" data-site-empty hidden>
+          <span class="ema-journal-empty-icon" aria-hidden="true"><Icon name="tabler:search-off" size={24} /></span>
+          <p>{t("blog.noResults")}</p>
+          <button class="ema-journal-reset" type="button" data-site-reset>
+            <Icon name="tabler:arrow-back-up" size={16} aria-hidden="true" />
+            <span>{t("blog.reset")}</span>
+          </button>
+        </div>
+      </>
+    )}
+  </section>
+</PageLayout>

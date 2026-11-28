@@ -20,11 +20,13 @@ const art = read("themes/ema/components/ArticleArt.astro");
 const css = read("themes/ema/styles/article.css");
 const rules = css.replace(/\/\*[\s\S]*?\*\//g, "");
 
-test("only Ema's article page fills the shared article page's slots", () => {
+test("only Ema's article page mounts ArticleArt; Blank's article slots stay unused by other themes", () => {
   const fillers = files(src).filter((path) => path.endsWith(".astro") && /slot="(header-art|end-art)"/.test(readFileSync(path, "utf8")))
     .map((path) => path.slice(src.length));
-  assert.deepEqual(fillers, ["themes/ema/pages/ArticlePage.astro"]);
-  assert.match(read("themes/ema/pages/ArticlePage.astro"), /<ArticleArt slot="header-art" part="header" \/><ArticleArt slot="end-art" part="end" \/><slot \/>/);
+  assert.deepEqual(fillers, []);
+  const emaArticle = read("themes/ema/pages/ArticlePage.astro");
+  assert.match(emaArticle, /<ArticleArt part="header" \/>/);
+  assert.match(emaArticle, /<ArticleArt part="end" \/>/);
 });
 
 test("the slots sit outside the text: after the tag line, and between the body and the end note", () => {

@@ -1,0 +1,581 @@
+/* Sakura Archive Article page (文章正文页, 2026-11-29): an independent sakura-paper reading sheet.
+   Keeps the frozen ArticleArt decorations (ribbon beside header, desktop screentone corner, fallen-petal coda)
+   untouched, while replacing Blank's chrome with Sakura Archive's cream letter sheet, sticky binder table of
+   contents, calm bookish prose accents and sakura colophon.
+   Every rule is scoped under .ema-article, .ema-content:has(> .ema-article) or html[data-theme="ema"] so
+   Blank, Endfield and Arknights are unaffected. */
+.ema-content:has(> .ema-article) {
+  padding-top: clamp(6.75rem, 6.2rem + 2.2vw, 8.75rem);
+}
+.ema-article {
+  color: var(--blank-ink);
+}
+.ema-article :is(h1, p, dl, dd) { margin: 0; }
+
+/* Top breadcrumb strip: 44px back pill + archive kicker & entry number. */
+.ema-article .ema-art-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 24px;
+}
+.ema-article .ema-art-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 16px 6px 12px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-card);
+  color: var(--blank-ink);
+  font: 600 var(--blank-fs-sm, 0.875rem)/1.3 var(--blank-sans);
+  box-shadow: var(--ema-shadow-flat);
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 120ms var(--blank-ease);
+}
+.ema-article .ema-art-back svg { color: var(--ema-pink); transition: translate 180ms var(--blank-ease); }
+.ema-article .ema-art-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.5 var(--blank-mono);
+  letter-spacing: 0.14em;
+  color: var(--blank-muted);
+}
+.ema-article .ema-art-kicker::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--ema-blossom) center / contain no-repeat;
+}
+.ema-article .ema-art-serial {
+  padding: 2px 9px;
+  border: 1px solid var(--ema-pink-soft);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-blush);
+  color: var(--ema-pink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Title sheet: positioned container for ArticleArt's frozen ribbon (.ema-ribbon) & corner (.ema-corner). */
+.ema-article .ema-art-head {
+  position: relative;
+}
+.ema-article .ema-art-sheet {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: 34px 38px 30px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-md);
+  background:
+    radial-gradient(color-mix(in srgb, var(--ema-pink-soft) 38%, transparent) 0.9px, transparent 1.3px) 0 0 / 14px 14px,
+    var(--ema-card);
+  box-shadow: var(--ema-shadow-flat);
+}
+.ema-article .ema-art-tape {
+  position: absolute;
+  top: -10px;
+  right: 34px;
+  width: 82px;
+  height: 20px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ema-pink-soft) 86%, transparent) 0 6px,
+    color-mix(in srgb, var(--ema-blush) 88%, transparent) 6px 12px
+  );
+  box-shadow: 0 1px 2px rgba(96, 74, 60, 0.16);
+  rotate: 3.5deg;
+  pointer-events: none;
+}
+html[data-color-mode="dark"] .ema-article .ema-art-tape {
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ema-pink-soft) 88%, transparent) 0 6px,
+    color-mix(in srgb, var(--ema-blush) 92%, transparent) 6px 12px
+  );
+}
+
+.ema-article .ema-art-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font: 500 var(--blank-fs-xs, 0.75rem)/1.6 var(--blank-mono);
+  color: var(--blank-muted);
+}
+.ema-article .ema-art-cat {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 3px 12px;
+  border: 1px solid var(--ema-pink-soft);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-blush);
+  color: var(--ema-pink);
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.4 var(--blank-sans);
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.ema-article .ema-art-cat::after { content: ""; position: absolute; inset: -7px -4px; }
+.ema-article .ema-art-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.ema-article .ema-art-meta-item svg { color: var(--ema-pink); flex: none; }
+
+.ema-article .ema-art-title {
+  max-width: 26ch;
+  color: var(--blank-ink);
+  font: 500 clamp(2rem, 1.45rem + 1.8vw, 2.85rem)/1.36 var(--blank-serif);
+  text-wrap: balance;
+}
+.ema-article .ema-art-rule {
+  display: block;
+  width: 68px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ema-pink);
+}
+.ema-article .ema-art-lede {
+  max-width: 70ch;
+  color: var(--blank-muted);
+  font-size: var(--blank-fs-md, 1rem);
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+.ema-article .ema-art-tags {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--ema-pink-soft);
+}
+.ema-article .ema-art-tags a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 2px 11px;
+  border: 1px solid color-mix(in srgb, var(--ema-pink-soft) 78%, var(--blank-line));
+  border-radius: var(--ema-r-pill);
+  background: color-mix(in srgb, var(--ema-blush) 65%, var(--ema-card));
+  color: var(--ema-pink);
+  font: 500 var(--blank-fs-xs, 0.75rem)/1.4 var(--blank-mono);
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.ema-article .ema-art-tags a::after { content: ""; position: absolute; inset: -8px -5px; z-index: -1; }
+
+/* Two-column reading layout: sticky binder TOC beside a calm reading column, aligned with the title sheet. */
+.ema-article .ema-art-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  justify-content: start;
+  gap: 56px;
+  padding-top: 44px;
+}
+.ema-article .ema-art-shell:not(:has(> .ema-art-toc)) {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+  gap: 0;
+}
+.ema-article .ema-art-body {
+  min-width: 0;
+}
+
+/* Sticky sakura binder TOC card with sliding active indicator (anchor positioning + fallback). */
+.ema-article .ema-art-toc {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  min-width: 0;
+  max-height: calc(100dvh - 124px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blank-scrollbar) transparent;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-md);
+  background: var(--ema-card);
+  box-shadow: var(--ema-shadow-flat);
+}
+.ema-article .ema-art-toc summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 4px 10px;
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.4 var(--blank-mono);
+  letter-spacing: 0.1em;
+  color: var(--ema-pink);
+  cursor: pointer;
+}
+.ema-article .ema-art-toc summary::-webkit-details-marker { display: none; }
+.ema-article .ema-art-toc details[open] > summary {
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--ema-pink-soft);
+}
+.ema-article .ema-art-toc-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ema-article .ema-art-toc-pct {
+  padding: 1px 8px;
+  border: 1px solid var(--ema-pink-soft);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-blush);
+  color: var(--ema-pink);
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.4 var(--blank-mono);
+  font-variant-numeric: tabular-nums;
+}
+html:not([data-site-js="true"]) .ema-article .ema-art-toc-pct { display: none; }
+.ema-article .ema-art-toc-chevron {
+  color: var(--blank-muted);
+  transition: rotate 180ms var(--blank-ease);
+}
+.ema-article .ema-art-toc details[open] .ema-art-toc-chevron { rotate: 180deg; }
+
+.ema-article .ema-art-toc nav {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 2px 0;
+  border-left: 1px solid var(--blank-line);
+  --site-toc-indicator: var(--ema-pink);
+}
+.ema-article .ema-art-toc nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px 8px 14px;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--ema-r-sm) var(--ema-r-sm) 0;
+  margin-left: -1px;
+  color: var(--blank-muted);
+  font-size: var(--blank-fs-xs, 0.75rem);
+  line-height: 1.55;
+  text-decoration: none;
+  text-wrap: balance;
+  word-break: auto-phrase;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+.ema-article .ema-art-toc nav a.depth-3 {
+  padding-left: 24px;
+}
+.ema-article .ema-art-toc nav a[aria-current="location"] {
+  border-left-color: var(--ema-pink);
+  background: color-mix(in srgb, var(--ema-blush) 72%, transparent);
+  color: var(--ema-pink);
+  font-weight: 700;
+}
+@supports (position-anchor: --site-toc-active) {
+  .ema-article .ema-art-toc nav a[aria-current="location"] {
+    anchor-name: --site-toc-active;
+    border-left-color: transparent;
+  }
+  .ema-article .ema-art-toc nav::before {
+    content: "";
+    position: absolute;
+    position-anchor: --site-toc-active;
+    inset-block-start: anchor(top);
+    inset-block-end: anchor(bottom);
+    inset-inline-start: -1px;
+    border-inline-start: 2px solid var(--site-toc-indicator, var(--ema-pink));
+    pointer-events: none;
+  }
+  .ema-article .ema-art-toc nav:not(:has(a[aria-current="location"]))::before { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion-paused="true"]) .ema-article .ema-art-toc nav::before {
+      transition: inset 220ms var(--blank-ease), opacity 180ms ease;
+    }
+  }
+}
+@supports not (position-anchor: --site-toc-active) {
+  .ema-article .ema-art-toc nav::before { content: none; }
+}
+
+/* Translation fallback notice: sakura note strip. */
+.ema-article .ema-art-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  border: 1px solid var(--ema-pink-soft);
+  border-left: 4px solid var(--ema-pink);
+  border-radius: var(--ema-r-sm);
+  background: var(--ema-blush);
+  color: var(--blank-ink);
+  font-size: var(--blank-fs-sm, 0.875rem);
+  line-height: 1.75;
+}
+.ema-article .ema-art-notice svg { flex: none; margin-top: 3px; color: var(--ema-pink); }
+
+/* Bookish prose styling built atop shared .blank-prose hooks. */
+.ema-article .ema-prose {
+  max-width: 78ch;
+  font-size: var(--blank-fs-md, 1rem);
+  line-height: 2;
+}
+.ema-article .ema-prose :is(p, blockquote, li) { text-wrap: pretty; }
+.ema-article .ema-prose :is(h1, h2, h3) { text-wrap: balance; }
+.ema-article .ema-prose h2 {
+  position: relative;
+  padding-top: 26px;
+  padding-left: 16px;
+  border-top: 1px dashed var(--ema-pink-soft);
+}
+.ema-article .ema-prose h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(26px + 0.34em);
+  width: 4px;
+  height: 0.92em;
+  border-radius: 999px;
+  background: var(--ema-pink);
+}
+.ema-article .ema-prose h3 {
+  font-family: var(--blank-serif);
+  font-weight: 600;
+  color: var(--blank-ink);
+}
+.ema-article .ema-prose blockquote {
+  border-left: 3px solid var(--ema-pink);
+  border-radius: 0 var(--ema-r-sm) var(--ema-r-sm) 0;
+  background: color-mix(in srgb, var(--ema-blush) 75%, var(--ema-card));
+  padding: 16px 22px;
+}
+.ema-article .ema-prose :not(pre) > code {
+  border: 1px solid color-mix(in srgb, var(--ema-pink-soft) 55%, var(--blank-line));
+  border-radius: 5px;
+  background: var(--blank-inline-code);
+  padding: 0.12em 0.42em;
+}
+.ema-article .ema-prose hr {
+  border-top: 1px dashed var(--ema-pink-soft);
+}
+/* Restore full colour for images and embedded media in Sakura Archive (Blank forces grayscale). */
+.ema-article .ema-prose :where(img, video, iframe, canvas) { filter: none; }
+.ema-article .ema-prose :where(img, video) {
+  padding: 6px;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-sm);
+  background: var(--ema-card);
+  box-shadow: var(--ema-shadow-flat);
+}
+.ema-article .ema-prose table {
+  border-radius: var(--ema-r-sm);
+}
+.ema-article .ema-prose th {
+  background: var(--ema-blush);
+  color: var(--blank-ink);
+}
+.ema-article .ema-prose pre:not(.expressive-code pre) {
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-sm);
+}
+.ema-article .ema-prose .site-code-block.copyable .site-copy {
+  border-radius: var(--ema-r-sm) var(--ema-r-sm) 0 0;
+}
+
+/* Article closing: sakura seal rule, related project journal slips, taped colophon, back pill. */
+.ema-article .ema-art-end {
+  display: grid;
+  gap: 28px;
+  margin-top: 44px;
+  padding-top: 28px;
+}
+.ema-article .ema-art-endmark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ema-pink);
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.5 var(--blank-mono);
+  letter-spacing: 0.14em;
+}
+.ema-article .ema-art-endmark::before,
+.ema-article .ema-art-endmark::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--ema-pink-soft);
+}
+.ema-article .ema-art-endmark > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.ema-article .ema-art-endmark > span::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: var(--ema-blossom) center / contain no-repeat;
+}
+
+.ema-article .ema-art-related:empty { display: none; }
+.ema-article .ema-art-related .project-journal-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ema-article .ema-art-related .project-journal-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--blank-line);
+  border-left: 4px solid var(--ema-pink-soft);
+  border-radius: var(--ema-r-sm);
+  background: var(--ema-card);
+  color: var(--blank-ink);
+  font: 500 var(--blank-fs-sm, 0.875rem)/1.5 var(--blank-serif);
+  box-shadow: var(--ema-shadow-flat);
+  text-decoration: none;
+  transition: transform 180ms var(--blank-ease), border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.ema-article .ema-art-related .project-journal-links a svg {
+  flex: none;
+  color: var(--ema-pink);
+  transition: translate 180ms var(--blank-ease);
+}
+
+.ema-article .ema-art-colophon {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--blank-line);
+  border-radius: var(--ema-r-md);
+  background: var(--ema-card);
+  box-shadow: var(--ema-shadow-flat);
+}
+.ema-article .ema-art-colophon .site-colophon-rights {
+  border-left-style: dashed;
+  border-left-color: var(--ema-pink-soft);
+}
+.ema-article .ema-art-colophon .ema-art-colophon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ema-pink);
+  font: 600 var(--blank-fs-sm, 0.875rem)/1.4 var(--blank-sans);
+  text-decoration: none;
+}
+.ema-article .ema-art-colophon .ema-art-colophon-link svg { transition: translate 180ms var(--blank-ease); }
+
+.ema-article .ema-art-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-top: 6px;
+}
+.ema-article .ema-art-thanks {
+  color: var(--blank-ink);
+  font: 400 var(--blank-fs-xl, 1.5rem)/1.5 var(--blank-serif);
+}
+.ema-article .ema-art-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--ema-pink);
+  border-radius: var(--ema-r-pill);
+  background: var(--ema-pink);
+  color: var(--ema-on-pink);
+  font: 600 var(--blank-fs-sm, 0.875rem)/1.3 var(--blank-sans);
+  text-decoration: none;
+  transition: box-shadow 180ms ease, transform 120ms var(--blank-ease);
+}
+.ema-article .ema-art-return svg { transition: translate 180ms var(--blank-ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .ema-article .ema-art-back:hover { border-color: var(--ema-pink); background: var(--ema-blush); color: var(--ema-pink); }
+  .ema-article .ema-art-back:hover svg { translate: -3px 0; }
+  .ema-article .ema-art-cat:hover { border-color: var(--ema-pink); background: var(--ema-pink); color: var(--ema-on-pink); }
+  .ema-article .ema-art-tags a:hover { border-color: var(--ema-pink); background: var(--ema-blush); }
+  .ema-article .ema-art-toc nav a:hover { color: var(--ema-pink); background: color-mix(in srgb, var(--ema-blush) 45%, transparent); }
+  .ema-article .ema-art-related .project-journal-links a:hover {
+    transform: translateY(-2px);
+    border-color: var(--ema-pink);
+    color: var(--ema-pink);
+    box-shadow: var(--ema-shadow-lift);
+  }
+  .ema-article .ema-art-related .project-journal-links a:hover svg { translate: 3px 0; }
+  .ema-article .ema-art-colophon .ema-art-colophon-link:hover svg { translate: 3px 0; }
+  .ema-article .ema-art-return:hover { box-shadow: var(--ema-shadow-lift); }
+  .ema-article .ema-art-return:hover svg { translate: 3px 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused="true"]) .ema-article :is(.ema-art-back, .ema-art-return):active { transform: scale(0.98); }
+}
+html[data-motion-paused="true"] .ema-article :is(.ema-art-back, .ema-art-back svg, .ema-art-return, .ema-art-return svg, .ema-art-toc-chevron, .ema-art-related .project-journal-links a, .ema-art-related .project-journal-links a svg) {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ema-article :is(.ema-art-back, .ema-art-back svg, .ema-art-return, .ema-art-return svg, .ema-art-toc-chevron, .ema-art-related .project-journal-links a, .ema-art-related .project-journal-links a svg) {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .ema-article .ema-art-shell {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 36px;
+  }
+  .ema-article .ema-art-sheet { padding: 28px 28px 24px; }
+}
+
+@media (max-width: 960px) {
+  .ema-article .ema-art-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 28px;
+  }
+  .ema-article .ema-art-toc {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 760px) {
+  .ema-article .ema-art-topline { margin-bottom: 18px; }
+  .ema-article .ema-art-sheet { padding: 24px 20px 20px; gap: 14px; }
+  .ema-article .ema-art-tape { width: 64px; height: 17px; right: 20px; }
+  .ema-article .ema-art-title { font-size: clamp(1.65rem, 6.2vw, 2.15rem); }
+  .ema-article .ema-art-lede { font-size: var(--blank-fs-sm, 0.875rem); line-height: 1.8; }
+  .ema-article .ema-art-colophon { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 18px; }
+  .ema-article .ema-art-colophon .site-colophon-rights {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px dashed var(--ema-pink-soft);
+  }
+  .ema-article .ema-art-foot { flex-direction: column; align-items: stretch; }
+  .ema-article .ema-art-return { justify-content: center; }
+}

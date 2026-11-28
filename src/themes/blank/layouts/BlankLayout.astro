@@ -79,6 +79,9 @@ const navItems = site.nav.map((item, index) => ({
           {navItems.map((item) => <a href={item.href} aria-current={item.active ? "page" : undefined}><span class="blank-nav-number" aria-hidden="true">{item.number}</span>{item.label}</a>)}
         </nav>
         <div class="blank-header-actions">
+          {/* Site search (2026-11-29): one button, the same square as the others at every size, that opens the search
+              window. No shortcut is shown up here; the footer keeps "⌘K". Hidden until the script can open the window. */}
+          <button class="blank-icon-button blank-theme-trigger" type="button" data-site-cmdk-open hidden aria-label={t("cmdk.trigger")} title={t("cmdk.trigger")}><Icon name="tabler:search" size={19} aria-hidden="true" /></button>
           <LanguageSwitcher />
           <button class="blank-icon-button blank-theme-trigger blank-mode-toggle" type="button" data-color-mode-toggle hidden aria-label={t("mode.label")} aria-pressed="false" title={t("mode.toDark")} data-label-dark={t("mode.toDark")} data-label-light={t("mode.toLight")}>
             <span class="blank-mode-moon" aria-hidden="true"><Icon name="tabler:moon" size={19} /></span>

@@ -188,6 +188,13 @@ URL 参数 `q`、`category`、`sort` 由公共核心读写，保留当前语言�
 
 2026-11-28 起，离散的分类切换、排序切换与重置操作在支持 View Transitions 的浏览器中以局部 `startViewTransition` 平滑过渡（过渡期间给 `html` 挂 `site-filtering`、给各条目写 `viewTransitionName` 与 `viewTransitionClass: "site-collection-item"`，在 `finished.finally` 与清理函数中移除）。搜索输入、历史恢复、`popstate`、收藏切架（`data-shelf-swap`）、暂停动效、系统减少动态以及保留自有 WAAPI 扫入动效的终末地主题均跳过此过渡。
 
+### 全站搜索的入口（2026-11-29）
+
+全站搜索窗口（`CommandPalette.astro` + `features/command-palette.mjs`）由带 `data-site-cmdk-open` 的元素打开，也可以按 `⌘K` / `Ctrl+K` 或 `/`。站主 2026-11-29 定下：Blank、终末地、明日方舟的顶栏各有一个搜索按钮，桌面和手机都一样，按下就弹出搜索窗口；顶栏不写快捷键（悬停提示也不写），页脚的「站内搜索 ⌘K」保留。樱色档案暂时不改（仍是页脚和控制台里的入口）。
+
+- Blank：顶栏右侧按钮组最前面，和语言、深浅色、主题按钮同样的 40px 描边方块（760px 及以下 44px），读屏名称和悬停提示都是 `cmdk.trigger`（站内搜索、站內搜尋、サイト内検索、Search）。它是带 `hidden` 的 `<button>`，脚本挂上搜索窗口后才显示，和页脚的入口一样。
+- 终末地、明日方舟：沿用原来顶栏的放大镜（`<a href="…/blog/#blank-search">`，没有脚本时去文字页），外观和位置不变，只把名称和悬停提示从「搜索文章 (⌘K)」改成 `cmdk.trigger`。
+
 ### 文章阅读
 
 在正文上设置 `data-site-prose`，在进度条的可缩放子元素上设置 `data-site-progress`，固定页头设置 `data-site-header`。进度元素由主题设置 `transform-origin: left` 及样式。目录容器使用 `data-site-toc`，内部为指向真实标题 id 的锚点链接；可选的 `[data-site-reading-pct]` 由 `reading.mjs` 同步写入阅读百分比（无 JavaScript 时由 `html:not([data-site-js="true"])` 隐藏）。公共核心设置进度条 `scaleX()`，并给当前章节链接设置 `aria-current="location"`；四套主题在支持 CSS Anchor Positioning 时通过 `anchor-name: --site-toc-active` 与 `nav::before` 的 `border-inline-start` 绘制平滑滑动高亮条，不支持时回退到静态左边框。

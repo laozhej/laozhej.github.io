@@ -63,8 +63,16 @@ test("Arknights' About page uses the supplied portrait as its decorative dossier
 test("Ema's About page keeps to one family of sakura tones and draws its manga page in code", () => {
   const page = read("src/themes/ema/pages/AboutPage.astro");
   assert.doesNotMatch(page, /tone-(blue|green|yellow|lavender|orange|slate)/, "the owner asked that the colours stay with the pink (2026-11-28)");
-  const css = read("src/themes/ema/styles/about.css");
-  for (const tone of ["blush", "rose", "petal", "cream"]) assert.match(css, new RegExp(`\\.ema-about \\.sk-${tone} \\{--fill:`), tone);
+  // The family lives in shelf.css, shared with the Collection and Friends pages (owner's choice for those, 2026-11-29).
+  const shelf = read("src/themes/ema/styles/shelf.css");
+  for (const tone of ["blush", "rose", "petal", "cream"]) assert.match(shelf, new RegExp(`\\.ema-shelf \\.sk-${tone} \\{--fill:`), tone);
+  assert.doesNotMatch(shelf, /\.tone-(pink|blue|green|lavender|yellow)/, "the five tag colours are gone");
+  for (const file of ["src/themes/ema/pages/CollectionPage.astro", "src/themes/ema/pages/FriendsPage.astro"]) {
+    assert.doesNotMatch(read(file), /tone-|"(blue|green|yellow|lavender)"/, file);
+  }
+  for (const file of ["collection.css", "friends.css"]) {
+    assert.doesNotMatch(read(`src/themes/ema/styles/${file}`), /#(e4d39f|f9f0d8|725d22|6a5c35|36301f|f5e3a0)\b/i, `${file}: no yellow`);
+  }
   const manga = read("src/themes/ema/components/AboutManga.astro");
   assert.doesNotMatch(manga, /<img|href=|url\(http/, "no pictures from anywhere: the page is drawn here");
   assert.match(page, /<figure class="about-manga" aria-hidden="true">/);

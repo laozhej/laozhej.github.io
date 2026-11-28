@@ -2,7 +2,11 @@
    a category card beside the shelf, genre filters and a search box on a dashed ticket line, works grouped under genre
    headings. The opening keeps Ema's CJK title and Latin subtitle; games keep the cabinets the owner chose on 2026-11-27
    (first laid out after the playroom of Yuimi-chaya's Fuyukawa Kagari theme, MIT License); anime and the other shelves use
-   poster cards in the same family. Tones come from shelf.css (--fill, --line, --tone-ink). */
+   poster cards in the same family. One sakura palette (the owner's choice, 2026-11-29, over the five tag colours the
+   page started with): cards are paper with neutral edges and grey genre text, so the covers carry the colour; pink
+   marks the current category, the owner's favourites and what the pointer is on. Heading chips take shelf.css's
+   sk-blush; nothing here is green, blue or yellow. */
+.ema-collection {--shelf-shade:var(--blank-line);--shelf-shade-hover:var(--ema-pink-soft);}
 
 /* Opening. */
 .collection-opening {display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:8px;}
@@ -24,10 +28,15 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
 .collection-side-kicker {padding:0 8px 10px;}
 .collection-index {display:grid;gap:4px;}
 .collection-index a {position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;padding:6px 8px 6px 6px;border-radius:12px;color:var(--blank-ink);font:600 var(--blank-fs-md, 15px)/1.3 var(--blank-serif);text-decoration:none;transition:background-color 180ms ease,color 180ms ease;}
-.collection-index .shelf-chip {width:34px;height:34px;border-radius:10px;transition:rotate 260ms cubic-bezier(.34,1.56,.64,1),scale 260ms cubic-bezier(.34,1.56,.64,1);}
-.collection-index-count {min-width:30px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;background:var(--fill);color:var(--tone-ink);font:600 var(--blank-fs-xs, 11px)/1.6 var(--mono);text-align:center;font-variant-numeric:tabular-nums;}
-.collection-index a[data-empty] .collection-index-count {border-style:dashed;background:transparent;color:var(--blank-muted);}
+/* Every category is in blush; only the current one lights up (a pink chip on the blush marker). Empty shelves are grey. */
+.collection-index .shelf-chip {width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--fill) 55%,var(--card));transition:rotate 260ms cubic-bezier(.34,1.56,.64,1),scale 260ms cubic-bezier(.34,1.56,.64,1),background-color 180ms ease;}
+.collection-index-count {min-width:30px;padding:1px 8px;border:1px solid var(--blank-line);border-radius:999px;background:transparent;color:var(--blank-muted);font:600 var(--blank-fs-xs, 11px)/1.6 var(--mono);text-align:center;font-variant-numeric:tabular-nums;}
+.collection-index a[data-empty] {color:var(--blank-muted);}
+.collection-index a[data-empty] .shelf-chip {border-style:dashed;border-color:var(--blank-line);background:transparent;color:var(--blank-muted);}
+.collection-index a[data-empty] .collection-index-count {border-style:dashed;}
 .collection-index a[aria-current="page"] {color:var(--tone-ink);}
+.collection-index a[aria-current="page"] .shelf-chip {border-color:var(--ema-pink);background:var(--ema-pink);color:var(--ema-on-pink);}
+.collection-index a[aria-current="page"] .collection-index-count {border-color:var(--line);background:var(--card);color:var(--tone-ink);}
 .collection-marker {position:absolute;inset:0;z-index:-1;border-radius:12px;background:var(--ema-blush);box-shadow:inset 0 0 0 1px var(--ema-pink-soft);--shelf-marker-duration:560ms;--shelf-marker-ease:cubic-bezier(.34,1.3,.64,1);}
 /* A blossom pinned to the current category, like a clip on a tab. */
 .collection-marker::after {content:"";position:absolute;top:-7px;right:-6px;width:18px;height:18px;background:var(--ema-blossom) center/contain no-repeat;}
@@ -45,9 +54,9 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
 .collection-filters fieldset {flex:0 1 auto;}
 .collection-filters fieldset {display:flex;flex-wrap:wrap;gap:10px;min-width:0;margin:0;padding:0;border:0;}
 .collection-filters button {display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 14px;border:1px solid var(--blank-line);border-radius:6px;background:var(--card);color:var(--blank-ink);font:inherit;font-size:var(--blank-fs-sm, 13px);font-weight:600;line-height:1;cursor:pointer;transition:transform 180ms var(--blank-ease),border-color 180ms ease;}
-.collection-filters button svg {color:var(--tone-ink,var(--ema-pink));}
+.collection-filters button svg {color:var(--ema-pink);}
 .collection-filters button span {font:var(--blank-fs-xs, 11px)/1 var(--mono);color:var(--blank-muted);}
-.collection-filters button[aria-pressed="true"] {border-color:var(--line,var(--ema-pink));background:var(--fill,var(--ema-blush));color:var(--tone-ink,var(--ema-pink));}
+.collection-filters button[aria-pressed="true"] {border-color:var(--ema-pink);background:var(--ema-blush);color:var(--ema-pink);}
 .collection-filters button[aria-pressed="true"] span {color:inherit;}
 .collection-filters .games-check {display:none;}
 .collection-filters button[aria-pressed="true"] .games-check {display:block;}
@@ -61,24 +70,28 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
 .collection-search button {position:relative;display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--blank-muted);cursor:pointer;}
 .collection-search button::before {content:"";position:absolute;inset:-4px;}
 .collection-groups {display:grid;gap:40px;}
-.ema-collection .collection-group-title {display:flex;align-items:center;gap:8px;margin:0 0 16px;color:var(--tone-ink);font:600 var(--blank-fs-md, 15px)/1.4 var(--blank-serif);}
-.collection-group-title::after {content:"";flex:1;border-top:1px dashed var(--line);}
-.collection-group-count {padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--fill);font:600 var(--blank-fs-xs, 11px)/1.6 var(--mono);}
+.ema-collection .collection-group-title {display:flex;align-items:center;gap:8px;margin:0 0 16px;color:var(--blank-ink);font:600 var(--blank-fs-md, 15px)/1.4 var(--blank-serif);}
+.collection-group-title svg {color:var(--ema-pink);}
+.collection-group-title::after {content:"";flex:1;border-top:1px dashed var(--ema-pink-soft);}
+.collection-group-count {padding:0 8px;border:1px solid var(--ema-pink-soft);border-radius:999px;background:var(--ema-blush);color:var(--ema-pink);font:600 var(--blank-fs-xs, 11px)/1.6 var(--mono);}
 .collection-no-results {display:grid;justify-items:center;gap:14px;padding:48px 16px;text-align:center;color:var(--blank-muted);font:italic var(--blank-fs-md, 15px)/1.8 var(--blank-serif);}
 .collection-no-results button {display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--blank-line);border-radius:999px;background:var(--card);color:var(--ema-pink);font:inherit;font-style:normal;font-size:var(--blank-fs-sm, 13.5px);font-weight:600;cursor:pointer;}
 
 /* Cabinets (games). */
 .games-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;align-items:stretch;}
-.game-cabinet {display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--blank-line);border-radius:8px;background:var(--card);box-shadow:5px 6px 0 var(--fill);transition:transform 200ms var(--blank-ease),box-shadow 200ms ease;}
-.game-cabinet.is-favorite {border-color:var(--ema-pink-soft);}
-.game-label {display:flex;align-items:center;justify-content:space-between;padding:12px 18px;font:600 var(--blank-fs-xs, 11px)/1 var(--mono);letter-spacing:.12em;color:var(--tone-ink);}
-.game-screen {position:relative;display:flex;align-items:flex-end;height:172px;overflow:hidden;border-block:1px solid var(--blank-line);background:radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1.1px,transparent 1.5px) 0 0/7px 7px,var(--fill);color:var(--tone-ink);}
+.game-cabinet {display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--blank-line);border-radius:8px;background:var(--card);box-shadow:5px 6px 0 var(--shelf-shade);transition:transform 200ms var(--blank-ease),box-shadow 200ms ease;}
+/* The owner's favourites: a pink edge and a blossom after the number. */
+.game-cabinet.is-favorite {border-color:color-mix(in srgb,var(--ema-pink) 45%,var(--blank-line));}
+.game-cabinet.is-favorite .game-label>span::after {content:"";display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;background:var(--ema-blossom) center/contain no-repeat;}
+.game-label {display:flex;align-items:center;justify-content:space-between;padding:12px 18px;font:600 var(--blank-fs-xs, 11px)/1 var(--mono);letter-spacing:.12em;color:var(--blank-muted);}
+.game-label svg {color:var(--ema-pink);}
+.game-screen {position:relative;display:flex;align-items:flex-end;height:172px;overflow:hidden;border-block:1px solid var(--blank-line);background:radial-gradient(color-mix(in srgb,var(--ema-pink-soft) 70%,transparent) 1.1px,transparent 1.5px) 0 0/7px 7px,var(--ema-blush);color:var(--ema-pink);}
 .ema-collection .game-screen img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 420ms var(--blank-ease);}
 /* A game without art shows its title on the screentone, in the wordmark face. */
 .game-screen>span {display:-webkit-box;overflow:hidden;margin:16px 18px;-webkit-box-orient:vertical;-webkit-line-clamp:3;font:400 1.35rem/1.15 var(--ema-title-font);overflow-wrap:anywhere;}
 .game-copy {display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 20px 20px;}
 .game-meta {display:flex;flex-wrap:wrap;gap:6px 12px;font-size:var(--blank-fs-xs, 12px);font-weight:700;line-height:1.6;}
-.game-meta .game-genre {color:var(--tone-ink);}
+.game-meta .game-genre {color:var(--blank-muted);}
 .game-meta .game-favorite {display:inline-flex;align-items:center;gap:4px;color:var(--ema-pink);}
 .game-meta .game-status {color:var(--blank-muted);}
 .game-cabinet .game-name {margin:2px 0 0;font:600 var(--blank-fs-lg, 1.3rem)/1.4 var(--blank-serif);letter-spacing:.02em;color:var(--blank-ink);overflow-wrap:anywhere;}
@@ -89,26 +102,29 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
 .game-cabinet .game-note {font-size:var(--blank-fs-sm, 13.5px);line-height:1.8;color:var(--blank-muted);}
 .game-cabinet .game-untranslated {font-size:var(--blank-fs-xs, 11px);line-height:1.6;color:var(--blank-muted);}
 .game-actions {width:100%;margin-top:auto !important;padding-top:16px;border-top:1px solid var(--blank-line);}
-.ema-collection .game-play {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:6px;background:var(--tone-ink);color:var(--card);font-size:var(--blank-fs-sm, 13.5px);font-weight:700;text-decoration:none;}
-.game-play svg:last-child {transition:translate 180ms var(--blank-ease);}
+/* Official site and Steam buttons: one quiet paper button everywhere, filled with pink under the pointer. */
+.ema-collection :is(.game-play,.ema-work-link) {border:1px solid var(--ema-line-strong);background:var(--card);color:var(--blank-ink);text-decoration:none;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease;}
+.ema-collection :is(.game-play,.ema-work-link) svg {color:var(--ema-pink);transition:translate 180ms var(--blank-ease),color 180ms ease;}
+.ema-collection .game-play {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:6px;font-size:var(--blank-fs-sm, 13.5px);font-weight:700;}
 
 /* Posters (anime and the other shelves): the cabinet's label strip over a 2:3 cover. */
 .collection-posters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;align-items:stretch;}
 /* Long shelves (e.g. 145 movies): defer rendering strictly below the initial fold (5 cols × 2 rows = 10 posters). */
 .collection-posters:not(.is-preview)>li:nth-child(n+11) {content-visibility:auto;contain-intrinsic-size:auto none auto 390px;}
-.ema-work {display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--blank-line);border-radius:8px;background:var(--card);box-shadow:4px 5px 0 var(--fill);transition:transform 220ms var(--blank-ease),box-shadow 220ms ease;}
+.ema-work {display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--blank-line);border-radius:8px;background:var(--card);box-shadow:4px 5px 0 var(--shelf-shade);transition:transform 220ms var(--blank-ease),box-shadow 220ms ease;}
 .ema-work .game-label {padding:9px 12px;font-size:var(--blank-fs-xs, 10px);letter-spacing:.1em;}
-.ema-work-cover {position:relative;aspect-ratio:2 / 3;overflow:hidden;border-block:1px solid var(--blank-line);background:radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) 1.1px,transparent 1.5px) 0 0/7px 7px,var(--fill);color:var(--tone-ink);}
-.ema-work-cover img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 420ms var(--blank-ease);}
+.ema-work-cover {position:relative;aspect-ratio:2 / 3;overflow:hidden;border-block:1px solid var(--blank-line);background:radial-gradient(color-mix(in srgb,var(--ema-pink-soft) 70%,transparent) 1.1px,transparent 1.5px) 0 0/7px 7px,var(--ema-blush);color:var(--ema-pink);}
+/* Scoped like .game-screen img so it outranks theme.css's body[data-ema] img {height:auto}: covers that are not quite 2:3
+   used to stop short and show a strip of screentone under the picture. */
+.ema-collection .ema-work-cover img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 420ms var(--blank-ease);}
 .ema-work-cover>span {position:absolute;right:12px;bottom:12px;left:12px;font:400 1.2rem/1.2 var(--ema-title-font);overflow-wrap:anywhere;}
 .ema-work-copy {display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 12px 14px;}
-.ema-work-genres {color:var(--tone-ink);font-size:var(--blank-fs-xs, 11.5px);font-weight:700;line-height:1.55;}
+.ema-work-genres {color:var(--blank-muted);font-size:var(--blank-fs-xs, 11.5px);font-weight:700;line-height:1.55;}
 .ema-work-name {margin:0;font:600 var(--blank-fs-md, 15px)/1.45 var(--blank-serif);color:var(--blank-ink);overflow-wrap:anywhere;}
 .ema-work-detail {font:var(--blank-fs-xs, 11.5px)/1.5 var(--mono);color:var(--blank-muted);}
 .ema-work-actions {margin-top:auto !important;padding-top:10px;}
-.ema-work-link {position:relative;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--fill);color:var(--tone-ink);font-size:var(--blank-fs-xs, 12px);font-weight:700;text-decoration:none;}
+.ema-work-link {position:relative;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;font-size:var(--blank-fs-xs, 12px);font-weight:700;}
 .ema-work-link::before {content:"";position:absolute;inset:-5px -2px;}
-.ema-work-link svg {transition:translate 180ms var(--blank-ease);}
 @container ema-shelf (min-width:520px) {.collection-posters {grid-template-columns:repeat(3,minmax(0,1fr));}}
 @container ema-shelf (min-width:680px) {.collection-posters {grid-template-columns:repeat(4,minmax(0,1fr));}}
 @container ema-shelf (min-width:840px) {.collection-posters {grid-template-columns:repeat(5,minmax(0,1fr));}}
@@ -119,7 +135,7 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
 @container ema-shelf (min-width:680px) {.collection-posters.is-preview>:nth-child(4) {display:flex;}}
 @container ema-shelf (min-width:840px) {.collection-posters.is-preview>:nth-child(5) {display:flex;}}
 
-/* An empty shelf: a screentone card with the shelf's own icon. */
+/* An empty shelf: a petal screentone card with the shelf's own icon. */
 .collection-empty {display:grid;justify-items:center;gap:6px;padding:56px 24px 60px;border:1px dashed var(--line);border-radius:16px;background:radial-gradient(color-mix(in srgb,var(--line) 60%,transparent) 1.1px,transparent 1.5px) 0 0/8px 8px,var(--fill);color:var(--tone-ink);text-align:center;}
 .collection-empty-art {display:grid;place-items:center;width:64px;height:64px;margin-bottom:10px;border:1px solid var(--line);border-radius:50%;background:var(--card);box-shadow:0 8px 20px rgba(96,74,60,.12);}
 .collection-empty p:first-of-type {font:500 var(--blank-fs-xl, 1.4rem)/1.5 var(--blank-serif);color:var(--blank-ink);}
@@ -135,13 +151,16 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
 
 @media(hover:hover) and (pointer:fine) {
   .collection-index a:not([aria-current="page"]):hover {background:color-mix(in srgb,var(--fill) 65%,transparent);}
+  .collection-index a:not([aria-current="page"],[data-empty]):hover .shelf-chip {background:var(--fill);}
   .collection-index a:hover .shelf-chip {rotate:-8deg;scale:1.06;}
-  .game-cabinet:hover {transform:translateY(-3px);box-shadow:7px 9px 0 var(--fill);}
+  .game-cabinet:hover {transform:translateY(-3px);box-shadow:7px 9px 0 var(--shelf-shade-hover);}
   .game-cabinet:hover .game-screen img {scale:1.04;}
-  .ema-work:hover {transform:translateY(-3px) rotate(-.4deg);box-shadow:6px 8px 0 var(--fill);}
+  .ema-work:hover {transform:translateY(-3px) rotate(-.4deg);box-shadow:6px 8px 0 var(--shelf-shade-hover);}
   .ema-work:hover .ema-work-cover img {scale:1.05;}
-  .collection-filters button:hover {transform:translateY(-1px);border-color:var(--line,var(--ema-pink));}
-  .game-play:hover svg:last-child,.ema-work-link:hover svg,.collection-see-all:hover svg {translate:2px -2px;}
+  .collection-filters button:hover {transform:translateY(-1px);border-color:var(--ema-pink);}
+  .ema-collection :is(.game-play,.ema-work-link):hover {border-color:var(--ema-pink);background:var(--ema-pink);color:var(--ema-on-pink);}
+  .ema-collection :is(.game-play,.ema-work-link):hover svg {color:inherit;}
+  .game-play:hover svg:last-child,.ema-work-link:hover svg:last-child,.collection-see-all:hover svg {translate:2px -2px;}
   .collection-see-all:hover {border-color:var(--ema-pink);color:var(--ema-pink);}
 }
 /* The ticket line stays under the header on tall windows. */
@@ -175,7 +194,7 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
   .collection-see-all {width:100%;justify-content:center;margin-left:0;}
   /* Compact cabinets: a slim label strip, a small screen beside the copy, and the 44px action close under the text. */
   .games-grid {grid-template-columns:minmax(0,1fr);gap:12px;}
-  .game-cabinet {display:grid;grid-template-columns:104px minmax(0,1fr);box-shadow:4px 5px 0 var(--fill);}
+  .game-cabinet {display:grid;grid-template-columns:104px minmax(0,1fr);box-shadow:4px 5px 0 var(--shelf-shade);}
   .game-label {grid-column:1 / -1;padding:7px 12px;font-size:var(--blank-fs-xs, 10px);}
   .game-label svg {width:15px;height:15px;}
   .game-screen {height:auto;min-height:0;border-bottom:0;border-right:1px solid var(--blank-line);}

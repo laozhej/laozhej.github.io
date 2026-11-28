@@ -2,16 +2,7 @@
    page drawn in code (the owner's layout, 2026-11-28), binder tabs, then chapters laid out for what each holds: polaroids,
    taped posters, admission tickets, a tool tray and a pinned memo. Cream paper and one family of sakura tones. */
 .ema-about {--about-gap:clamp(56px,7vw,88px);margin-top:8px;}
-/* One family of sakura tones (the owner asked on 2026-11-28 that the colours stay with the pink): blush, rose, the
-   palest petal and the paper's cream. Tone ink on its fill is at least 6:1 in both modes. */
-.ema-about .sk-blush {--fill:#fbe9ee;--line:#efc5d3;--tone-ink:#824759;}
-.ema-about .sk-rose {--fill:#f7dde6;--line:#e6afc2;--tone-ink:#863857;}
-.ema-about .sk-petal {--fill:#fdf4f7;--line:#f0d2dd;--tone-ink:#87445f;}
-.ema-about .sk-cream {--fill:#fbf3e9;--line:#ecd8c6;--tone-ink:#74503f;}
-html[data-color-mode="dark"] .ema-about .sk-blush {--fill:#3b2c38;--line:#7a4c63;--tone-ink:#f6c2d6;}
-html[data-color-mode="dark"] .ema-about .sk-rose {--fill:#45293a;--line:#8d4b6b;--tone-ink:#f8bfd3;}
-html[data-color-mode="dark"] .ema-about .sk-petal {--fill:#30283a;--line:#694b5f;--tone-ink:#f3cbdb;}
-html[data-color-mode="dark"] .ema-about .sk-cream {--fill:#322b2b;--line:#615049;--tone-ink:#efd8cb;}
+/* Tones: the sakura family of shelf.css (sk-blush, sk-rose, sk-petal, sk-cream). */
 .ema-about :is(h1,h2,h3,p,dl,dd) {margin:0;}
 
 /* The first screen: the owner's card on the left, the manga page on the right. */

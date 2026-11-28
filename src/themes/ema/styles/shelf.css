@@ -1,5 +1,5 @@
-/* Shared pieces of Sakura Archive's card pages (About, Games): paper cards,
-   the homepage tag colours, mono kickers, tinted heading chips and screentone covers. */
+/* Shared pieces of Sakura Archive's card pages (About, Collection, Friends): paper cards, the one family of
+   sakura tones, mono kickers, tinted heading chips and screentone covers. */
 .ema-shelf {
   --card:var(--ema-card); --card-shadow:var(--ema-shadow-flat); --frame:#ead6df;
   --round:var(--blank-sans);
@@ -9,16 +9,17 @@
 html[data-color-mode="dark"] .ema-shelf {--card-shadow:var(--ema-shadow-flat);--frame:#6d4c61;}
 .ema-shelf :is(h2,h3,p,ul,ol,figure) {margin:0;}
 .ema-shelf :is(ul,ol) {padding:0;list-style:none;}
-.ema-shelf .tone-pink {--fill:#fbe9ee;--line:#efc5d3;--tone-ink:#824759;}
-.ema-shelf .tone-blue {--fill:#e8f0f7;--line:#c4d6e8;--tone-ink:#315a78;}
-.ema-shelf .tone-green {--fill:#e9f2e8;--line:#c5dbc4;--tone-ink:#315e49;}
-.ema-shelf .tone-lavender {--fill:#efebf8;--line:#d6cdec;--tone-ink:#57467b;}
-.ema-shelf .tone-yellow {--fill:#f9f0d8;--line:#e4d39f;--tone-ink:#725d22;}
-html[data-color-mode="dark"] .ema-shelf .tone-pink {--fill:#3b2c38;--line:#7a4c63;--tone-ink:#f6c2d6;}
-html[data-color-mode="dark"] .ema-shelf .tone-blue {--fill:#262f3f;--line:#3f556f;--tone-ink:#bfe0f7;}
-html[data-color-mode="dark"] .ema-shelf .tone-green {--fill:#26332c;--line:#3f5a49;--tone-ink:#bfe9d3;}
-html[data-color-mode="dark"] .ema-shelf .tone-lavender {--fill:#302d45;--line:#524b76;--tone-ink:#d9ccfa;}
-html[data-color-mode="dark"] .ema-shelf .tone-yellow {--fill:#36301f;--line:#6a5c35;--tone-ink:#f5e3a0;}
+/* One family of sakura tones (the owner asked on 2026-11-28 that the colours stay with the pink, and chose it for the
+   Collection and Friends pages on 2026-11-29): blush, rose, the palest petal and the paper's cream. Tone ink on its
+   fill is at least 6:1 in both modes. */
+.ema-shelf .sk-blush {--fill:#fbe9ee;--line:#efc5d3;--tone-ink:#824759;}
+.ema-shelf .sk-rose {--fill:#f7dde6;--line:#e6afc2;--tone-ink:#863857;}
+.ema-shelf .sk-petal {--fill:#fdf4f7;--line:#f0d2dd;--tone-ink:#87445f;}
+.ema-shelf .sk-cream {--fill:#fbf3e9;--line:#ecd8c6;--tone-ink:#74503f;}
+html[data-color-mode="dark"] .ema-shelf .sk-blush {--fill:#3b2c38;--line:#7a4c63;--tone-ink:#f6c2d6;}
+html[data-color-mode="dark"] .ema-shelf .sk-rose {--fill:#45293a;--line:#8d4b6b;--tone-ink:#f8bfd3;}
+html[data-color-mode="dark"] .ema-shelf .sk-petal {--fill:#30283a;--line:#694b5f;--tone-ink:#f3cbdb;}
+html[data-color-mode="dark"] .ema-shelf .sk-cream {--fill:#322b2b;--line:#615049;--tone-ink:#efd8cb;}
 .shelf-kicker {font:600 var(--blank-fs-xs, 10px)/1.8 var(--mono);letter-spacing:.16em;color:var(--ema-pink);}
 .shelf-heading {display:flex;align-items:center;gap:14px;}
 .shelf-heading h2 {margin-top:2px;font:500 var(--blank-fs-xl, 1.45rem)/1.35 var(--blank-serif);color:var(--blank-ink);}

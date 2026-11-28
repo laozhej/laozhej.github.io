@@ -1,8 +1,164 @@
 ---
-// Shared page content and feature hooks, presented by the active theme layout. The decorations are the
-// article-page pilot (2026-11-15); Blank and Endfield pass nothing into these slots.
-import Page from "@/themes/blank/pages/ArticlePage.astro";
-import EmaLayout from "../layouts/EmaLayout.astro";
+// Sakura Archive's Article page (文章正文页, 2026-11-29): an independent sakura-paper reading sheet.
+// Preserves the frozen ArticleArt decorations (bookmark ribbon beside the title, desktop screentone corner and
+// fallen-petal coda) while replacing Blank's wrapper with Sakura Archive's cream title sheet,
+// sticky binder TOC, bookish prose accents and sakura colophon. Retains every shared reading hook: reading progress,
+// TOC tracking, reading-percentage readout, code copy/fold, heading anchors, image lightbox and translation fallback.
+import { Icon } from "astro-icon/components";
+import { site } from "@/lib/site";
+import { getThemedI18n as getI18n } from "@/core/themes/i18n";
+import { getSiteContent } from "@/core/i18n/content";
+import { getPublishedPosts } from "@/core/content/blog";
+import { readingStats } from "@/core/content/reading-time.mjs";
+import ProjectJournalLinks from "@/core/components/ProjectJournalLinks.astro";
+import { keepTails } from "@/core/i18n/wrap.mjs";
+import PageLayout from "../layouts/EmaLayout.astro";
 import ArticleArt from "../components/ArticleArt.astro";
+
+const { locale, t, href, categoryLabel, formatDate } = getI18n(Astro.url.pathname);
+const { profileIdentity } = getSiteContent(locale);
+const { frontmatter, body = "" } = Astro.props;
+const headings = (Astro.props.headings ?? []).filter((heading: { depth: number }) => heading.depth >= 2 && heading.depth <= 3);
+const title = `${frontmatter.seoTitle ?? frontmatter.title} | ${site.name}`;
+const description = frontmatter.seoDescription ?? frontmatter.description;
+const date = frontmatter.updatedDate ?? frontmatter.pubDate;
+const dateLabel = formatDate(date);
+const stats = readingStats(body);
+const formattedCount = new Intl.NumberFormat(locale).format(stats.count);
+const wordsLabel = t("article.words").replace("{n}", formattedCount);
+const readTimeLabel = t("article.readingTime").replace("{n}", String(stats.minutes));
+
+const posts = (await getPublishedPosts(locale)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const slug = Astro.url.pathname.replace(/\/$/, "").split("/").pop() ?? "";
+const at = posts.findIndex((post) => post.slug === slug);
+const serial = at < 0 ? "" : String(posts.length - at).padStart(2, "0");
+const categoryIcons: Record<string, string> = {
+  tech: "tabler:code",
+  creative: "tabler:palette",
+  anime: "tabler:sparkles",
+  life: "tabler:feather",
+};
 ---
-<Page layout={EmaLayout} {...Astro.props}><ArticleArt slot="header-art" part="header" /><ArticleArt slot="end-art" part="end" /><slot /></Page>
+<PageLayout title={title} description={description} isArticlePage article={frontmatter}>
+  <div class="ema-article">
+    <div class="ema-art-topline">
+      <a class="ema-art-back" href={href("/blog/")}>
+        <Icon name="tabler:arrow-left" size={16} aria-hidden="true" />
+        <span>{t("common.allArticles")}</span>
+      </a>
+      <p class="ema-art-kicker">
+        <span>{t("article.kicker")}</span>
+        {serial && <span class="ema-art-serial" aria-hidden="true">No.{serial}</span>}
+      </p>
+    </div>
+
+    <header class="ema-art-head" aria-labelledby="ema-article-title">
+      <div class="ema-art-sheet">
+        <span class="ema-art-tape" aria-hidden="true"></span>
+        <div class="ema-art-meta">
+          <a class="ema-art-cat" href={`${href("/blog/")}?category=${frontmatter.category}`}>
+            <Icon name={categoryIcons[frontmatter.category] ?? "tabler:bookmark"} size={14} aria-hidden="true" />
+            <span>{categoryLabel[frontmatter.category]}</span>
+          </a>
+          <span class="ema-art-meta-item">
+            <Icon name="tabler:calendar" size={14} aria-hidden="true" />
+            <time datetime={date.toISOString()}>{frontmatter.updatedDate ? t("article.updated") : ""}{dateLabel}</time>
+          </span>
+          {stats.count > 0 && (
+            <>
+              <span class="ema-art-meta-item site-read-meta">
+                <Icon name="tabler:notes" size={14} aria-hidden="true" />
+                <span>{wordsLabel}</span>
+              </span>
+              <span class="ema-art-meta-item site-read-meta">
+                <Icon name="tabler:clock" size={14} aria-hidden="true" />
+                <span>{readTimeLabel}</span>
+              </span>
+            </>
+          )}
+        </div>
+        <h1 id="ema-article-title" class="ema-art-title">{frontmatter.title}</h1>
+        <span class="ema-art-rule" aria-hidden="true"></span>
+        <p class="ema-art-lede">{frontmatter.description}</p>
+        {frontmatter.tags.length > 0 && (
+          <div class="ema-art-tags">
+            {frontmatter.tags.map((tag: string) => (
+              <a href={`${href("/blog/")}?q=${encodeURIComponent(tag)}`}>#{tag}</a>
+            ))}
+          </div>
+        )}
+      </div>
+      <ArticleArt part="header" />
+    </header>
+
+    <div class="ema-art-shell">
+      {headings.length > 0 && (
+        <aside class="ema-art-toc">
+          <details open>
+            <summary>
+              <span>{t("article.contents")}</span>
+              <span class="ema-art-toc-tail">
+                <span class="ema-art-toc-pct" data-site-reading-pct aria-hidden="true">0%</span>
+                <Icon class="ema-art-toc-chevron" name="tabler:chevron-down" size={16} aria-hidden="true" />
+              </span>
+            </summary>
+            <nav aria-label={t("article.toc")} data-site-toc>
+              {headings.map((heading: { depth: number; slug: string; text: string }) => (
+                <a class={`depth-${heading.depth}`} href={`#${heading.slug}`}>{heading.text}</a>
+              ))}
+            </nav>
+          </details>
+        </aside>
+      )}
+
+      <article class="ema-art-body"
+        data-copy-code={t("article.copyCode")}
+        data-copy-code-lang={t("article.copyCodeLang")}
+        data-copied={t("article.copied")}
+        data-copy-failed={t("article.copyFailed")}
+        data-copy-heading={t("article.copyHeading")}
+        data-lightbox-open={t("article.lightboxOpen")}
+        data-lightbox-label={t("article.lightboxLabel")}
+        data-lightbox-close={t("article.lightboxClose")}
+        data-code-expand={t("article.codeExpand")}
+        data-code-collapse={t("article.codeCollapse")}>
+        {frontmatter.locale !== locale && (
+          <p class="ema-art-notice" role="note">
+            <Icon name="tabler:language" size={18} aria-hidden="true" />
+            <span>{t("article.originalLanguage")}</span>
+          </p>
+        )}
+
+        <div class="blank-prose ema-prose" data-site-prose lang={frontmatter.locale}><slot /></div>
+        <ArticleArt part="end" />
+
+        <footer class="ema-art-end">
+          <p class="ema-art-endmark" aria-hidden="true"><span>{t("article.end")}</span></p>
+          <div class="ema-art-related"><ProjectJournalLinks /></div>
+          <div class="site-colophon ema-art-colophon">
+            <div class="site-colophon-block">
+              <p class="site-colophon-title">{t("article.colophonInfo")}</p>
+              <dl class="site-colophon-meta">
+                <div><dt>{t("article.colophonAuthor")}</dt><dd>{profileIdentity.displayName}</dd></div>
+                <div><dt>{t("article.colophonDate")}</dt><dd><time datetime={date.toISOString()}>{dateLabel}</time></dd></div>
+                {stats.count > 0 && <div><dt>{t("article.colophonLength")}</dt><dd>{wordsLabel} · {readTimeLabel}</dd></div>}
+              </dl>
+            </div>
+            <div class="site-colophon-block site-colophon-rights">
+              <p class="site-colophon-title">{t("article.colophonRights")}</p>
+              <p>{t("article.colophonRightsText")}</p>
+              <a class="ema-art-colophon-link" href={href("/credits/")}>{t("article.colophonCreditsLink")}<Icon name="tabler:arrow-right" size={16} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <div class="ema-art-foot">
+            <p class="ema-art-thanks">{keepTails(t("article.thanks"))}</p>
+            <a class="ema-art-return" href={href("/blog/")}>
+              <span>{t("article.back")}</span>
+              <Icon name="tabler:arrow-right" size={17} aria-hidden="true" />
+            </a>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+</PageLayout>

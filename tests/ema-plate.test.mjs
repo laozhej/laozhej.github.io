@@ -14,12 +14,12 @@ const files = (dir) => readdirSync(dir).flatMap((name) => {
   return statSync(path).isDirectory() ? files(path) : [path];
 });
 
-test("only Ema's Journal page fills the shared page head's art slot", () => {
+test("only Ema's Journal page mounts PagePlate in its archive heading art slot", () => {
   const fillers = files(src).filter((path) => path.endsWith(".astro") && /slot="(head-art|art)"/.test(readFileSync(path, "utf8")))
     .map((path) => path.slice(src.length));
   assert.deepEqual(fillers.sort(), ["themes/blank/pages/BlogIndexPage.astro", "themes/ema/pages/BlogIndexPage.astro"]);
   assert.match(read("themes/blank/pages/BlogIndexPage.astro"), /<slot name="head-art" slot="art" \/>/, "Blank only forwards the slot");
-  assert.match(read("themes/ema/pages/BlogIndexPage.astro"), /<PagePlate slot="head-art" motif="notebook" \/>/);
+  assert.match(read("themes/ema/pages/BlogIndexPage.astro"), /<PagePlate slot="art" motif="notebook" \/>/);
 });
 
 // Until 2026-11-27 the homepage storyboard drew the same pieces; since the owner's answer to roadmap question 15

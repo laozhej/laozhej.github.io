@@ -45,45 +45,10 @@ html[data-color-mode="dark"] .ema-about .about-avatar-mark {background:radial-gr
 .about-status li {display:flex;align-items:baseline;gap:6px;font-size:var(--blank-fs-sm, 14px);line-height:1.6;}
 .about-status svg {flex-shrink:0;align-self:center;color:var(--ema-pink);}
 
-/* The manga page, taped at its top and tilted the other way. */
-.about-manga {position:relative;margin:0;padding:10px;border:1px solid var(--blank-line);border-radius:4px;background:var(--card);box-shadow:0 18px 36px rgba(96,74,60,.16),0 2px 6px rgba(96,74,60,.08);rotate:2.2deg;}
-.about-manga-tape {position:absolute;z-index:1;top:-12px;left:50%;width:96px;height:24px;translate:-50% 0;rotate:-4deg;background:repeating-linear-gradient(90deg,#f8dbe6d9 0 6px,#fbe7eed9 6px 12px);box-shadow:0 1px 2px rgba(96,74,60,.18);}
-html[data-color-mode="dark"] .about-manga-tape {background:repeating-linear-gradient(90deg,#7a4c63d9 0 6px,#5e3d50d9 6px 12px);}
-.about-manga-art {display:block;width:100%;height:auto;
-  --am-paper:var(--ema-card); --am-ink:color-mix(in srgb,var(--blank-ink) 72%,transparent); --am-soft:color-mix(in srgb,var(--blank-ink) 30%,transparent);
-  --am-dot:color-mix(in srgb,var(--ema-pink-soft) 70%,transparent); --am-hatch:color-mix(in srgb,var(--blank-ink) 16%,transparent); --am-speed:color-mix(in srgb,var(--blank-ink) 22%,transparent);
-  --am-deep:color-mix(in srgb,var(--blank-ink) 14%,var(--ema-card)); --am-pink:color-mix(in srgb,var(--ema-pink-soft) 92%,var(--ema-card)); --am-bloom:color-mix(in srgb,var(--ema-pink-soft) 45%,var(--ema-card));
-  --sb-still-line:var(--am-ink); --sb-still-rule:var(--am-soft); --sb-still-paper:var(--am-paper); --sb-still-cover:color-mix(in srgb,var(--blank-ink) 10%,var(--ema-card));
-  --sb-still-deep:color-mix(in srgb,var(--blank-ink) 22%,var(--ema-card)); --sb-still-tea:color-mix(in srgb,var(--blank-muted) 16%,var(--ema-card)); --sb-still-pink:var(--am-pink);}
-.about-manga-art .am-sheet {fill:var(--am-paper);}
-.about-manga-art .am-paper {fill:var(--am-paper);}
-.about-manga-art .am-frame {fill:none;stroke:var(--am-ink);stroke-width:3;stroke-linejoin:round;}
-.about-manga-art .am-dot {fill:var(--am-dot);}
-.about-manga-art .am-hatch {stroke:var(--am-hatch);stroke-width:1.4;}
-.about-manga-art .am-line {fill:none;stroke:var(--am-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.about-manga-art .am-line.am-paper {fill:var(--am-paper);}
-.about-manga-art .am-line.am-deep,.about-manga-art .am-deep {fill:var(--am-deep);}
-.about-manga-art .am-line.am-pink {fill:var(--am-pink);}
-.about-manga-art .am-soft {stroke:var(--am-soft);}
-.about-manga-art .am-bold {stroke-width:2.6;}
-.about-manga-art .am-wall {fill:color-mix(in srgb,var(--am-paper) 70%,transparent);}
-.about-manga-art .am-glass {fill:none;}
-.about-manga-art .am-code {fill:var(--am-soft);}
-.about-manga-art .am-pink {fill:var(--am-pink);}
-.about-manga-art .am-cursor {fill:var(--am-ink);}
-.about-manga-art .am-speed path {stroke:var(--am-speed);stroke-width:1.5;}
-.about-manga-art .am-petal {fill:var(--am-pink);}
-.about-manga-art .am-bloom path {fill:var(--am-bloom);stroke:var(--am-ink);stroke-width:1.4;vector-effect:non-scaling-stroke;}
-.about-manga-art .am-core {fill:color-mix(in srgb,var(--ema-pink) 55%,var(--ema-card));}
-.about-manga-art .sb-still :is(path,rect,ellipse) {stroke:var(--sb-still-line);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;}
-.about-manga-art .sb-still .sb-still-paper {fill:var(--sb-still-paper);}
-.about-manga-art .sb-still .sb-still-cover {fill:var(--sb-still-cover);}
-.about-manga-art .sb-still .sb-still-deep {fill:var(--sb-still-deep);}
-.about-manga-art .sb-still .sb-still-tea {fill:var(--sb-still-tea);stroke:none;}
-.about-manga-art .sb-still .sb-still-pink {fill:var(--sb-still-pink);stroke:none;}
-.about-manga-art .sb-still :is(.sb-still-rule,.sb-still-rule *) {fill:none;stroke:var(--sb-still-rule);stroke-width:1;}
-.about-manga-art .sb-still .sb-still-line {fill:none;}
-.about-manga-art .sb-still .sb-still-band {fill:none;stroke:var(--sb-still-deep);stroke-width:2.4;}
+/* The frameless Ema portrait standing beside the profile card, softly feathered on its cropped edges. */
+.about-portrait {position:relative;justify-self:center;width:min(392px,100%);margin:0;filter:drop-shadow(0 12px 24px rgba(156,72,114,.14));}
+html[data-color-mode="dark"] .about-portrait {filter:drop-shadow(0 0 22px rgba(242,163,194,.16)) drop-shadow(0 14px 28px rgba(12,10,18,.45));}
+.about-portrait-img {display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%),linear-gradient(to right,transparent 0%,#000 5.5%,#000 94.5%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%),linear-gradient(to right,transparent 0%,#000 5.5%,#000 94.5%,transparent 100%);mask-composite:intersect;}
 .about-card-links {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;}
 .ema-about .about-links {display:flex;flex-wrap:wrap;gap:8px;}
 .about-links a {background:var(--card);color:var(--blank-ink);text-decoration:none;box-shadow:var(--ema-shadow-flat);transition:transform 160ms var(--blank-ease),border-color 180ms ease,color 180ms ease,box-shadow 180ms ease;}
@@ -196,8 +161,8 @@ html[data-motion-paused="true"] .ema-about .about-posters a:hover .about-poster-
 @media(max-width:899px) {
   .about-hero {grid-template-columns:minmax(0,1fr);gap:48px;}
   .about-card {rotate:-.4deg;}
-  /* Under the card, the manga page keeps to a readable size and its tilt. */
-  .about-manga {justify-self:center;width:min(440px,86%);rotate:1.6deg;}
+  /* Under the card, the frameless portrait stays centered and well-proportioned. */
+  .about-portrait {justify-self:center;width:min(340px,82%);}
   .about-desk {grid-template-columns:minmax(0,1fr);}
   .about-tickets {grid-template-columns:minmax(0,1fr);}
 }
@@ -209,7 +174,7 @@ html[data-motion-paused="true"] .ema-about .about-posters a:hover .about-poster-
   .about-card-id {grid-template-columns:88px minmax(0,1fr);gap:16px;}
   .about-avatar {width:88px;height:88px;}
   .ema-about .about-bio {font-size:var(--blank-fs-sm, 14.5px);}
-  .about-manga {width:84%;padding:7px;}
+  .about-portrait {width:min(300px,84%);}
   .about-blossom {width:28px;height:28px;}
   /* On a phone the tabs would not all fit, so they become the contents page of a book: number, chapter, a dotted
      leader and the count, one line each. */

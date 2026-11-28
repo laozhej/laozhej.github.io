@@ -228,11 +228,11 @@ Ema、终末地和明日方舟页脚的「回到顶部」链接带 `data-site-to
 
 站主要求樱色档案的关于页“展现出自己的风格，然后再保留原主题的特色”，不再照参考站做；看过第一版方向稿后，又指定“个人卡片在左侧，右边再放个漫画或者插图”，只用于樱色档案。`pages/AboutPage.astro` 不再用 Blank 的 `PageHead`：
 
-- 首屏：左边是斜贴着胶带的个人卡片（`profile.ts` 的头像、名字和 Nero、简介，`ema.about.letterTitle` / `letterBody`，社交链接和友情链接，四条现状），名字是页面唯一的 `h1`；右边是 `components/AboutManga.astro` 用代码画的一页漫画（四格：窗边樱花、写代码的显示器、游戏手柄、笔记本和茶杯），反方向倾斜，整个 `figure` 对读屏隐藏。900px 以下卡片在上、漫画缩小放在下面。
+- 首屏：左边是斜贴着胶带的个人卡片（`profile.ts` 的头像、名字和 Nero、简介，`ema.about.letterTitle` / `letterBody`，社交链接和友情链接，四条现状），名字是页面唯一的 `h1`；右边原为 `components/AboutManga.astro` 用代码画的一页漫画，2026-11-29 按站主要求替换为无框柔边艾玛立绘（`public/themes/ema/assets/about-portrait.webp`，来源 Pixiv `152171335` 非 AI 同人插画，去白底并对其底边与左右裁切边做柔雾羽化），整个 `figure` 对读屏隐藏。900px 以下卡片在上、立绘居中放在下面。
 - 目录：五个活页夹标签（编号、栏目名、真实数量），点了跳到对应一章；640px 以下变成一行一章、带点状引线的目录。
 - 五章：角色拍立得墙（先显示 12 个，其余由共用的 `data-site-disclosure` 展开）、动画海报（整张是链接）、游戏票根（整张是链接，图片来自 `games.ts`）、技术工具盘和近况便签并排。“更多游戏”仍链到收藏的游戏分类。
 - 颜色：这一页只用一族樱粉色调（`.sk-blush`、`.sk-rose`、`.sk-petal`、`.sk-cream`，写在 `styles/about.css`），不用首页标签的蓝、绿、黄、紫；色调字对底色至少 6:1，大号装饰编号至少 3:1。
-- 所有控件按设计就有至少 44px 高，不再需要不画任何东西的扩展层（`tests/ema-targets.test.mjs`）。`tests/about-pages.test.mjs` 守着色调和“漫画页里没有图片”这两条。
+- 所有控件按设计就有至少 44px 高，不再需要不画任何东西的扩展层（`tests/ema-targets.test.mjs`）。`tests/about-pages.test.mjs` 守着色调和右侧立绘插图这两条。
 
 ## 收藏（2026-11-28）
 

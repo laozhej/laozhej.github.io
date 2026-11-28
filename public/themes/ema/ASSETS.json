@@ -590,6 +590,36 @@
       "sha256": "d87dce04c3a14ecff30f0ea30bf8507abc150bfebe0b0139db625e2634319d9a",
       "bytes": 105690,
       "verified_on": "2026-11-28"
+    },
+    {
+      "id": "about-portrait",
+      "title": "사쿠라바 에마 (Sakura Archive About page portrait)",
+      "file": "assets/about-portrait.webp",
+      "placement": "about-hero-portrait",
+      "source_page": "https://www.pixiv.net/artworks/152171335",
+      "source_image": "https://i.pximg.net/img-master/img/2026/11/17/17/50/54/152171335_p0_master1200.jpg",
+      "source_status": "Verified against Pixiv artwork 152171335 (사쿠라바 에마, p0) by Mery (Pixiv user 24907809), posted 2026-11-17; Pixiv aiType=1 (non-AI). Owner's uploaded PNG matched the Pixiv master1200 rendition pixel-for-pixel (0.0 mean absolute RGB difference).",
+      "attribution": "Illustration by Mery (Pixiv user 24907809).",
+      "rights_notice": "Artwork rights belong to Mery. Fan work; character rights belong to Acacia.",
+      "rights_reference": "https://manosaba.com/guidelines",
+      "permission_status": "Permission for public website use is unconfirmed. Supplied by the site owner on 2026-11-29.",
+      "original_dimensions": [
+        705,
+        1200
+      ],
+      "original_sha256": "66d2a0c59c2e0210ab8b8bf94f2570c120341e76d75d76a2caf7070eaa55b38d",
+      "attachment_sha256": "c1ab996bb2cbfd7b4df1d2ec89fe0bff6dc63cae3929a198f4e7e0b434c63059",
+      "dimensions": [
+        705,
+        1200
+      ],
+      "has_alpha": true,
+      "format": "image/webp",
+      "processing": "Deterministic exterior flood-fill removal of the uniform white background and pale outer glow from corners (0,0), (704,0), (704,1199) with 1px white-fringe color unmixing, then WebP encoding (quality 92, alpha_quality 100). No generative AI.",
+      "generative_ai_used": false,
+      "sha256": "f024874ea641d3a6442a853ffa0f3b24ad139f6c18fca88f3246e96e7fa6f6e9",
+      "bytes": 167288,
+      "verified_on": "2026-11-29"
     }
   ]
 }

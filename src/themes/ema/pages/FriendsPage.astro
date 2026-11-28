@@ -1,7 +1,7 @@
 ---
 // Sakura Archive's Friends page (友链, owner's request 2026-11-28): friends as exchanged name cards on paper, three
-// across on a wide screen and one on a phone, in the About page's card grammar (the tones, the washi tape, the three
-// radius and shadow steps). Special links are lighter slips; this site's own card waits beside the exchange notes.
+// across on a wide screen and one on a phone, in the About page's card grammar (the washi tape, the three radius and
+// shadow steps) and its one family of sakura tones (shelf.css; the owner's choice for this page, 2026-11-29). Special links are lighter slips; this site's own card waits beside the exchange notes.
 // Everything shown comes from src/core/data/friends.ts through getFriendsPage; friends' own words keep their language.
 import { Icon } from "astro-icon/components";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
@@ -17,15 +17,15 @@ import "../styles/friends.css";
 
 const { locale, t, href, unit } = getI18n(Astro.url.pathname);
 const page = getFriendsPage(locale, t, Astro.site ?? "https://neroarataki.com");
-const tones = ["pink", "blue", "green", "lavender", "yellow"];
-const tone = (index: number) => `tone-${tones[index % tones.length]}`;
+const tones = ["blush", "rose", "petal", "cream"];
+const tone = (index: number) => `sk-${tones[index % tones.length]}`;
 const pad = (value: number) => String(value).padStart(2, "0");
 ---
 <PageLayout title={`${t("friends.title")} | ${site.name}`} description={t("friends.description")}>
   <PageHead index="06" title="Friends" label={t("friends.title")} description={t("friends.intro")} count={pad(page.listed.length)} unit={unit("friends.unit", page.listed.length)} />
   <div class="ema-friends ema-shelf" data-site-friends data-copied={t("article.copied")} data-copy-failed={t("article.copyFailed")}>
     <section class="friends-section" aria-labelledby="ema-friends-heading">
-      <div class="shelf-heading"><span class="shelf-chip tone-pink"><Icon name="tabler:heart-handshake" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">FRIEND CARDS</p><h2 id="ema-friends-heading">{t("friends.heading")}</h2></div></div>
+      <div class="shelf-heading"><span class="shelf-chip sk-blush"><Icon name="tabler:heart-handshake" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">FRIEND CARDS</p><h2 id="ema-friends-heading">{t("friends.heading")}</h2></div></div>
       {page.listed.length ? (
         <ul class="friends-cards">
           {page.listed.map((friend, index) => (
@@ -51,7 +51,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
     </section>
 
     <section class="friends-section" aria-labelledby="ema-friends-special">
-      <div class="shelf-heading"><span class="shelf-chip tone-blue"><Icon name="tabler:sparkles" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">SPECIAL LINKS</p><h2 id="ema-friends-special">{t("friends.specialHeading")}</h2></div></div>
+      <div class="shelf-heading"><span class="shelf-chip sk-rose"><Icon name="tabler:sparkles" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">SPECIAL LINKS</p><h2 id="ema-friends-special">{t("friends.specialHeading")}</h2></div></div>
       <p class="friends-note">{t("friends.specialIntro")}</p>
       <ul class="friends-slips">
         {page.special.map((link, index) => (
@@ -70,7 +70,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
     {page.lost.length > 0 && (
       <section class="friends-section" aria-labelledby="ema-friends-lost">
-        <div class="shelf-heading"><span class="shelf-chip tone-lavender"><Icon name="tabler:plug-connected-x" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">OUT OF REACH</p><h2 id="ema-friends-lost">{t("friends.lostHeading")}</h2></div></div>
+        <div class="shelf-heading"><span class="shelf-chip sk-cream"><Icon name="tabler:plug-connected-x" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">OUT OF REACH</p><h2 id="ema-friends-lost">{t("friends.lostHeading")}</h2></div></div>
         <details class="friends-lost">
           <summary>{t("friends.lostHeading")} · {pad(page.lost.length)}<Icon name="tabler:chevron-down" size={16} aria-hidden="true" /></summary>
           <p class="friends-note">{page.lostNote}</p>
@@ -93,12 +93,12 @@ const pad = (value: number) => String(value).padStart(2, "0");
     )}
 
     <section class="friends-section" id="friends-exchange" aria-labelledby="ema-friends-exchange">
-      <div class="shelf-heading"><span class="shelf-chip tone-green"><Icon name="tabler:id" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">LINK EXCHANGE</p><h2 id="ema-friends-exchange">{t("friends.exchangeHeading")}</h2></div><p class="friends-status">{t("friends.closed")}</p></div>
+      <div class="shelf-heading"><span class="shelf-chip sk-petal"><Icon name="tabler:id" size={20} aria-hidden="true" /></span><div><p class="shelf-kicker">LINK EXCHANGE</p><h2 id="ema-friends-exchange">{t("friends.exchangeHeading")}</h2></div><p class="friends-status sk-cream">{t("friends.closed")}</p></div>
       <p class="friends-note">{t("friends.closedNote")}{locale === "en" ? " " : ""}{t("friends.howTo")}</p>
       <div class="friends-exchange">
         <div class="friends-own">
           <p class="shelf-kicker">{t("friends.cardHeading")}</p>
-          <div class="friend-card friend-card--own tone-pink">
+          <div class="friend-card friend-card--own sk-blush">
             <span class="friend-tape" aria-hidden="true"></span>
             <FriendAvatar name={page.card.name} src="/apple-touch-icon.png" size={56} />
             <strong>{page.card.name}</strong>

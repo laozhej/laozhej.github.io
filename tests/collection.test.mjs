@@ -243,3 +243,23 @@ test("Ema keeps the owner's game cabinets on the games shelf and adds poster car
   assert.match(css, /html\[data-motion-paused="true"\] :is\(\.ema-collection,\.collection-opening\)/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
 });
+
+test("Ema's Collection and Friends pages keep to one family of sakura tones (owner's choice, 2026-11-29)", () => {
+  const shelf = read("src/themes/ema/styles/shelf.css");
+  for (const tone of ["blush", "rose", "petal", "cream"]) assert.match(shelf, new RegExp(`\\.ema-shelf \\.sk-${tone} \\{--fill:`), tone);
+  assert.doesNotMatch(shelf, /\.tone-(pink|blue|green|lavender|yellow)/, "the five tag colours are gone");
+  for (const file of ["src/themes/ema/pages/CollectionPage.astro", "src/themes/ema/pages/FriendsPage.astro"]) {
+    assert.doesNotMatch(read(file), /tone-|"(blue|green|yellow|lavender)"/, file);
+  }
+  const css = read("src/themes/ema/styles/collection.css");
+  for (const file of ["collection.css", "friends.css"]) {
+    assert.doesNotMatch(read(`src/themes/ema/styles/${file}`), /#(e4d39f|f9f0d8|725d22|6a5c35|36301f|f5e3a0)\b/i, `${file}: no yellow`);
+  }
+  // Pink marks only the current category, the owner's favourites and what the pointer is on.
+  assert.match(css, /\.collection-index a\[aria-current="page"\] \.shelf-chip \{[^}]*background:var\(--ema-pink\)/);
+  assert.match(css, /\.game-cabinet\.is-favorite \.game-label>span::after \{[^}]*var\(--ema-blossom\)/);
+  assert.match(css, /\.game-meta \.game-genre \{color:var\(--blank-muted\);\}/);
+  assert.match(css, /\.ema-work-genres \{color:var\(--blank-muted\);/);
+  // Covers fill their 2:3 frame: the rule must outrank theme.css's body[data-ema] img {height:auto}.
+  assert.match(css, /\.ema-collection \.ema-work-cover img \{[^}]*height:100%/);
+});

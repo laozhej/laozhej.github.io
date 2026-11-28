@@ -11,7 +11,7 @@ html[data-color-mode="dark"] .ema-shelf {--card-shadow:var(--ema-shadow-flat);--
 .ema-shelf :is(ul,ol) {padding:0;list-style:none;}
 /* One family of sakura tones (the owner asked on 2026-11-28 that the colours stay with the pink, and chose it for the
    Collection and Friends pages on 2026-11-29): blush, rose, the palest petal and the paper's cream. Tone ink on its
-   fill is at least 6:1 in both modes. */
+   fill is at least 6:1 in both modes. The values are the About page's (about.css keeps its own copy for .ema-about). */
 .ema-shelf .sk-blush {--fill:#fbe9ee;--line:#efc5d3;--tone-ink:#824759;}
 .ema-shelf .sk-rose {--fill:#f7dde6;--line:#e6afc2;--tone-ink:#863857;}
 .ema-shelf .sk-petal {--fill:#fdf4f7;--line:#f0d2dd;--tone-ink:#87445f;}

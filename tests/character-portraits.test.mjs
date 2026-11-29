@@ -34,7 +34,6 @@ test("every portrait file matches its recorded checksum, size and dimensions", (
 
 test("reframed portraits are square crops inside their source, at most 256px", () => {
   for (const asset of manifest.assets) {
-    if (!asset.crop) continue; // the two owner-marked circular crops are kept byte-for-byte
     const [left, top, right, bottom] = asset.crop.box;
     const [width, height] = asset.crop.sourceSize;
     assert.equal(right - left, bottom - top, `${asset.key}: square crop`);

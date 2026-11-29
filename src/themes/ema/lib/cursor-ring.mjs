@@ -29,6 +29,10 @@ const CONTROL = "a[href], button, summary, select, [role='button'], [role='switc
 const FIELD = "input:not([type]), input[type='text'], input[type='search'], input[type='email'], input[type='url'], input[type='tel'], input[type='password'], input[type='number'], textarea, [contenteditable=''], [contenteditable='true']";
 // Embedded documents (the comments frame) get the pointer's events; the ring waits outside.
 const EMBEDS = new Set(['IFRAME', 'EMBED', 'OBJECT']);
+// A frame from another site (giscus) runs in its own process: the page hears nothing when the pointer goes in, not
+// even a leave. So a pointer that falls silent right next to a frame is taken to have gone into it.
+const FRAME_NEAR = 32; // px around a frame
+const FRAME_QUIET = 120; // ms without a pointer event there
 const MAX = { w: 340, h: 76 };
 const PAD = 5; // gap between a control and the ring around it
 const NEAR = 12; // px around a control's box that still count as on it (the 44px hit areas reach up to 10 px out)
@@ -178,6 +182,8 @@ function createRing(doc, win) {
   const big = { el: null, at: 0 };
   const shapes = new WeakMap();
   let popover = false, shown = false, observer = null;
+  const frames = doc.getElementsByTagName?.('iframe') ?? [];
+  let frameTimer = 0;
 
   // ---------- the ring's element ----------
   function ensureHost() {
@@ -212,6 +218,7 @@ function createRing(doc, win) {
     win.cancelAnimationFrame(frame);
     frame = last = 0;
     win.clearTimeout(idleTimer); idleTimer = 0;
+    win.clearTimeout(frameTimer); frameTimer = 0;
     host?.remove();
     host = ring = pop = null;
     shown = false;
@@ -335,6 +342,24 @@ function createRing(doc, win) {
     else { textUntil = 0; if (next !== 'ring') lastTextAt = -Infinity; }
     mode = next;
     if (box) Object.assign(tgt, box);
+    watchFrames();
+  }
+
+  // Next to a frame, a pointer that stops sending events has most likely gone into it: let the ring go.
+  function watchFrames() {
+    win.clearTimeout(frameTimer); frameTimer = 0;
+    if (!inside || mode === 'hidden' || !frames.length) return;
+    let near = false;
+    for (const frame of frames) {
+      const box = frame.getBoundingClientRect();
+      if (box.width > 0 && gap(px, py, box) <= FRAME_NEAR) { near = true; break; }
+    }
+    if (!near) return;
+    const at = lastMove;
+    frameTimer = win.setTimeout(() => {
+      frameTimer = 0;
+      if (lastMove === at && inside) leave();
+    }, FRAME_QUIET);
   }
 
   // ---------- one frame: read, then write ----------

@@ -1,5 +1,11 @@
 // Owner-selected characters, preserving the requested order within each addition.
 // Artwork provenance and crop records: public/characters/ASSETS.json.
+import manifest from "../../../public/characters/ASSETS.json" with { type: "json" };
+
+// The portraits keep their file names, and the CDN and browsers cache them for hours, so a replaced
+// picture could keep showing the old one (2026-11-30). Each URL carries the first 8 hex digits of the
+// file's recorded SHA-256: a new picture gets a new address, unchanged ones keep theirs.
+const portraitVersion = new Map(manifest.assets.map((asset) => [asset.key, asset.sha256.slice(0, 8)]));
 const characters = [
   {
     key: "emma",
@@ -1060,6 +1066,6 @@ export function getFavoriteCharacters(locale: "zh-CN" | "zh-TW" | "ja" | "en") {
     key: item.key,
     title: item.title[locale],
     subtitle: ("subtitle" in item ? item.subtitle : item.work)[locale],
-    portrait: item.path,
+    portrait: `${item.path}?v=${portraitVersion.get(item.key)}`,
   }));
 }

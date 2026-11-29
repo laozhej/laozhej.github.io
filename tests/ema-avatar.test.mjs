@@ -81,7 +81,9 @@ test("every locale serves the same recorded portraits, Ema and Yuki from the Pix
     assert.deepEqual(xpFavorites.slice(0, 2).map((item) => item.key), ["emma", "yuki"]);
     assert.deepEqual(xpFavorites.map((item) => item.key).sort(), [...portraits.keys()].sort());
     for (const { key, portrait } of xpFavorites) {
-      assert.equal(portrait, portraits.get(key), `${locale}: ${key}`);
+      const asset = manifest.assets.find((item) => item.key === key);
+      // The query carries the file's checksum so a replaced picture never comes from a stale cache.
+      assert.equal(portrait, `${portraits.get(key)}?v=${asset.sha256.slice(0, 8)}`, `${locale}: ${key}`);
     }
   }
   // 2026-11-30: the owner replaced the two circular crops of an unrecorded screenshot with these artworks.

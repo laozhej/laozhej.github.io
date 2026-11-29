@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { projectsWithLogs } from "../src/core/content/project-logs.mjs";
 import { projectEntries, projectJournals } from "../src/core/data/projects.ts";
 import { messages } from "../src/core/i18n/messages.ts";
+import { emaMessages } from "../src/core/i18n/ema-messages.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (rel) => readFileSync(join(root, rel), "utf8");
@@ -91,4 +92,6 @@ test("the About pages keep the tools, under a heading that says so", () => {
   // The owner renamed the heading from 在做的事 to 常用工具 on 2026-11-29 (Blank, Endfield and Arknights use this key).
   const heading = { "zh-CN": "常用工具", "zh-TW": "常用工具", ja: "よく使うツール", en: "Tools I use" };
   for (const locale of locales) assert.equal(messages[locale]["about.practice"], heading[locale], locale);
+  // Ema has its own key; the owner asked for the same heading there on 2026-11-30 (was 正在学的技术).
+  for (const locale of locales) assert.equal(emaMessages[locale]["ema.about.techTitle"], heading[locale], `ema ${locale}`);
 });

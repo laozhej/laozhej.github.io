@@ -65,7 +65,9 @@ html[data-theme="arknights"]:lang(en) .ak-pagehead-title .ak-title-plate { font-
 /* Journal: the search rail beside the archive */
 .ak-page .ak-journal-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:32px clamp(32px,4vw,56px); align-items:start; }
 html[data-site-js="true"] .ak-journal-grid { grid-template-columns:15.5rem minmax(0,1fr); }
-.ak-page .ak-finder { position:sticky; top:calc(var(--ak-head) + 28px); }
+/* The rail sticks only beside the archive, under the same condition as the two columns: in one column it would hold
+   over the entries as they scroll by (2026-11-29, the owner's recording). */
+html[data-site-js="true"] .ak-page .ak-finder { position:sticky; top:calc(var(--ak-head) + 28px); }
 .ak-page .ak-finder-form { display:flex; flex-direction:column; gap:22px; }
 .ak-page .ak-finder-form>.ak-finder-label { margin-bottom:-12px; }
 .ak-page .ak-finder-sort { display:flex; flex-direction:column; gap:8px; }
@@ -130,7 +132,7 @@ html[data-site-js="true"] .ak-journal-grid { grid-template-columns:15.5rem minma
 @media(max-width:1023px) {
   .ak-page .ak-pagehead.ak-sector { padding-top:36px; }
   html[data-site-js="true"] .ak-journal-grid { grid-template-columns:minmax(0,1fr); }
-  .ak-page .ak-finder { position:static; }
+  html[data-site-js="true"] .ak-page .ak-finder { position:static; }
   .ak-page .ak-finder-form { display:grid; grid-template-columns:minmax(0,1fr) 12rem; gap:16px 20px; }
   .ak-page .ak-finder-form>.ak-finder-label { display:none; }
   .ak-page .ak-finder-form>.ak-field { grid-column:1; }

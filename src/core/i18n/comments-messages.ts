@@ -1,0 +1,48 @@
+// Article comments (Giscus, 2026-11-29), shared by every theme. Wording drafted by the agent; the owner may change it.
+// zh-TW says 留言 and 留言區 as Taiwanese sites do; the comment box itself is giscus's own, in the page's language.
+export const commentsMessages = {
+  "zh-CN": {
+    "comments.heading": "COMMENTS / 评论",
+    "comments.note": "用 GitHub 账号登录后可以留言和点表情，不登录也能看。四种语言的版本共用这一个评论区。",
+    "comments.frame": "评论区",
+    "comments.loading": "正在载入评论…",
+    "comments.slow": "评论区还没加载出来。它由 GitHub 提供，在部分地区访问较慢，可以稍后刷新，或到 GitHub 上查看。",
+    "comments.failed": "评论区没能加载。可以到 GitHub 上查看和参与讨论。",
+    "comments.noscript": "评论区需要 JavaScript。也可以到 GitHub 上查看和参与讨论。",
+    "comments.github": "到 GitHub 上查看",
+    "comments.newTab": "，在新窗口打开",
+  },
+  "zh-TW": {
+    "comments.heading": "COMMENTS / 留言",
+    "comments.note": "使用 GitHub 帳號登入後即可留言和按表情，不登入也能閱讀。四種語言的版本共用這個留言區。",
+    "comments.frame": "留言區",
+    "comments.loading": "正在載入留言…",
+    "comments.slow": "留言區還沒載入。它由 GitHub 提供，部分地區連線較慢，可以稍後重新整理，或到 GitHub 上查看。",
+    "comments.failed": "留言區無法載入。可以到 GitHub 上查看和參與討論。",
+    "comments.noscript": "留言區需要 JavaScript。也可以到 GitHub 上查看和參與討論。",
+    "comments.github": "到 GitHub 上查看",
+    "comments.newTab": "，在新視窗開啟",
+  },
+  ja: {
+    "comments.heading": "COMMENTS / コメント",
+    "comments.note": "コメントやリアクションには GitHub アカウントでのログインが必要です。読むだけならログインは要りません。4 つの言語版で同じコメント欄を共有しています。",
+    "comments.frame": "コメント欄",
+    "comments.loading": "コメントを読み込んでいます…",
+    "comments.slow": "コメント欄がまだ読み込まれていません。GitHub のサービスを使っているため、地域によっては時間がかかります。しばらくしてから再読み込みするか、GitHub でご覧ください。",
+    "comments.failed": "コメント欄を読み込めませんでした。GitHub で閲覧・参加できます。",
+    "comments.noscript": "コメント欄には JavaScript が必要です。GitHub でも閲覧・参加できます。",
+    "comments.github": "GitHub で見る",
+    "comments.newTab": "、新しいタブで開きます",
+  },
+  en: {
+    "comments.heading": "COMMENTS",
+    "comments.note": "Sign in with GitHub to comment or react; reading needs no account. All four language versions share this thread.",
+    "comments.frame": "Comments",
+    "comments.loading": "Loading comments…",
+    "comments.slow": "The comments haven’t loaded yet. They come from GitHub, which can be slow in some regions; try reloading later, or read them on GitHub.",
+    "comments.failed": "The comments couldn’t load. You can read and join the discussion on GitHub.",
+    "comments.noscript": "The comments need JavaScript. You can also read and join the discussion on GitHub.",
+    "comments.github": "Open on GitHub",
+    "comments.newTab": ", opens in a new tab",
+  },
+} as const;

@@ -510,6 +510,32 @@ html:not([data-site-js="true"]) .ema-article .ema-art-toc-pct { display: none; }
 }
 .ema-article .ema-art-return svg { transition: translate 180ms var(--blank-ease); }
 
+/* Article comments (Giscus, 2026-11-29): a blossom and the label on a dashed sakura rule, like the END mark. */
+.ema-article .ema-art-comments { margin-top: 44px; padding-top: 0; border-top: 0; }
+.ema-article .ema-art-comments .site-comments-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ema-pink);
+  font: 600 var(--blank-fs-xs, 0.75rem)/1.5 var(--blank-mono);
+  letter-spacing: 0.14em;
+  text-transform: none;
+}
+.ema-article .ema-art-comments .site-comments-title::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--ema-blossom) center / contain no-repeat;
+}
+.ema-article .ema-art-comments .site-comments-title::after {
+  content: "";
+  flex: 1;
+  margin-left: 4px;
+  border-top: 1px dashed var(--ema-pink-soft);
+}
+.ema-article .ema-art-comments .site-comments-github { color: var(--ema-pink); font-weight: 600; text-decoration: none; }
+
 @media (hover: hover) and (pointer: fine) {
   .ema-article .ema-art-back:hover { border-color: var(--ema-pink); background: var(--ema-blush); color: var(--ema-pink); }
   .ema-article .ema-art-back:hover svg { translate: -3px 0; }

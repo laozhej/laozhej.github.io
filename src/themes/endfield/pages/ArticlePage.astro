@@ -11,6 +11,7 @@ import { getSiteContent } from "@/core/i18n/content";
 import { getPublishedPosts } from "@/core/content/blog";
 import { readingStats } from "@/core/content/reading-time.mjs";
 import ProjectJournalLinks from "@/core/components/ProjectJournalLinks.astro";
+import ArticleComments from "@/core/components/ArticleComments.astro";
 import { keepTails } from "@/core/i18n/wrap.mjs";
 import PageLayout from "../layouts/EndfieldLayout.astro";
 
@@ -93,6 +94,7 @@ const serial = at < 0 ? "" : String(posts.length - at).padStart(3, "0");
             <p class="ef-article-thanks">{keepTails(t("article.thanks"))}</p>
             <p class="ef-hero-actions"><a class="ef-button ef-button--quiet" href={href("/blog/")}>{t("article.back")}<Icon name="tabler:arrow-right" size={17} aria-hidden="true" /></a></p>
           </footer>
+          <ArticleComments class="ef-comments" />
         </article>
       </div>
     </div>

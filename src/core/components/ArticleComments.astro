@@ -1,0 +1,60 @@
+---
+// Article comments (Giscus, owner's choice 2026-11-29), rendered by every theme's article page after its closing lines.
+// The section carries what src/core/features/comments.mjs needs to build giscus's frame once the reader scrolls near
+// it; nothing is fetched from giscus before then. Without JavaScript it offers the discussion on GitHub instead.
+// Renders nothing until src/core/data/comments.ts has its category id (the owner's GitHub setup).
+import { Icon } from "astro-icon/components";
+import { comments, commentsEnabled, commentTerm, discussionsUrl } from "@/core/data/comments";
+import { giscusThemeVersion } from "@/core/content/giscus-themes.mjs";
+import { getThemedI18n } from "@/core/themes/i18n";
+import { getTheme } from "@/core/themes/routing.mjs";
+
+interface Props { class?: string }
+const { class: className } = Astro.props;
+const { locale, t } = getThemedI18n(Astro.url.pathname);
+const theme = getTheme(Astro.url.pathname);
+const slug = Astro.url.pathname.replace(/\/$/, "").split("/").pop() ?? "";
+const enabled = commentsEnabled() && Boolean(slug);
+// giscus fetches its theme cross-origin over https, so the address is always the deployed site's.
+const themeUrl = (mode: "light" | "dark") => {
+  const name = `${theme}-${mode}`;
+  return new URL(`/giscus/${name}.css?v=${giscusThemeVersion(name)}`, Astro.site ?? "https://neroarataki.com").href;
+};
+const github = discussionsUrl(slug);
+---
+{enabled && (
+  <section class:list={["site-comments", className]} id="site-comments" aria-labelledby="site-comments-title"
+    data-site-comments
+    data-repo={comments.repo}
+    data-repo-id={comments.repoId}
+    data-category={comments.category}
+    data-category-id={comments.categoryId}
+    data-term={commentTerm(slug)}
+    data-lang={locale}
+    data-reactions={comments.reactions ? "1" : "0"}
+    data-input-position={comments.inputPosition}
+    data-theme-light={themeUrl("light")}
+    data-theme-dark={themeUrl("dark")}
+    data-origin={comments.origin}
+    data-frame-title={t("comments.frame")}
+    data-slow={t("comments.slow")}
+    data-failed={t("comments.failed")}>
+    <header class="site-comments-head">
+      <h2 class="site-comments-title" id="site-comments-title">{t("comments.heading")}</h2>
+      <p class="site-comments-note">{t("comments.note")}</p>
+    </header>
+    <div class="site-comments-frame" data-site-comments-frame></div>
+    <p class="site-comments-status" data-site-comments-status role="status" hidden>{t("comments.loading")}</p>
+    <p class="site-comments-fallback" data-site-comments-fallback hidden>
+      <a class="site-comments-github" href={github} target="_blank" rel="noopener" aria-label={`${t("comments.github")}${t("comments.newTab")}`}>
+        <Icon name="tabler:brand-github" size={16} aria-hidden="true" /><span>{t("comments.github")}</span><Icon name="tabler:arrow-up-right" size={15} aria-hidden="true" />
+      </a>
+    </p>
+    <noscript>
+      <p class="site-comments-status">{t("comments.noscript")}</p>
+      <p class="site-comments-fallback">
+        <a class="site-comments-github" href={github} target="_blank" rel="noopener" aria-label={`${t("comments.github")}${t("comments.newTab")}`}>{t("comments.github")}</a>
+      </p>
+    </noscript>
+  </section>
+)}

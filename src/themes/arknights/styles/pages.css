@@ -371,3 +371,10 @@ html[data-theme="arknights"]:not([data-color-mode="dark"]) .ak-viewfinder-shot.i
 .ak-page .ak-contact-frame { text-align:center; }
 .ak-page .ak-contact-frame .site-zoom-trigger { display:inline-block; width:auto; vertical-align:top; }
 .ak-page .ak-contact-frame img { margin-inline:auto; }
+/* Article comments (Giscus, 2026-11-29): the heading repeats the END mark's pattern (signal square, label, ink rule). */
+.ak-page .ak-comments { margin-top:56px; padding-top:0; border-top:0; }
+.ak-page .ak-comments .site-comments-title { display:flex; align-items:center; gap:14px; font:500 12px/1.6 var(--ak-mono); letter-spacing:.12em; color:var(--ak-ink-2); }
+.ak-page .ak-comments .site-comments-title::before { content:""; width:10px; height:10px; background:var(--ak-signal); }
+.ak-page .ak-comments .site-comments-title::after { content:""; flex:1; height:1px; background:var(--ak-ink); }
+.ak-page .ak-comments .site-comments-note { color:var(--ak-ink-2); }
+.ak-page .ak-comments .site-comments-github { color:var(--ak-ink); font-weight:700; }

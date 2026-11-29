@@ -11,6 +11,7 @@ import { getSiteContent } from "@/core/i18n/content";
 import { getPublishedPosts } from "@/core/content/blog";
 import { readingStats } from "@/core/content/reading-time.mjs";
 import ProjectJournalLinks from "@/core/components/ProjectJournalLinks.astro";
+import ArticleComments from "@/core/components/ArticleComments.astro";
 import { keepTails } from "@/core/i18n/wrap.mjs";
 import PageLayout from "../layouts/EmaLayout.astro";
 import ArticleArt from "../components/ArticleArt.astro";
@@ -158,6 +159,7 @@ const categoryIcons: Record<string, string> = {
             </a>
           </div>
         </footer>
+        <ArticleComments class="ema-art-comments" />
       </article>
     </div>
   </div>

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BACK_TO_TOP_HOLD_MS, mountBackToTop } from "../src/core/features/back-to-top.mjs";
+import { BACK_TO_TOP_HOLD_MS, mountBackToTop, GLIDE_LINKS } from "../src/core/features/back-to-top.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -39,7 +39,7 @@ function fixture({ reduced = false, paused = false, inline = "" } = {}) {
   const scrollend = () => [...(winListeners.get("scrollend") ?? [])].forEach((callback) => callback());
   const scrollendListeners = () => winListeners.get("scrollend")?.size ?? 0;
   const runTimers = () => { const pending = [...timers.values()]; timers.clear(); pending.forEach(({ callback }) => callback()); };
-  const topLink = { closest: (query) => (query === "a[data-site-top]" ? {} : null) };
+  const topLink = { closest: (query) => (query === GLIDE_LINKS ? {} : null) };
   const otherLink = { closest: () => null };
   // The router's own click listener stands in for the jump it performs during the same click.
   const seen = [];
@@ -137,4 +137,12 @@ test("Ema, Endfield and Arknights mark their footer link; Blank keeps its own sm
   const blank = read("src/themes/blank/styles/theme.css");
   assert.match(blank, /html\[data-theme="blank"\] \{[^}]*scroll-behavior: smooth;/);
   assert.match(blank, /html\[data-theme="blank"\]\[data-motion-paused="true"\] \{ scroll-behavior: auto; \}/);
+});
+
+test("the article's table of contents glides like the back-to-top links (2026-11-29)", () => {
+  assert.equal(GLIDE_LINKS, "a[data-site-top], [data-site-toc] a[href^='#']");
+  for (const theme of ["blank", "ema", "endfield", "arknights"]) {
+    const page = readFileSync(new URL(`../src/themes/${theme}/pages/ArticlePage.astro`, import.meta.url), "utf8");
+    assert.match(page, /data-site-toc>\{headings\.map\([^)]*\) => <a class=\{`depth-\$\{heading\.depth\}`\} href=\{`#\$\{heading\.slug\}`\}|data-site-toc>\s*\{headings\.map/, theme);
+  }
 });

@@ -550,6 +550,23 @@ body[data-blank] .expressive-code .header { border-radius: 0; }
 .site-colophon-meta dd { color: var(--blank-ink); font-variant-numeric: tabular-nums; }
 .site-colophon-rights > p:not(.site-colophon-title) { color: var(--blank-muted); font-size: var(--blank-fs-sm, .875rem); line-height: 1.8; }
 .site-colophon-rights > .blank-text-link { margin-top: 2px; }
+/* Article comments (Giscus, 2026-11-29): a heading and a note over giscus's frame, which fades in once giscus has drawn.
+   Every theme renders src/core/components/ArticleComments.astro; the themes restyle the heading, the frame is themed by
+   src/core/content/giscus-themes.mjs. Two-class selectors keep Blank's :where() margin reset from winning. */
+.site-comments { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--blank-line); scroll-margin-top: 96px; }
+.site-comments .site-comments-head { display: grid; gap: 8px; margin: 0 0 20px; }
+.site-comments .site-comments-title { margin: 0; font: 600 var(--blank-fs-xs, .75rem)/1.6 var(--blank-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blank-muted); }
+.site-comments .site-comments-note { margin: 0; max-width: 42em; color: var(--blank-muted); font-size: var(--blank-fs-sm, .875rem); line-height: 1.8; }
+.site-comments .site-comments-iframe { display: block; width: 100%; height: 1px; border: 0; opacity: 0; transition: opacity .32s var(--blank-ease); }
+/* Until giscus reports its height the frame takes (almost) no room, so the loading line sits right under the note. One
+   pixel rather than none: browsers stop drawing cross-origin frames with no area, and giscus would never report. */
+.site-comments[data-comments-ready] .site-comments-iframe { min-height: 150px; opacity: 1; }
+.site-comments[data-comments-failed] .site-comments-iframe { display: none; }
+.site-comments .site-comments-status { margin: 12px 0 0; color: var(--blank-muted); font-size: var(--blank-fs-sm, .875rem); line-height: 1.8; }
+.site-comments .site-comments-fallback { margin: 4px 0 0; }
+.site-comments .site-comments-github { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--blank-ink); font-size: var(--blank-fs-sm, .875rem); text-decoration: underline; text-underline-offset: 4px; }
+html[data-motion-paused="true"] .site-comments .site-comments-iframe { transition: none; }
+@media (prefers-reduced-motion: reduce) { .site-comments .site-comments-iframe { transition: none; } }
 .blank-anime-note { margin-top: 4px; color: var(--blank-ink); font-size: var(--blank-fs-xs, .75rem); line-height: 1.6; }
 
 .blank-not-found { min-height: 55svh; }
@@ -1320,3 +1337,23 @@ html[data-site-js="true"] [data-site-serendipity][hidden] { display: block; }
   line-height: 1.5;
 }
 .project-journal-links svg { flex: none; }
+
+/* Interaction polish (2026-11-29, owner's request to improve the site's other interactions).
+   Press feedback for all four themes: every link, button and disclosure dims while it is held, by mouse or finger,
+   so a tap on a phone answers at once (taps have no grey highlight here: see -webkit-tap-highlight-color above).
+   filter: opacity() multiplies with an element's own opacity, so faint controls stay fainter than full ones. The frozen
+   Arknights and Endfield homepages keep their own behaviour. iOS applies :active because the prefetcher listens for
+   touchstart on the document. No movement, so it also runs when motion is paused or reduced. */
+html { --site-press: .62; }
+html[data-theme="ema"] { --site-press: .74; }
+html:is([data-theme="endfield"], [data-theme="arknights"]) { --site-press: .7; }
+body[data-blank] :where(a[href], button:not(:disabled), summary, [role="button"]):not(main:has(.ak-hero, .ef-hero) *):active { filter: opacity(var(--site-press)); }
+/* Blank: the table of contents previews its current-section rule under the pointer, unselected filters preview the
+   underline of the selected one, and the footer's RSS link gets a 44 px wide target. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="blank"] .blank-toc a:not([aria-current]):hover { border-left-color: var(--blank-control-line); color: var(--blank-ink); }
+  html[data-theme="blank"] .blank-filters button:not([aria-pressed="true"]):hover { color: var(--blank-ink); }
+  html[data-theme="blank"] .blank-filters button:not([aria-pressed="true"]):hover::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px; background: var(--blank-ink); }
+}
+html[data-theme="blank"] .blank-footer-bottom > a[href$="/rss.xml"] { position: relative; }
+html[data-theme="blank"] .blank-footer-bottom > a[href$="/rss.xml"]::after { content: ""; position: absolute; inset: 0 -11px; }

@@ -35,7 +35,8 @@
 2026-11-28，按站主要求，樱色档案首页舞台背景分镜（`public/themes/ema/storyboard/panel-01-*.webp` 至 `panel-10-*.webp`）与首页胶囊下落区背景（`signal-backdrop-ema.webp`）采用站主提供的 8 件 Pixiv 人类绘制同人漫画与插画（经逐一核对 Pixiv 元数据均为非生成式 AI 作品）。仅进行矩形分镜裁切、白底展平、等比例 Lanczos3 缩放与 WebP 编码，未使用生成式 AI；浅深色融纸色调由页面样式控制。原作品版权归各自画师与原角色权利人所有，**公开网站使用授权待核实**。详细裁切坐标、原始与输出 SHA-256 见 [艾玛主题素材清单](public/themes/ema/ASSETS.json)：
 
 - [Pixiv 139533184](https://www.pixiv.net/artworks/139533184)《まのさば漫画1》— 天然パーマ（2026-01-04，右上和服甘酒分镜）
-- [Pixiv 147394681](https://www.pixiv.net/artworks/147394681)《【まのさば】特技を披露するエマヒロ漫画》— poto（2026-07-19，右中鼓腮特写与中左上双人分镜）
+- [Pixiv 147394681](https://www.pixiv.net/artworks/147394681)《【まのさば】特技を披露するエマヒロ漫画》— poto（2026-07-19，中左上双人分镜）
+- [Pixiv 151547541](https://www.pixiv.net/artworks/151547541)《桜羽エマ》— tolLight（2026-11-01，Pixiv `aiType=1` 非 AI，2026-11-29 替换右中分镜）
 - [Pixiv 151609168](https://www.pixiv.net/artworks/151609168)《或る少女の残光録》— をめ（2026-11-02，最右侧上下艾玛／希罗樱粉瞳双联竖格）
 - [Pixiv 149583595](https://www.pixiv.net/artworks/149583595)《エマヒロ》— とるちゃ（2026-09-12，右下怀抱玩偶与中右上方玩偶分镜）
 - [Pixiv 128734763](https://www.pixiv.net/artworks/128734763)《チマメとお花見》— yuru master（2025-03-29，左下赏樱落花分镜）

@@ -6,15 +6,13 @@ import "@fontsource/gloock/latin-400.css";
 import "@fontsource-variable/nunito/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import nunitoLatin from "@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url";
-// Falling petals: Sakura.js (MIT), started by ../lib/sakura.mjs.
-import "sakura-js/dist/sakura.min.css";
-import sakuraScript from "sakura-js/dist/sakura.min.js?url&no-inline";
 import "../styles/theme.css";
 import "../styles/plate.css";
 import "../styles/article.css";
 import "../styles/works.css";
 import "../styles/journal.css";
 import "../styles/article-page.css";
+import "../styles/petals.css";
 import { Icon } from "astro-icon/components";
 import { site } from "@/lib/site";
 import { getI18n, localizePath } from "@/core/i18n";
@@ -33,6 +31,7 @@ import { getFontSources } from "@/core/fonts/sources";
 import CommandPalette from "@/core/components/CommandPalette.astro";
 import { pageTransition } from "@/core/navigation/animations.mjs";
 import { TRACKS } from "../lib/radio.mjs";
+import { emaPetals, petalStyle } from "../lib/petals.mjs";
 const { locale, t } = getI18n(Astro.url.pathname);
 const fonts = getFontSources(["ema-text", "noto-serif"], locale);
 const preloadFonts = [...fonts.preload.filter((name) => !name.startsWith("noto-serif-")), "zhuque-fangsong"];
@@ -71,7 +70,6 @@ const navHints: Record<string, string> = { home: "front page", blog: "notes", pr
     <title>{title}</title><SiteMeta title={title} description={description} siteName={brand} isArticlePage={isArticlePage} article={article} />
     {preloadFonts.map((name) => <link rel="preload" href={`/fonts/site/${name}.woff2`} as="font" type="font/woff2" crossorigin />)}
     {locale === "en" && <link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />}
-    <script is:inline defer src={sakuraScript}></script>
     <SiteNavigation />
   </head>
   <body data-blank data-ema data-ema-home={home ? "" : undefined}>
@@ -127,12 +125,15 @@ const navHints: Record<string, string> = { home: "front page", blog: "notes", pr
         </div>
       </section>
     </div>
-    <div class="ema-sakura" aria-hidden="true"></div>
+    {/* Falling petals (../lib/petals.mjs, ../styles/petals.css). */}
+    <div class="ema-sakura" aria-hidden="true">{emaPetals().map((petal) => <span class="ema-petal" data-depth={petal.depth} data-shape={petal.shape} data-sway={petal.sway} data-flip={petal.flip} style={petalStyle(petal)}><span><i></i></span></span>)}</div>
     <CommandPalette />
     <script>
       import { registerThemeRuntime } from "@/core/themes/runtime.mjs";
       import { mountEma } from "../lib/runtime.mjs";
+      import { keepPetalsFalling } from "../lib/petals.mjs";
       registerThemeRuntime("ema", mountEma);
+      keepPetalsFalling(document);
     </script>
     {/* Native links work before window.load and without JS. After the content, a slow fallback
         stylesheet lets the page paint using the preloaded faces. */}

@@ -33,10 +33,24 @@ export function tickPlace(top, viewHeight, scrollable) {
 }
 
 // The rail's word while it changes: letters already reached are final, the rest are stand-in capitals. Spaces stay.
-export function decodeFrame(final, progress, random = Math.random) {
+// A Chinese or Japanese character is stood in for by another one from `wide` (characters the page already shows, so no
+// font has to load and the label keeps its width); without any, it stays as it is.
+const WIDE = /[぀-ヿ㐀-鿿豈-﫿]/u;
+export function decodeFrame(final, progress, random = Math.random, wide = "") {
   const chars = [...final];
+  const pool = [...wide];
   const locked = Math.floor(Math.min(1, Math.max(0, progress)) * chars.length);
-  return chars.map((ch, index) => (index < locked || ch === " " ? ch : LETTERS[Math.floor(random() * LETTERS.length) % LETTERS.length])).join("");
+  const pick = (set) => set[Math.floor(random() * set.length) % set.length];
+  return chars.map((ch, index) => {
+    if (index < locked || ch === " ") return ch;
+    if (WIDE.test(ch)) return pool.length ? pick(pool) : ch;
+    return pick(LETTERS);
+  }).join("");
+}
+
+// The Chinese and Japanese characters in a text, each once: the stand-ins for decoding a label in those scripts.
+export function wideGlyphs(text) {
+  return [...new Set([...text].filter((ch) => WIDE.test(ch)))].join("");
 }
 
 // How far a board cell is pushed from the pointer, in board cells: nothing beyond `radius`, most right under it.
@@ -409,10 +423,56 @@ export function mountArknights(doc, win) {
     transition.finished.finally(() => { html.classList.remove("ak-moding"); line.remove(); }).catch(() => {});
   }, true);
 
-  // 6. Motion paused: whatever is running shows its final state at once, sectors not yet reached are simply there, and
+  // 6. The contact links in the footer: pointing at one, or reaching it with the keyboard, decodes its label into place
+  // like the rail's word, left to right in about 0.3s (theme.css draws the line and moves the arrow). Each link is named
+  // by its aria-label, so what assistive technology announces never changes, and the label always ends as it was.
+  const contacts = [...doc.querySelectorAll(".ak-footer-links .blank-text-link")];
+  const glyphs = wideGlyphs([...doc.querySelectorAll(".ak-footer-links")].map((list) => list.textContent).join(""));
+  const labels = new Map();
+  const restore = (link) => {
+    const label = labels.get(link);
+    if (!label) return;
+    win.cancelAnimationFrame(label.frame);
+    label.frame = 0;
+    label.node.data = label.final;
+  };
+  const decodeLabel = (link) => {
+    if (!moving()) return;
+    let label = labels.get(link);
+    if (!label) {
+      const node = [...link.childNodes].find((child) => child.nodeType === 3 && child.data.trim());
+      if (!node) return;
+      label = { node, final: node.data, frame: 0 };
+      labels.set(link, label);
+    }
+    win.cancelAnimationFrame(label.frame);
+    const started = win.performance.now();
+    const step = (now) => {
+      const done = Math.min(1, (now - started) / 300);
+      label.node.data = done >= 1 ? label.final : decodeFrame(label.final, done, Math.random, glyphs);
+      label.frame = done >= 1 ? 0 : win.requestAnimationFrame(step);
+    };
+    label.frame = win.requestAnimationFrame(step);
+  };
+  for (const link of contacts) {
+    on(link, "pointerenter", (event) => {
+      if (event.pointerType === "touch" || !fine.matches) return;
+      decodeLabel(link);
+    });
+    on(link, "focus", () => {
+      let keyboard = false;
+      try { keyboard = link.matches(":focus-visible"); } catch {}
+      if (keyboard) decodeLabel(link);
+    });
+  }
+  const restoreLabels = () => contacts.forEach(restore);
+  cleanups.push(restoreLabels);
+
+  // 7. Motion paused: whatever is running shows its final state at once, sectors not yet reached are simply there, and
   // the board's cells go back to their places.
   on(doc, "site:motion-change", () => {
     if (moving()) return;
+    restoreLabels();
     number?.classList.remove("is-turning");
     if (shown >= 0 && word) { win.cancelAnimationFrame(decoding); decoding = 0; word.textContent = sectors[shown]?.dataset.akWord ?? word.textContent; }
     disarm();

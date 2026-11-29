@@ -2,21 +2,25 @@
 // Blank homepage, rebuilt on the reference's redesigned Blank home (Yuimi-chaya/Yuimi-chaya.github.io,
 // src/themes/blank/pages/HomePage.astro, MIT; mapping in docs/REFERENCE.md): a typographic journal with
 // a giant wordmark, a two-line statement beside the owner's introduction, a numbered index strip, the
-// latest writing in a black band followed by numbered rows, the practice list and one current signal.
-// Everything shown comes from the shared sources; with no posts the writing section says so.
+// latest writing in a black band followed by numbered rows, the practice list and one current signal. Since 2026-11-29
+// the practice list holds the projects (each opening its entry on the Works page, with its logs and their latest date);
+// the tools are on the About page. Everything shown comes from the shared sources; with no posts the writing section says so.
 import { Icon } from "astro-icon/components";
 import { getSiteContent } from "@/core/i18n/content";
 import { site } from "@/lib/site";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
 import BlankLayout from "../layouts/BlankLayout.astro";
 import { getPublishedPosts } from "@/core/content/blog";
+import { projectsWithLogs } from "@/core/content/project-logs.mjs";
+import { projectJournals } from "@/core/data/projects";
 import { keepTails } from "@/core/i18n/wrap.mjs";
-const { locale, t, href, formatDate, categoryLabel } = getI18n(Astro.url.pathname);
-const { currentSignals, favoriteGames, gameShelf, profileIdentity, profileTech, projectEntries } = getSiteContent(locale);
+const { locale, t, unit, href, formatDate, categoryLabel } = getI18n(Astro.url.pathname);
+const { currentSignals, favoriteGames, gameShelf, profileIdentity, projectEntries } = getSiteContent(locale);
 const posts = await getPublishedPosts(locale);
 const [featured, ...remaining] = posts;
 const pad = (value: number) => String(value).padStart(2, "0");
 const [project] = projectEntries;
+const works = projectsWithLogs(projectEntries, projectJournals, posts);
 const game = gameShelf.find((entry) => favoriteGames.some((favorite) => favorite.key === entry.key)) ?? gameShelf[0];
 const featuredDate = featured && (featured.data.updatedDate ?? featured.data.pubDate);
 const firstSection = posts.length > 0 ? "#blank-latest" : "#blank-writing";
@@ -85,12 +89,23 @@ const firstSection = posts.length > 0 ? "#blank-latest" : "#blank-writing";
     {posts.length === 0 && <p class="bj-empty">{t("blog.empty")}</p>}
   </section>
 
-  {profileTech.length > 0 && (
+  {works.length > 0 && (
     <section class="bj-section bj-workbench" aria-labelledby="blank-practice-title">
-      <div class="blank-section-heading"><div><p class="blank-kicker">02 / IN PRACTICE</p><h2 id="blank-practice-title">{t("home.inProgress")}</h2></div><a class="blank-text-link" href={href("/projects/")}>{t("common.projectNotes")} <Icon name="tabler:arrow-right" size={18} /></a></div>
+      <div class="blank-section-heading"><div><p class="blank-kicker">02 / IN PRACTICE</p><h2 id="blank-practice-title">{t("projects.label")}</h2></div><a class="blank-text-link" href={href("/projects/")}>{t("common.projectNotes")} <Icon name="tabler:arrow-right" size={18} /></a></div>
       <div class="bj-workbench-body">
-        <p class="bj-section-intro">{t("home.practice1")}<br />{t("home.practice2")}</p>
-        <dl class="bj-tech-list">{profileTech.map((item, index) => <div><dt><span class="blank-row-number">{pad(index + 1)}</span>{item.name}</dt><dd>{item.note}</dd></div>)}</dl>
+        <p class="bj-section-intro">{keepTails(t("projects.intro"))}</p>
+        <ol class="bj-work-list">
+          {works.map(({ project: work, logs, last }, index) => (
+            <li><a href={href(`/projects/#${work.id}`)}>
+              <span class="blank-row-number">{pad(index + 1)}</span>
+              <span class="bj-work-text">
+                <strong>{keepTails(work.title)}</strong>
+                <span class="bj-work-meta"><span>{work.type}</span><span>{work.status}</span>{last && <span>{logs.length} {unit("common.entries", logs.length)} · <time datetime={last.toISOString()}>{formatDate(last)}</time></span>}</span>
+              </span>
+              <Icon name="tabler:arrow-right" class="blank-row-arrow" size={20} />
+            </a></li>
+          ))}
+        </ol>
       </div>
     </section>
   )}

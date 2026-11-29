@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { comments, commentTerm, discussionsUrl } from "../src/core/data/comments.ts";
+import { comments, commentsEnabled, commentTerm, discussionsUrl } from "../src/core/data/comments.ts";
 import { messages } from "../src/core/i18n/messages.ts";
 import { giscusThemeCss, giscusThemeNames, giscusThemeVersion } from "../src/core/content/giscus-themes.mjs";
 import { GISCUS_SESSION_KEY, SLOW_AFTER_MS, mountComments, takeSession, widgetUrl } from "../src/core/features/comments.mjs";
@@ -15,9 +15,11 @@ const themes = ["blank", "ema", "endfield", "arknights"];
 
 test("comments point at this site's repository and never at a sample", () => {
   assert.equal(comments.repo, "laozhej/laozhej.github.io");
-  assert.match(comments.repoId, /^R_[A-Za-z0-9_-]+$/);
+  // The ids giscus reports for this repository and its Announcements category (owner's GitHub setup, 2026-11-29).
+  assert.equal(comments.repoId, "R_kgDOVX2xbw");
   assert.equal(comments.category, "Announcements");
-  assert.ok(comments.categoryId === "" || /^DIC_[A-Za-z0-9_-]+$/.test(comments.categoryId), "a giscus category id or empty until set up");
+  assert.equal(comments.categoryId, "DIC_kwDOVX2xb84DMPn8");
+  assert.equal(commentsEnabled(), true, "article pages show the comments");
   assert.equal(comments.origin, "https://giscus.app");
   const config = JSON.parse(read("giscus.json"));
   assert.ok(config.origins.includes("https://neroarataki.com"), "giscus.json lets the site load the discussions");

@@ -32,7 +32,6 @@ export const specialLinks = [
   { key: "yuimi", name: "Yuimi-chaya", url: "https://yuimi-chaya.github.io/" },
   { key: "astro", name: "Astro", url: "https://astro.build/" },
   { key: "tabler", name: "Tabler Icons", url: "https://github.com/tabler/tabler-icons" },
-  { key: "sakura", name: "sakura.js", url: "https://github.com/jhammann/sakura" },
 ] as const;
 
 // A site the daily check could not open on this many runs in a row moves to 暂时失联. It is never removed.

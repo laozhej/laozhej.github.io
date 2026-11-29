@@ -23,6 +23,12 @@
 
 ## 1. 现状
 
+- **已完成**（2026-11-30，PR #119，分支 `claude/ema-original-petals`）：樱色档案飘落的樱花改用本站自己的花瓣。站主比较了 Yuimi-chaya 冬川篝主题的花瓣和本站的 Sakura.js，觉得对方好看；另一个 agent 会话（antigravity）做了对照板（Sakura.js 和原创 A/B/C 三套花瓣），站主选“A，柔和，清理旧依赖”，并要“顺带优化密度和下落位置还有效果”。
+  - **花瓣**：方案 A「清透漫绘樱」的三种花瓣（舒展斜瓣、微卷侧瓣、轻扬宽瓣）原样采用，是那次会话手写的 SVG 路径，没有用图像生成，也没有复制或描摹 Yuimi 的 `sakura-petal.svg`；浅色、深色各一套配色，放在 `src/themes/ema/assets/petals/`，构建时以 data URI 内联进样式表，不多发请求。出处写进 ART-DIRECTION.md 第 14.14 节。
+  - **密度和位置**：`lib/petals.mjs` 在构建时摆好 22 片，分远、中、近三层（11–13px 慢而淡，14–17px，18–21px 快而清楚）；横向用黄金比例步长、纵向用三进制 van der Corput 序列铺开，打开页面第一帧就均匀铺满，不会成团或留空；整体有一点向右的风，所以起点偏左一些。桌面首页 22 片，内页 14 片（压在正文上的少一些），手机首页 12 片、内页 8 片；多出来的直接不渲染，不跑动画。
+  - **效果**：每片三层各自运动：直落并随风右移（远 4.5%、中 7%、近 9.5% 屏宽）、左右摇摆并倾斜（约 18/30/48px 三档）、在空中翻转（约七成来回摆、三成整圈翻，各两种轴向）；只动 transform 和 opacity，由合成器执行。站内跳页时新页面的花瓣接着上一页的时钟继续落，不会从头重来。动效暂停和“减少动态效果”时不显示；没有 JavaScript 也照样飘落。
+  - **清理**：删掉 npm 依赖 `sakura-js`、`src/themes/ema/lib/sakura.mjs`、致谢页第 06 节的 Sakura.js 段落和 `public/licenses/sakura-js-MIT.txt`、友链页「特别链接」里的 sakura.js（四种语言的文案一并删掉），THEMES.md 同步。
+  - **检查**：Node 24.19.0 下 `npm test` 397 项全部通过（`tests/ema-sakura.test.mjs` 换成 `tests/ema-petals.test.mjs`），`npm run build` 400 页，`npm run showcase:check` 通过。和 `main`（`554f6e6`）的构建相比：樱色档案的页面多了花瓣层；终末地、明日方舟、Blank 只有致谢页和友链页变了，变化只是删掉的 Sakura.js 段落和链接。Chrome 158（Playwright）：1440×900、1366×620、390×844、360×740 下首页和文章页各显示 22/14/12/8 片，无横向溢出、0 报错；站内链接跳转前后下落进度连续（逐帧最大位移 5px）；暂停、减少动态效果、关掉 JavaScript 都按上面说的表现。性能（4 倍 CPU 降速，10 秒）：首页（终端打字使页面一直在重算样式）新旧主线程耗时相当，约 1.6 秒；文章页静止时新花瓣主线程 0 耗时（Sakura.js 一直在重排），有滚动等逐帧刷新时约 0.36 秒对 0.47 秒。关键帧里不用 `var()`：实测它会让每次重算样式的花瓣开销变成约 2.4 倍。没有在真实 Safari 或实体手机上测试。截图在工作区 `outputs/ema-original-petals/`。
 - **已完成**（2026-11-30，PR #118，分支 `claude/ema-tools-title`）：站主回答第 22 问“樱色档案的也改成常用工具”。樱色档案关于页工具一节的标题 `ema.about.techTitle` 由「正在学的技术」改为「常用工具」（繁中「常用工具」、日文「よく使うツール」、英文 "Tools I use"），和其他三套主题的 `about.practice` 一致；上方的小字「TECH LINE / 技术线」没有改。`tests/home-projects.test.mjs` 同时守着两个键。
   - **检查**：Node 24.19.0 下 `npm test` 397 项全部通过，`npm run build` 生成 400 页，`npm run showcase:check` 通过。和 `main` 的构建相比，只有樱色档案四种语言的关于页 HTML 变了，每页只差这个标题（另有致谢页的提交热力图随构建时间变化）。Chrome 158（Playwright）：四种语言 × 深浅色 × 1440×900、820×1180、390×844、360×780，共 32 种状态，标题都在一行，没有溢出，没有脚本报错。日文关于页在 390 宽时页面能横向滚 2px，`main` 上原来就是这样，和这次改动无关，没有处理。真 Safari、iOS 模拟器、真机和 Firefox 没有试过。
 - **已完成**（2026-11-30，PR #116，分支 `claude/portrait-cache-bust`）：PR #112、#113 上线后，站主看到的英文关于页仍是旧头像。原因是缓存：头像文件名没变，Cloudflare 边缘和浏览器按 `max-age=14400` 缓存 4 小时，服务器已经是新图，访客看到的还是旧图。`src/core/data/characters.ts` 给每张头像地址加上 `?v=` 加文件 SHA-256 的前 8 位（从 `public/characters/ASSETS.json` 读取），换图后地址跟着变，没换的图地址不变。`tests/ema-avatar.test.mjs` 核对每个地址带着对应文件的版本号。以后换头像只要照常更新 `ASSETS.json` 的校验值（`tests/character-portraits.test.mjs` 会核对），地址会自动更新。
@@ -141,7 +147,7 @@
   - **方案 C（`showcase/` 案例文档同步）**：更新 `showcase/README.md`、`docs/01`–`05`、`provenance.md`、`gallery/README.md` 至四主题、四语言、128 页、255 项测试、真实博文 `dev-log-01`、MP3 电台、自托管字体（含 PR #62 的 Ema 英文 Nunito）与无 Live2D 的现状；用 Chrome 158 重跑 16 个作品页与 6 项交互检查并更新 `showcase/browser-checks.json`。画廊 6 张 PNG 及 `manifest.json` 仍保留 2026-10-31 快照，等站主定稿页头美术与截图清单后再统一重拍（第 3.3 节）。
   - **字体与验证**：Chrome 158 扫描全部 128 页并把全部新增字符补截进 `public/fonts/site/` 的 12 个 `.woff2` 文件；`tests/i18n.test.mjs` 与 `tests/ema-games.test.mjs` 同步更新。
 
-- **已批准**（2026-11-28）：站主觉得 Ema 的樱花“不够明显，只是一小部分花瓣飘落”，先在 PR #63 把自绘花瓣加到首页 42 片；站主又觉得那个花瓣形状“像 AI 生成的”，要现成的网页素材。agent 给了对比页（现在的、sakura.js、Noto/Twemoji/Fluent 的整朵 🌸、混合），站主选“直接使用 sakura.js”。现在 Ema 的花瓣由 npm 包 `sakura-js`（Jeroen Hammann，MIT，锁定 1.2.0）生成，样式用它自带的；本站只设了花瓣大小（11–17px）和落下的间隔（桌面首页 200ms、内页 280ms，手机 260ms / 360ms，同屏约 40 / 25 / 24 / 18 片），由 `src/themes/ema/lib/sakura.mjs` 在动效暂停、减少动态效果和站内跳页时停掉。致谢页第 06 节记了出处和许可。对比页和截图在工作区 `outputs/ema-petal-styles/`、`outputs/ema-sakura-js/`。
+- **已批准**（2026-11-28；2026-11-30 起由 PR #119 的本站花瓣取代，Sakura.js 已删除，见第 1 节）：站主觉得 Ema 的樱花“不够明显，只是一小部分花瓣飘落”，先在 PR #63 把自绘花瓣加到首页 42 片；站主又觉得那个花瓣形状“像 AI 生成的”，要现成的网页素材。agent 给了对比页（现在的、sakura.js、Noto/Twemoji/Fluent 的整朵 🌸、混合），站主选“直接使用 sakura.js”。现在 Ema 的花瓣由 npm 包 `sakura-js`（Jeroen Hammann，MIT，锁定 1.2.0）生成，样式用它自带的；本站只设了花瓣大小（11–17px）和落下的间隔（桌面首页 200ms、内页 280ms，手机 260ms / 360ms，同屏约 40 / 25 / 24 / 18 片），由 `src/themes/ema/lib/sakura.mjs` 在动效暂停、减少动态效果和站内跳页时停掉。致谢页第 06 节记了出处和许可。对比页和截图在工作区 `outputs/ema-petal-styles/`、`outputs/ema-sakura-js/`。
 - **已批准**（2026-11-28，站主确认合并发布）：新增邮件、Instagram 和 X。四套主题的关于页使用纯图标圆钮，樱色档案首页资料卡的五个圆钮采用主题樱粉色，名字旁保留「关于我」文字链接。各主题页脚同步显示新联系方式。桌面和手机截图在工作区 `outputs/sakura-social-circles/`。
   正式域名一度把「发邮件」改写成 Cloudflare 保护页的链接。公开联系方式现使用 Cloudflare 的 HTML 注释保留原生邮件链接，访客关闭 JavaScript 时也能使用。
 
@@ -276,6 +282,7 @@
 | #116 | 头像地址加内容版本号 `?v=`，换图后不再被 CDN 和浏览器缓存的旧图挡住（第 1 节） |
 | #117 | 记下站主验收光标光圈的三处设计（第 24 问，第 3.5 节冻结项；只改文档） |
 | #118 | 樱色档案关于页工具标题「正在学的技术」改为「常用工具」，四种语言（第 22 问，第 1 节） |
+| #119 | 樱色档案飘落的樱花改用本站自己的三种 SVG 花瓣（站主选的方案 A、柔和密度），三层景深、均匀铺开、随风翻转，跳页不重来；删除 Sakura.js 及其致谢和友链条目（第 1 节，ART-DIRECTION.md 第 14.14 节） |
 
 ## 2. Ema Games 页和 About 页：恢复为改版前的版式
 

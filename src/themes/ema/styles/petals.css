@@ -1,0 +1,101 @@
+/* Ema's falling petals: the site's own drawings (../assets/petals), placed at build time by ../lib/petals.mjs.
+   Three nested boxes move independently so no two petals fall alike:
+   .ema-petal falls straight through the window with the wind (linear, transform and opacity only);
+   its <span> sways from side to side and tilts (eased, back and forth);
+   its <i> turns the petal in the air, either rocking about a tilted axis or tumbling all the way round.
+   Every page renders the same petals and keepPetalsFalling (../lib/petals.mjs) puts them on one clock, so they
+   carry on falling across in-site navigation; inner pages and phones leave out the petals past PETAL_COUNT. */
+.ema-sakura {position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none;}
+.ema-petal {
+  position:absolute;top:0;left:var(--x);
+  width:calc(var(--s) * var(--site-px, 1px));height:calc(var(--s) * var(--site-px, 1px));
+  margin-top:calc(var(--s) * -1.6 * var(--site-px, 1px));
+  opacity:0;transform:translate3d(0,0,0);
+}
+.ema-petal[data-depth="mid"] {z-index:1;}
+.ema-petal[data-depth="near"] {z-index:2;}
+.ema-petal > span {display:block;width:100%;height:100%;transform:translate3d(0,0,0) rotate(0deg);}
+.ema-petal i {display:block;width:100%;height:100%;background:center/contain no-repeat;transform:rotate3d(1,0,0,0deg);}
+.ema-petal[data-shape="1"] i {background-image:url("../assets/petals/petal-1-light.svg");}
+.ema-petal[data-shape="2"] i {background-image:url("../assets/petals/petal-2-light.svg");}
+.ema-petal[data-shape="3"] i {background-image:url("../assets/petals/petal-3-light.svg");}
+html[data-color-mode="dark"] .ema-petal[data-shape="1"] i {background-image:url("../assets/petals/petal-1-dark.svg");}
+html[data-color-mode="dark"] .ema-petal[data-shape="2"] i {background-image:url("../assets/petals/petal-2-dark.svg");}
+html[data-color-mode="dark"] .ema-petal[data-shape="3"] i {background-image:url("../assets/petals/petal-3-dark.svg");}
+
+/* How many fall (PETAL_COUNT in ../lib/petals.mjs): 22 on the desktop homepage, 14 over inner pages' text,
+   12 and 8 on phones. The first petals of the sequence already cover the window evenly.
+   Hidden petals are not rendered at all, so they run no animations. */
+body:not([data-ema-home]) .ema-petal:nth-child(n+15) {display:none;}
+@media (max-width:760px) {
+  .ema-petal:nth-child(n+13) {display:none;}
+  body:not([data-ema-home]) .ema-petal:nth-child(n+9) {display:none;}
+}
+
+/* Keyframes are literal (no var()): the homepage restyles many times a second and Chrome re-resolves var() in
+   running keyframes on every restyle. Lengths are rem so the build's px scaling adds no var() either.
+   Per depth: far opacity .68, wind 4.5vw; middle .88, 7vw; near .96, 9.5vw. */
+@media (prefers-reduced-motion:no-preference) {
+  .ema-petal[data-depth="far"] {animation:ema-petal-fall-far var(--fall) linear var(--delay) infinite;}
+  .ema-petal[data-depth="mid"] {animation:ema-petal-fall-mid var(--fall) linear var(--delay) infinite;}
+  .ema-petal[data-depth="near"] {animation:ema-petal-fall-near var(--fall) linear var(--delay) infinite;}
+  .ema-petal > span {animation:ema-petal-sway-1 var(--sw-t) ease-in-out var(--delay) infinite alternate;}
+  .ema-petal[data-sway="2"] > span {animation-name:ema-petal-sway-2;}
+  .ema-petal[data-sway="3"] > span {animation-name:ema-petal-sway-3;}
+  .ema-petal i {animation:ema-petal-rock-a var(--flip-t) ease-in-out var(--delay) infinite alternate;}
+  .ema-petal[data-flip="rock-b"] i {animation-name:ema-petal-rock-b;}
+  .ema-petal[data-flip^="spin"] i {animation:ema-petal-spin-a var(--flip-t) linear var(--delay) infinite;}
+  .ema-petal[data-flip="spin-b"] i {animation-name:ema-petal-spin-b;}
+}
+@keyframes ema-petal-fall-far {
+  0% {opacity:0;transform:translate3d(0,0,0);}
+  7% {opacity:.68;}
+  90% {opacity:.68;}
+  100% {opacity:0;transform:translate3d(4.5vw,calc(100vh + 3.5rem),0);}
+}
+@keyframes ema-petal-fall-mid {
+  0% {opacity:0;transform:translate3d(0,0,0);}
+  7% {opacity:.88;}
+  90% {opacity:.88;}
+  100% {opacity:0;transform:translate3d(7vw,calc(100vh + 3.5rem),0);}
+}
+@keyframes ema-petal-fall-near {
+  0% {opacity:0;transform:translate3d(0,0,0);}
+  7% {opacity:.96;}
+  90% {opacity:.96;}
+  100% {opacity:0;transform:translate3d(9.5vw,calc(100vh + 3.5rem),0);}
+}
+/* Side to side and tilting: about 18, 30 and 48 px wide. */
+@keyframes ema-petal-sway-1 {
+  from {transform:translate3d(-.55rem,0,0) rotate(-16deg);}
+  to {transform:translate3d(.55rem,0,0) rotate(22deg);}
+}
+@keyframes ema-petal-sway-2 {
+  from {transform:translate3d(-.95rem,0,0) rotate(-26deg);}
+  to {transform:translate3d(.95rem,0,0) rotate(34deg);}
+}
+@keyframes ema-petal-sway-3 {
+  from {transform:translate3d(-1.5rem,0,0) rotate(-20deg);}
+  to {transform:translate3d(1.5rem,0,0) rotate(46deg);}
+}
+/* Rocking stops well short of edge-on (55° and 50°), so the petal flashes thin and wide like a leaf gliding. */
+@keyframes ema-petal-rock-a {
+  from {transform:rotate3d(1,.35,0,-55deg);}
+  to {transform:rotate3d(1,.35,0,55deg);}
+}
+@keyframes ema-petal-rock-b {
+  from {transform:rotate3d(1,-.45,0,-50deg);}
+  to {transform:rotate3d(1,-.45,0,50deg);}
+}
+@keyframes ema-petal-spin-a {
+  from {transform:rotate3d(1,.3,0,0deg);}
+  to {transform:rotate3d(1,.3,0,360deg);}
+}
+@keyframes ema-petal-spin-b {
+  from {transform:rotate3d(.4,1,0,0deg);}
+  to {transform:rotate3d(.4,1,0,360deg);}
+}
+
+/* The site's motion switch and reduced motion leave the page without petals. */
+html[data-motion-paused="true"] .ema-sakura {display:none;}
+@media (prefers-reduced-motion:reduce) {.ema-sakura {display:none;}}

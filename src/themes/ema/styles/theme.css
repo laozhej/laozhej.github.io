@@ -382,9 +382,6 @@ html[data-theme="ema"] body[data-ema] {background:transparent;}
 }
 html[data-color-mode="dark"] .ema-nav {border-color:var(--blank-line);box-shadow:inset 0 1px 0 #ffffff14,0 8px 24px #0005;}
 
-/* Sakura.js puts its petals (.sakura) in this fixed layer; ../lib/sakura.mjs starts and stops it. */
-.ema-sakura {position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none;}
-
 .ema-scroll-track {display:none;}
 @media(min-width:1000px) and (hover:hover) and (pointer:fine) {
   .ema-scroll-track {position:fixed;z-index:44;right:12px;top:24vh;bottom:24vh;display:block;width:4px;border-radius:4px;background:color-mix(in srgb,var(--blank-line) 75%,transparent);pointer-events:none;}
@@ -392,8 +389,6 @@ html[data-color-mode="dark"] .ema-nav {border-color:var(--blank-line);box-shadow
   .ema-scroll-thumb {position:absolute;left:50%;top:calc(var(--scroll-ratio,0) * 100%);width:26px;height:26px;margin:-13px 0 0 -13px;background:var(--ema-blossom) center/contain no-repeat;transform:rotate(calc(var(--scroll-ratio,0) * 540deg));filter:drop-shadow(0 3px 5px rgba(96,74,60,.25));}
   .ema-header .ema-page-progress {display:none;}
 }
-html[data-motion-paused="true"] .ema-sakura {display:none;}
-@media(prefers-reduced-motion:reduce) { .ema-sakura {display:none;} }
 
 /* Corner controls: the console (Sakura Radio, like Kagari's side drawer) and the theme palette.
    Where the page leaves room beside its 1120px column (1260px and wider), the console is a tab on the left edge

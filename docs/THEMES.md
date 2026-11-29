@@ -300,7 +300,7 @@ Ema、终末地和明日方舟页脚的「回到顶部」链接带 `data-site-to
 站主的要求是讨论友链怎么设计和排版，看过方案后回复“Go with your recommendations.”。方案的要点：单独一页，数据只存一份，四套主题各自换皮；站主还没有给朋友站点，所以不编造，朋友一组先是空的；现在只有一篇文章，申请暂不开放，条件先写清楚；入口放页脚和关于页，不进主导航（明日方舟的顶栏已定稿），⌘K 面板也能搜到。站主在另一次讨论里还勾选了“四套主题页脚导航同步补齐收藏和友链”，所以终末地和明日方舟页脚的栏目列表也加上了收藏。
 
 - 地址：`/friends/`，四套主题、四种语言都有（`static-paths.ts` 的 `sectionPages`），根主题的简体中文页是 `src/pages/friends.astro`。页头编号 06，拉丁大标题 “Friends.”，计数是列出的朋友站点数。
-- 从上到下：朋友（每条是头像、站名、对方原话的一句介绍、小字网址，整条是一个链接，新窗口打开，`rel="noopener"`，让对方能看到来访来源）→ 特别链接（本站借用过、致谢页里已经列出的项目：Yuimi-chaya、Astro、Tabler Icons、sakura.js；没有头像和编号，说明是本站自己的话，四种语言都有）→ 暂时失联（只在有站点时出现，折叠在 `<details>` 里）→ 交换友链（是否开放、本站信息和复制按钮、申请条件、收录说明）。没有朋友时，朋友一组显示一行空状态，链到交换友链。
+- 从上到下：朋友（每条是头像、站名、对方原话的一句介绍、小字网址，整条是一个链接，新窗口打开，`rel="noopener"`，让对方能看到来访来源）→ 特别链接（本站借用过、致谢页里已经列出的项目：Yuimi-chaya、Astro、Tabler Icons；没有头像和编号，说明是本站自己的话，四种语言都有）→ 暂时失联（只在有站点时出现，折叠在 `<details>` 里）→ 交换友链（是否开放、本站信息和复制按钮、申请条件、收录说明）。没有朋友时，朋友一组显示一行空状态，链到交换友链。
 - 对方的话不翻译：站名和介绍原样显示，带 `lang`；和页面语言不同时，网址后面注明“原文 · 日本語”这样的语种（`localeNames`，其他语言用 `Intl.DisplayNames`）。
 - 头像（`src/core/components/FriendAvatar.astro`）：本站保存的副本放在 `public/friends/`，记入 `public/friends/ASSETS.json` 和 `THIRD_PARTY_ASSETS.md`，不引用对方的图片地址。图片下面垫着站名第一个字（`initialOf`，按字素取，拉丁字母大写）；没有头像时只显示这个字，图片加载失败时 `alt=""` 的图片本身不画东西，`src/core/features/friends.mjs` 再把它隐藏。
 - 本站信息：名称 `site.name`，地址是站点根地址，头像是 B. 网站图标 `/apple-touch-icon.png`（站主头像的使用许可还没确认，所以不拿它给别的网站用），简介是 `site.description`。复制按钮（`data-site-friends-copy`）把这四项按 `name:`、`link:`、`avatar:`、`descr:` 四行放进剪贴板（`siteCardText`），按钮旁的 `role="status"` 气泡说“已复制”；没有 JavaScript 时按钮不出现，四项照样可以选中复制。

@@ -1,6 +1,6 @@
 import { getRadio, TRACKS } from './radio.mjs';
 
-// The console holds the Sakura Radio controls (and, on Home and Games, the cursor ring's switch).
+// The console holds the Sakura Radio controls and the cursor ring's switch.
 // Wide windows open it from the tab on the left edge; narrower ones from the footer, where it is docked
 // so it never covers the page. Both openers control the same panel.
 export function mountEmaConsole(doc, win) {

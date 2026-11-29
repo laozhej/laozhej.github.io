@@ -39,8 +39,7 @@ const preloadFonts = [...fonts.preload.filter((name) => !name.startsWith("noto-s
 const trackNames = TRACKS.map(({ id }) => t(`ema.radio.${id}`));
 const href = (path: string) => getThemePath("ema", path, locale);
 const path = stripTheme(Astro.url.pathname);
-// `cursorRing` (Home and Games) adds the cursor ring's switch to the console; the ring runs only where it is rendered.
-const { title: pageTitle = site.name, description = t("site.description"), isArticlePage = false, article, home = false, cursorRing = false } = Astro.props;
+const { title: pageTitle = site.name, description = t("site.description"), isArticlePage = false, article, home = false } = Astro.props;
 // Sakura Archive carries its own name; shared pages still pass the shared site name.
 const brand = t("ema.brand");
 const title = pageTitle.replaceAll(site.name, brand);
@@ -117,13 +116,12 @@ const navHints: Record<string, string> = { home: "front page", blog: "notes", pr
           <p class="radio-note" data-radio-unsupported hidden>{t("ema.radio.unsupported")}</p>
           <p class="radio-note" data-radio-error role="status" hidden>{t("ema.radio.error")}</p>
         </div>
-        {cursorRing && (
-          <div class="console-card ring-card" data-ring-card hidden>
-            <button class="ring-switch" type="button" role="switch" aria-checked="true" aria-describedby="ema-ring-note ema-ring-status" data-ring-toggle><span>{t("ema.ring.label")}</span><span class="ring-switch-state" aria-hidden="true"><span data-ring-state data-on={t("ema.ring.on")} data-off={t("ema.ring.off")}>{t("ema.ring.on")}</span><span class="ring-switch-track"></span></span></button>
-            <p class="radio-note" id="ema-ring-note">{t("ema.ring.note")}</p>
-            <p class="radio-note" id="ema-ring-status" data-ring-status data-paused={t("ema.ring.paused")} data-reduced={t("ema.ring.reduced")} hidden></p>
-          </div>
-        )}
+        {/* The cursor ring's switch (lib/cursor-ring.mjs); every page has the ring. */}
+        <div class="console-card ring-card" data-ring-card hidden>
+          <button class="ring-switch" type="button" role="switch" aria-checked="true" aria-describedby="ema-ring-note ema-ring-status" data-ring-toggle><span>{t("ema.ring.label")}</span><span class="ring-switch-state" aria-hidden="true"><span data-ring-state data-on={t("ema.ring.on")} data-off={t("ema.ring.off")}>{t("ema.ring.on")}</span><span class="ring-switch-track"></span></span></button>
+          <p class="radio-note" id="ema-ring-note">{t("ema.ring.note")}</p>
+          <p class="radio-note" id="ema-ring-status" data-ring-status data-paused={t("ema.ring.paused")} data-reduced={t("ema.ring.reduced")} hidden></p>
+        </div>
         <div class="console-card ema-cmdk-card">
           <button class="ema-console-search" type="button" data-site-cmdk-open hidden><Icon name="tabler:search" size={16} aria-hidden="true" /><span>{t("cmdk.trigger")}</span><kbd data-site-cmdk-kbd aria-hidden="true">⌘K</kbd></button>
         </div>

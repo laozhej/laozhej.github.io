@@ -264,13 +264,13 @@ test("Endfield stylesheet: opening and page-change motion stops with the pause b
   assert.ok(depth.includes(".ef-hero[data-ef-live] .ef-frame-window"), "the depth rules sit inside that media query");
 });
 
-test("Endfield footer contact links: the accent pours across them and the arrow leaves and returns, the label staying put", () => {
+test("Endfield footer links: the accent pours across the section and contact links, a contact link's arrow leaves and returns, the labels stay put", () => {
   // The link grows by 8px on the left and gives it back with a negative margin, so the label rests where it did.
-  assert.match(css, /\.ef-footer-links \.blank-text-link \{ margin-left:-8px; padding:0 calc\(8px \+ var\(--ef-cut\)\) 0 8px;/);
+  assert.match(css, /\.ef-footer-links a \{ margin-left:-8px; padding:0 calc\(8px \+ var\(--ef-cut\)\) 0 8px;/);
   // At rest the block is collapsed on the right edge; pointed at, focused or pressed it fills from the left.
   assert.match(css, /background:linear-gradient\(315deg,transparent var\(--ef-cut-at\),var\(--ef-signal\) 0\) 100% 50%\/0% 26px no-repeat;\s*transition:background-size \.24s var\(--ef-mech\),color \.1s linear; \}/);
-  assert.match(css, /\.ef-footer-links \.blank-text-link:is\(:focus-visible,:active\) \{ background-position:0 50%; background-size:100% 26px; color:var\(--ef-on-signal\);/);
-  assert.match(css, /@media\(hover:hover\) and \(pointer:fine\) \{\s*\.ef-footer-links \.blank-text-link:hover \{ background-position:0 50%; background-size:100% 26px; color:var\(--ef-on-signal\);/);
+  assert.match(css, /\.ef-footer-links a:is\(:focus-visible,:active\) \{ background-position:0 50%; background-size:100% 26px; color:var\(--ef-on-signal\);/);
+  assert.match(css, /@media\(hover:hover\) and \(pointer:fine\) \{\s*\.ef-footer-links a:hover \{ background-position:0 50%; background-size:100% 26px; color:var\(--ef-on-signal\);/);
   // Blank's hover nudge is cancelled; the arrow moves only in the launch, only with motion on.
   assert.match(css, /\.ef-footer \.ef-footer-links \.blank-text-link svg \{ translate:0 0; transform:none; transition:none; \}/);
   const launches = css.split("\n").filter((line) => /animation(-name)?:ef-launch/.test(line));
@@ -278,6 +278,9 @@ test("Endfield footer contact links: the accent pours across them and the arrow 
   for (const line of launches) assert.ok(line.trim().startsWith('html:not([data-motion-paused="true"]) .ef-footer-links .blank-text-link'), line.trim());
   const media = css.slice(css.lastIndexOf("@media", css.indexOf('.blank-text-link:hover svg { animation:ef-launch')), css.indexOf('.blank-text-link:hover svg { animation:ef-launch'));
   assert.match(media, /^@media\(hover:hover\) and \(pointer:fine\) and \(prefers-reduced-motion:no-preference\) \{/);
-  assert.match(css, /@media\(prefers-reduced-motion:reduce\) \{ \.ef-footer-links \.blank-text-link \{ transition:none; \} \}/);
-  assert.match(css, /@media\(forced-colors:active\) \{[^\n]*\.ef-footer-links \.blank-text-link \{ background-size:0 0!important; \}/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\) \{ \.ef-footer-links a \{ transition:none; \} \}/);
+  assert.match(css, /@media\(forced-colors:active\) \{[^\n]*\.ef-footer-links a \{ background-size:0 0!important; \}/);
+  // The 21px section links reach 3px up and down for the 26px block; their margins give it back, so nothing moves.
+  assert.match(css, /\.ef-footer-sections a \{ padding-block:3px; margin-block:-3px; \}/);
+  assert.match(layout, /<nav class="ef-footer-links ef-footer-sections"/, "the section links are inside .ef-footer-links");
 });

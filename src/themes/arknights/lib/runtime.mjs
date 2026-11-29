@@ -423,10 +423,17 @@ export function mountArknights(doc, win) {
     transition.finished.finally(() => { html.classList.remove("ak-moding"); line.remove(); }).catch(() => {});
   }, true);
 
-  // 6. The contact links in the footer: pointing at one, or reaching it with the keyboard, decodes its label into place
-  // like the rail's word, left to right in about 0.3s (theme.css draws the line and moves the arrow). Each link is named
-  // by its aria-label, so what assistive technology announces never changes, and the label always ends as it was.
-  const contacts = [...doc.querySelectorAll(".ak-footer-links .blank-text-link")];
+  // 6. The links in the footer (the sections and the contact links): pointing at one, or reaching it with the keyboard,
+  // decodes its label into place like the rail's word, left to right in about 0.3s (theme.css draws the line and moves the
+  // arrow). A contact link is named by its aria-label; a section link is named by its text, so it is given an aria-label
+  // with that same text while the runtime is mounted: a screen reader announcing it mid-decode still says the real name.
+  // The label always ends exactly as it was.
+  const footerLinks = [...doc.querySelectorAll(".ak-footer-links a")];
+  for (const link of footerLinks) {
+    if (link.hasAttribute("aria-label")) continue;
+    link.setAttribute("aria-label", link.textContent.trim());
+    cleanups.push(() => link.removeAttribute("aria-label"));
+  }
   const glyphs = wideGlyphs([...doc.querySelectorAll(".ak-footer-links")].map((list) => list.textContent).join(""));
   const labels = new Map();
   const restore = (link) => {
@@ -454,7 +461,7 @@ export function mountArknights(doc, win) {
     };
     label.frame = win.requestAnimationFrame(step);
   };
-  for (const link of contacts) {
+  for (const link of footerLinks) {
     on(link, "pointerenter", (event) => {
       if (event.pointerType === "touch" || !fine.matches) return;
       decodeLabel(link);
@@ -465,7 +472,7 @@ export function mountArknights(doc, win) {
       if (keyboard) decodeLabel(link);
     });
   }
-  const restoreLabels = () => contacts.forEach(restore);
+  const restoreLabels = () => footerLinks.forEach(restore);
   cleanups.push(restoreLabels);
 
   // 7. Motion paused: whatever is running shows its final state at once, sectors not yet reached are simply there, and

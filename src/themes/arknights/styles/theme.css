@@ -677,17 +677,19 @@ html[data-theme="arknights"][data-shelf-swap]::view-transition-group(ak-shelf-sc
   html[data-theme="arknights"][data-color-mode="dark"] .ak-nav a:hover :is(.ak-nav-word,.ak-nav-label) { color:var(--ak-signal); }
 }
 
-/* The contact links in the footer (2026-11-29, the owner asked for motion on them). The footer is the dark screen in both
-   colour modes, so pointing at one, reaching it with the keyboard or pressing it lights its label in the signal and draws
-   a line of the signal under the whole link from the left; the line runs off to the right when the pointer leaves. The
-   label is decoded into place like the rail's word (lib/runtime.mjs), and the arrow (the envelope, for email) leaves the
-   way the link goes and comes back in from the other side. The drawn line replaces the underline these links had. */
-.ak-footer-links .blank-text-link { text-decoration:none; background:linear-gradient(var(--ak-signal),var(--ak-signal)) 100% calc(50% + 9px)/0% 1px no-repeat; transition:background-size .32s var(--ak-cut),color .2s ease; }
+/* The links in the footer (2026-11-29, the owner asked for motion on the contact links, then on the section links beside
+   them too). The footer is the dark screen in both colour modes, so pointing at one, reaching it with the keyboard or
+   pressing it lights its label in the signal and draws a line of the signal under the whole link from the left; the line
+   runs off to the right when the pointer leaves. The label is decoded into place like the rail's word (lib/runtime.mjs),
+   and a contact link's arrow (the envelope, for email) leaves the way the link goes and comes back in from the other side.
+   The line sits 9px below the middle of the link, so it falls the same distance under the text in the 21px section links
+   as in the 36px contact links. The drawn line replaces the underline these links had. */
+.ak-footer-links a { text-decoration:none; background:linear-gradient(var(--ak-signal),var(--ak-signal)) 100% calc(50% + 9px)/0% 1px no-repeat; transition:background-size .32s var(--ak-cut),color .2s ease; }
 /* Blank nudges the arrow on hover; here it moves only in the animation below. */
 .ak-footer .ak-footer-links .blank-text-link svg { translate:0 0; transform:none; transition:none; }
-.ak-footer-links .blank-text-link:is(:focus-visible,:active) { background-position:0 calc(50% + 9px); background-size:100% 1px; color:var(--ak-signal); text-decoration:none; }
+.ak-footer-links a:is(:focus-visible,:active) { background-position:0 calc(50% + 9px); background-size:100% 1px; color:var(--ak-signal); text-decoration:none; }
 @media(hover:hover) and (pointer:fine) {
-  .ak-footer-links .blank-text-link:hover { background-position:0 calc(50% + 9px); background-size:100% 1px; color:var(--ak-signal); text-decoration:none; }
+  .ak-footer-links a:hover { background-position:0 calc(50% + 9px); background-size:100% 1px; color:var(--ak-signal); text-decoration:none; }
 }
 @keyframes ak-launch {
   0% { translate:0 0; opacity:1; animation-timing-function:cubic-bezier(.55,0,1,.45); }
@@ -709,8 +711,8 @@ html[data-theme="arknights"][data-shelf-swap]::view-transition-group(ak-shelf-sc
   html:not([data-motion-paused="true"]) .ak-footer-links .blank-text-link:hover svg { animation:ak-launch .5s; }
   html:not([data-motion-paused="true"]) .ak-footer-links .blank-text-link[href^="mailto:"]:hover svg { animation-name:ak-launch-mail; }
 }
-@media(prefers-reduced-motion:reduce) { .ak-footer-links .blank-text-link { transition:none; } }
-@media(forced-colors:active) { .ak-footer-links .blank-text-link:is(:hover,:focus-visible,:active) { text-decoration:underline; } }
+@media(prefers-reduced-motion:reduce) { .ak-footer-links a { transition:none; } }
+@media(forced-colors:active) { .ak-footer-links a:is(:hover,:focus-visible,:active) { text-decoration:underline; } }
 
 /* The board's cells drift back after the pointer has pushed them aside (lib/runtime.mjs). */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {

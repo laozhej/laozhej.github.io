@@ -179,11 +179,11 @@ test("a footer contact label is decoded in its own script and ends as the real l
   assert.equal(wideGlyphs("文字归档 GitHub 文字：メール"), "文字归档メール", "each Chinese or Japanese character once; Latin and punctuation left out");
 });
 
-test("the footer contact links light in the signal, decode on pointing or keyboard focus, and the arrow leaves and returns", () => {
-  const rest = block("@media(hover:hover) and (pointer:fine)", css.indexOf(".ak-footer-links .blank-text-link {"));
-  assert.match(css, /\.ak-footer-links \.blank-text-link \{ text-decoration:none; background:linear-gradient\(var\(--ak-signal\),var\(--ak-signal\)\) 100% calc\(50% \+ 9px\)\/0% 1px no-repeat;/);
-  assert.match(css, /\.ak-footer-links \.blank-text-link:is\(:focus-visible,:active\) \{ background-position:0 calc\(50% \+ 9px\); background-size:100% 1px; color:var\(--ak-signal\);/);
-  assert.match(rest, /\.ak-footer-links \.blank-text-link:hover \{ background-position:0 calc\(50% \+ 9px\); background-size:100% 1px; color:var\(--ak-signal\);/);
+test("the footer links light in the signal and decode on pointing or keyboard focus; a contact link's arrow leaves and returns", () => {
+  const rest = block("@media(hover:hover) and (pointer:fine)", css.indexOf(".ak-footer-links a {"));
+  assert.match(css, /\.ak-footer-links a \{ text-decoration:none; background:linear-gradient\(var\(--ak-signal\),var\(--ak-signal\)\) 100% calc\(50% \+ 9px\)\/0% 1px no-repeat;/);
+  assert.match(css, /\.ak-footer-links a:is\(:focus-visible,:active\) \{ background-position:0 calc\(50% \+ 9px\); background-size:100% 1px; color:var\(--ak-signal\);/);
+  assert.match(rest, /\.ak-footer-links a:hover \{ background-position:0 calc\(50% \+ 9px\); background-size:100% 1px; color:var\(--ak-signal\);/);
   // The arrow moves only with motion on; Blank's hover nudge is cancelled here.
   assert.match(css, /\.ak-footer \.ak-footer-links \.blank-text-link svg \{ translate:0 0; transform:none; transition:none; \}/);
   for (const line of css.split("\n").filter((entry) => /animation(-name)?:ak-launch/.test(entry))) {
@@ -191,13 +191,18 @@ test("the footer contact links light in the signal, decode on pointing or keyboa
   }
   const launches = css.slice(css.indexOf("@keyframes ak-launch-mail"));
   assert.ok(launches.indexOf("@media(prefers-reduced-motion:no-preference) {") >= 0);
-  assert.match(css, /@media\(prefers-reduced-motion:reduce\) \{ \.ak-footer-links \.blank-text-link \{ transition:none; \} \}/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\) \{ \.ak-footer-links a \{ transition:none; \} \}/);
   // The runtime decodes only for a mouse, pen or keyboard, restores every label when motion is paused or the page goes,
   // and the names announced come from aria-label, never from the label being decoded.
   assert.match(runtime, /if \(event\.pointerType === "touch" \|\| !fine\.matches\) return;/);
   assert.match(runtime, /keyboard = link\.matches\(":focus-visible"\)/);
   assert.match(runtime, /if \(moving\(\)\) return;\s*restoreLabels\(\);/);
   assert.match(runtime, /cleanups\.push\(restoreLabels\);/);
+  // Every footer link decodes, the section links included; those are named by their text, so while the runtime is mounted
+  // they carry the same text as an aria-label, and a screen reader never hears a label mid-decode.
+  assert.match(runtime, /const footerLinks = \[\.\.\.doc\.querySelectorAll\("\.ak-footer-links a"\)\];/);
+  assert.match(runtime, /if \(link\.hasAttribute\("aria-label"\)\) continue;\s*link\.setAttribute\("aria-label", link\.textContent\.trim\(\)\);\s*cleanups\.push\(\(\) => link\.removeAttribute\("aria-label"\)\);/);
+  assert.match(layout, /<nav class="ak-footer-links ak-footer-sections"/, "the section links are inside .ak-footer-links");
   assert.match(runtime, /label\.node\.data = done >= 1 \? label\.final : decodeFrame\(label\.final, done, Math\.random, glyphs\);/);
   assert.match(read("src/core/components/SocialLinks.astro"), /aria-label=\{name\}/);
 });

@@ -4,7 +4,7 @@ export const batch3Messages = {
   "zh-CN": {
     "cmdk.title": "站内检索与快捷操作",
     "cmdk.trigger": "站内搜索",
-    "cmdk.placeholder": "输入关键词或短语进行搜索",
+    "search.placeholder": "输入关键词或短语进行搜索",
     "cmdk.inputLabel": "站内快速检索",
     "cmdk.clear": "清空输入",
     "cmdk.close": "关闭搜索面板",
@@ -50,7 +50,7 @@ export const batch3Messages = {
   "zh-TW": {
     "cmdk.title": "站內檢索與快捷操作",
     "cmdk.trigger": "站內搜尋",
-    "cmdk.placeholder": "輸入關鍵字或詞句進行搜尋",
+    "search.placeholder": "輸入關鍵字或詞句進行搜尋",
     "cmdk.inputLabel": "站內快速檢索",
     "cmdk.clear": "清除輸入",
     "cmdk.close": "關閉搜尋面板",
@@ -96,7 +96,7 @@ export const batch3Messages = {
   ja: {
     "cmdk.title": "サイト内検索とクイック操作",
     "cmdk.trigger": "サイト内検索",
-    "cmdk.placeholder": "キーワードまたはフレーズを入力して検索",
+    "search.placeholder": "キーワードまたはフレーズを入力して検索",
     "cmdk.inputLabel": "サイト内クイック検索",
     "cmdk.clear": "入力をクリア",
     "cmdk.close": "検索パネルを閉じる",
@@ -142,7 +142,7 @@ export const batch3Messages = {
   en: {
     "cmdk.title": "Quick search & actions",
     "cmdk.trigger": "Search",
-    "cmdk.placeholder": "Enter a search term or phrase to search",
+    "search.placeholder": "Enter a search term or phrase to search",
     "cmdk.inputLabel": "Quick site search",
     "cmdk.clear": "Clear input",
     "cmdk.close": "Close search palette",

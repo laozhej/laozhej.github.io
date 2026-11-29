@@ -128,7 +128,7 @@ const randomPool = current ? current.entries : filled.flatMap((shelf) => shelf.e
                   <div class="collection-search">
                     <Icon name="tabler:search" size={17} aria-hidden="true" />
                     <label class="blank-sr-only" for="collection-search">{t(`collection.search.${current.key}`).replace(/…$/, "")}</label>
-                    <input id="collection-search" type="search" name="q" maxlength="300" autocomplete="off" placeholder={t(`collection.search.${current.key}`)} data-site-query />
+                    <input id="collection-search" type="search" name="q" maxlength="300" autocomplete="off" placeholder={t("search.placeholder")} data-site-query />
                     <button type="button" data-site-clear aria-label={t("blog.clearSearch")} title={t("blog.clearSearch")} hidden><Icon name="tabler:x" size={15} aria-hidden="true" /></button>
                   </div>
                 </form></search>

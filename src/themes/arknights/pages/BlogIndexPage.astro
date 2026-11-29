@@ -46,7 +46,7 @@ const board = latest ? dotMatrix(latest.serial) : undefined;
             <div class="ak-field">
               <Icon name="tabler:search" size={18} aria-hidden="true" />
               <label class="ak-sr" for="blank-search">{t("blog.searchLabel")}</label>
-              <input id="blank-search" type="search" name="q" maxlength="300" autocomplete="off" placeholder={t("blog.searchPlaceholder")} data-site-query />
+              <input id="blank-search" type="search" name="q" maxlength="300" autocomplete="off" placeholder={t("search.placeholder")} data-site-query />
               <button class="ak-field-clear" type="button" data-site-clear aria-label={t("blog.clearSearch")} title={t("blog.clearSearch")} hidden><Icon name="tabler:x" size={16} /></button>
             </div>
             <fieldset class="ak-classes">

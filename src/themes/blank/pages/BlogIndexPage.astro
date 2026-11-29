@@ -29,7 +29,7 @@ const compact = blank && posts.length <= 1;
             <div class="blank-search">
               <Icon name="tabler:search" size={19} />
               <label class="blank-sr-only" for="blank-search">{t("blog.searchLabel")}</label>
-              <input id="blank-search" type="search" name="q" maxlength="300" autocomplete="off" placeholder={t("blog.searchPlaceholder")} data-site-query />
+              <input id="blank-search" type="search" name="q" maxlength="300" autocomplete="off" placeholder={t("search.placeholder")} data-site-query />
               <button class="blank-icon-button" type="button" data-site-clear aria-label={t("blog.clearSearch")} title={t("blog.clearSearch")} hidden><Icon name="tabler:x" size={16} /></button>
             </div>
             <div class="blank-sort">

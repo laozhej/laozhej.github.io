@@ -259,37 +259,38 @@
     },
     {
       "id": "storyboard-panel-02",
-      "title": "【まのさば】特技を披露するエマヒロ漫画 (center close-up crop: puffed-cheek Ema)",
-      "file": "storyboard/panel-02-puffed-ema.webp",
+      "title": "桜羽エマ (Sakura Archive homepage storyboard panel 02 crop)",
+      "file": "storyboard/panel-02-ema-cheer.webp",
       "placement": "home-storyboard-panel",
-      "source_page": "https://www.pixiv.net/artworks/147394681",
-      "source_image": "https://i.pximg.net/img-master/img/2026/07/19/22/00/06/147394681_p0_master1200.jpg",
-      "source_status": "Verified against Pixiv artwork 147394681 (【まのさば】特技を披露するエマヒロ漫画) by poto (Pixiv user 8127183), posted 2026-07-19; Pixiv aiType=1 (non-AI).",
-      "attribution": "Illustration/manga by poto (Pixiv user 8127183).",
-      "rights_notice": "Artwork rights belong to poto. Fan work; character rights belong to their respective rights holders.",
-      "permission_status": "Permission for public website use is unconfirmed. Supplied by the site owner on 2026-11-28.",
+      "source_page": "https://www.pixiv.net/artworks/151547541",
+      "source_image": "https://i.pximg.net/img-master/img/2026/11/01/12/00/12/151547541_p0_master1200.jpg",
+      "source_status": "Verified against Pixiv artwork 151547541 (桜羽エマ) by tolLight (Pixiv user 62463223), posted 2026-11-01; Pixiv aiType=1 (non-AI).",
+      "attribution": "Illustration by tolLight (Pixiv user 62463223).",
+      "rights_notice": "Artwork rights belong to tolLight. Fan work; character rights belong to Acacia.",
+      "rights_reference": "https://manosaba.com/guidelines",
+      "permission_status": "Permission for public website use is unconfirmed. Supplied by the site owner on 2026-11-29.",
       "original_dimensions": [
-        1075,
-        1518
+        854,
+        1200
       ],
-      "original_sha256": "f29dcca89f04941b6b7ae890298c0b2a84882eab1f45f2a399cb93b9c200543c",
+      "original_sha256": "6ede51a53775c3eb9d54406904630e2294394db2ac6807643bee57520b7e6e82",
       "crop": {
-        "left": 204,
-        "top": 482,
-        "width": 516,
-        "height": 650
+        "left": 0,
+        "top": 0,
+        "width": 854,
+        "height": 1041
       },
       "dimensions": [
-        516,
-        650
+        854,
+        1041
       ],
       "has_alpha": false,
       "format": "image/webp",
-      "processing": "Rectangular crop (204, 482, 516x650), flattened on white, WebP quality 86. No generative AI.",
+      "processing": "Rectangular crop (0, 0, 854x1041) matching the 256:312 R2 panel ratio, flattened on white, WebP quality 86 (effort 6). No generative AI.",
       "generative_ai_used": false,
-      "sha256": "576b9a3fd492620b0ee7b1569a905efc4282183b2bcc3b1e85c1d994a3b84bda",
-      "bytes": 82002,
-      "verified_on": "2026-11-28"
+      "sha256": "0ffd0af918d4739ae26deb3e5b923316e846ed6fbd7f826b18983c55dca38a43",
+      "bytes": 71088,
+      "verified_on": "2026-11-29"
     },
     {
       "id": "storyboard-panel-03",

@@ -683,3 +683,11 @@ html[data-theme="endfield"] .site-code-fold:hover { background:var(--ef-signal);
 @media (max-width:760px) {
   .ef-content .blank-friend { grid-template-columns:40px 40px minmax(0,1fr) 16px; }
 }
+/* Interaction polish (2026-11-29): the table of contents previews its current-section bar, unselected filters show
+   the first strip of the accent fill they pour when chosen, and zoomable pictures get a thin frame. Press feedback is
+   shared (blank/styles/theme.css). The homepage is untouched. */
+@media (hover:hover) and (pointer:fine) {
+  :is(.ef-content,.ef-article) .blank-toc a:not([aria-current]):hover { box-shadow:inset 3px 0 0 color-mix(in srgb,var(--ef-trace) 38%,transparent); }
+  :is(.ef-content,.ef-coll) .blank-filters button:not([aria-pressed="true"]):hover { background-size:8px 100%,auto; }
+  .ef-page .site-zoom-trigger:hover { outline:1px solid var(--ef-ink); outline-offset:3px; }
+}

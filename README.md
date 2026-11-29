@@ -127,6 +127,7 @@ tags: [标签一, 标签二]
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | 协作规则：审批、工作区、设计方向、素材许可、语言、验证（英文） |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 当前进度、接下来的美术与优化工作、等站主决定的事项 |
+| [docs/DEVICE-CHECKLIST.md](docs/DEVICE-CHECKLIST.md) | 给站主在 iPhone、Mac Safari 和触控板上逐项检查的清单 |
 | [docs/REFERENCE.md](docs/REFERENCE.md) | 与参考站的布局和交互对照，以及每一处偏差（英文） |
 | [docs/ART-DIRECTION.md](docs/ART-DIRECTION.md) | 艾玛主题的美术方向、素材来源与授权状态（英文） |
 | [docs/THEMES.md](docs/THEMES.md) | 新主题接入的技术约定 |

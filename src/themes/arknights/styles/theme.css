@@ -797,3 +797,8 @@ html[data-theme="arknights"] .site-code-fold:hover { background:var(--ak-signal)
 @media (max-width:760px) {
   .ak-content .blank-friend { grid-template-columns:40px 40px minmax(0,1fr) 16px; }
 }
+/* Interaction polish (2026-11-29): the table of contents previews its current-section bar under the pointer. Press
+   feedback is shared (blank/styles/theme.css). The homepage is untouched. */
+@media (hover:hover) and (pointer:fine) {
+  :is(.ak-content,.ak-article) .blank-toc a:not([aria-current]):hover { box-shadow:inset 3px 0 0 color-mix(in srgb,var(--ak-trace) 38%,transparent); }
+}

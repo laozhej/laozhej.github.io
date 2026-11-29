@@ -11,6 +11,7 @@ import { getSiteContent } from "@/core/i18n/content";
 import { getPublishedPosts } from "@/core/content/blog";
 import { readingStats } from "@/core/content/reading-time.mjs";
 import ProjectJournalLinks from "@/core/components/ProjectJournalLinks.astro";
+import ArticleComments from "@/core/components/ArticleComments.astro";
 import { keepTails } from "@/core/i18n/wrap.mjs";
 import PageLayout from "../layouts/ArknightsLayout.astro";
 import { dotMatrix } from "../lib/matrix.mjs";
@@ -115,6 +116,7 @@ const board = serial ? dotMatrix(serial) : undefined;
             <p class="ak-article-thanks">{keepTails(t("article.thanks"))}</p>
             <p class="ak-cta"><a class="ak-button" href={href("/blog/")}><span>{t("article.back")}</span><Icon name="tabler:chevron-right" size={18} aria-hidden="true" /></a></p>
           </footer>
+          <ArticleComments class="ak-comments" />
         </article>
       </div>
     </div>

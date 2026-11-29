@@ -564,6 +564,12 @@ html[data-theme="ema"] .site-heatmap { border:1px solid var(--blank-line); borde
 html[data-theme="ema"] .site-code-fold { border-color:var(--blank-line); border-radius:0 0 var(--ema-r-sm) var(--ema-r-sm); background:var(--ema-card); color:var(--ema-pink); }
 html[data-theme="ema"] .site-code-fold:hover { background:var(--ema-pink); border-color:var(--ema-pink); color:var(--ema-on-pink); }
 
+/* Interaction polish (2026-11-29): unselected filters turn sakura under the pointer and zoomable pictures show a soft
+   ring. Press feedback is shared (blank/styles/theme.css); the footer's RSS target is in the tap-target block below. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="ema"] .ema-content .blank-filters button:not([aria-pressed="true"]):hover { color: var(--ema-pink); }
+  html[data-theme="ema"] .site-zoom-trigger:hover { outline: 2px solid var(--ema-pink-soft); outline-offset: 4px; border-radius: var(--ema-r-sm); }
+}
 /* ---------- Tap targets (2026-11-26, at the owner's request, as on Endfield and Blank) ----------
    Whatever can be pressed answers over at least 44px. Where the layout leaves room this is an empty ::before or ::after
    around the control and nothing looks different; where controls sat too close together they were spaced out: the
@@ -643,3 +649,5 @@ html[data-theme="ema"].site-filtering::view-transition { pointer-events: none; }
 html[data-theme="ema"].site-filtering::view-transition-group(.site-collection-item) { animation-duration: 260ms; animation-timing-function: var(--blank-ease); }
 html[data-theme="ema"].site-filtering::view-transition-new(.site-collection-item):only-child { animation: ema-filter-in 220ms var(--blank-ease); }
 html[data-theme="ema"].site-filtering::view-transition-old(.site-collection-item):only-child { animation: ema-filter-out 170ms ease-out; }
+/* The footer's RSS link is narrower than 44px: its target also reaches 11px to each side (2026-11-29). */
+html[data-theme="ema"] .ema-footer-bottom a[href$="/rss.xml"]::after { inset: -12.5px -11px; }

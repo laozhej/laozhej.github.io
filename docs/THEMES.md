@@ -204,6 +204,27 @@ URL 参数 `q`、`category`、`sort` 由公共核心读写，保留当前语言�
 - **正文复制与图片灯箱**（`src/core/features/prose.mjs`）：由 `mountSiteFeatures` 挂载，为代码块添加 Invoker Commands 复制按钮、为 `h2[id]` / `h3[id]` 添加 `#` 锚点复制链接（按钮外部 `role="status"` 气泡与 44×44px 触控区），并为正文与作品截图提供原生 `<dialog closedby="any">` 图片灯箱；四套主题在各自样式表中提供主题色适配。
 - **文末双栏信息卡**（`.site-colophon`）：位于 `<footer class="blank-article-end">` 内，左栏列出作者、日期与篇幅，右栏给出与 `CONTENT_LICENSE.md` 一致的版权说明与致谢页链接，在四套主题中各自适配风格。
 
+### 文章评论（2026-11-29）
+
+站主选了 Giscus：评论存在本仓库的 GitHub Discussions 里，读者用 GitHub 账号登录后留言和点表情，不登录也能看。只有文章页有评论区。
+
+- **一篇文章一个讨论**：四套主题、四种语言的同一篇文章共用一个讨论，按文章的 key（各语言译文共用的那个，见 `select-posts.mjs`）归档，giscus 的 term 是 `blog/<key>`，`strict` 模式按 term 的哈希精确匹配。讨论的标题就是这个 term。配置在 `src/core/data/comments.ts`；`categoryId` 为空时评论区整段不渲染。分类用 giscus 推荐的 Announcements：只有站主和 giscus 能开新讨论，读者只能在文章下面回复。仓库根目录的 `giscus.json` 只允许本站（和本机调试地址）加载这些讨论。
+- **组件**：`src/core/components/ArticleComments.astro`，四套主题的 `ArticlePage.astro` 在文末 `</footer>` 之后、`</article>` 之前渲染它，各自传一个类名（`blank-comments`、`ema-art-comments`、`ef-comments`、`ak-comments`）改标题样式。基础样式在 Blank 的 `theme.css`（`.site-comments`），标题沿用各主题 END 标记的样式。没有 JavaScript 时显示一句说明和「到 GitHub 上查看」的链接。
+- **加载**：`src/core/features/comments.mjs` 代替 giscus 自己的 client.js，用同样的地址和参数建 iframe（登录回跳带回的 `giscus` 参数存进 giscus 自己的 localStorage 键，并从地址栏去掉，保留路由的 history state）。评论区进入视口下方 900 px 以内才建 iframe，所以没读到文末的读者不会请求 giscus；地址带 `#site-comments`（登录回来）时立刻加载。giscus 报告高度之前 iframe 只有 1 px 高、透明，下面显示「正在载入评论…」；报告高度后淡入（暂停和减少动态时不淡入）。评论区进入视野 12 秒后还没画出来，或者 giscus 报错，就显示一句说明和 GitHub 链接。还没人评论的文章 giscus 会报「Discussion not found」，这不算错误。
+- **配色**：`src/core/content/giscus-themes.mjs` 按四套主题 × 深浅色生成 8 份 giscus 主题，由 `src/pages/giscus/[name].css.ts` 输出到 `/giscus/<主题>-<light|dark>.css`。giscus 在它自己的域名里跨域加载，所以地址固定用 `https://neroarataki.com/…`，后面带内容哈希 `?v=` 防止旧缓存。主题只设 giscus 的颜色变量和几处形状（圆角、Ema 的胶囊按钮、终末地主按钮的切角、明日方舟评论框左边的竖线）；giscus 的工具类挂在 `#__next` 下，形状规则都以 `#__next main` 开头才压得过。iframe 和主题都写明 `color-scheme`，两边一致时 iframe 背景透明，评论框直接落在文章底色上。点深浅色按钮时用 giscus 的 `setConfig` 消息换主题，不重新加载。评论框里的字体是 giscus 的系统字体：本站字体只截了站内用到的字，评论里什么字都可能出现。
+- `tests/comments.test.mjs` 守着这些约定，包括 8 份主题里正文、次要文字、链接、按钮和已点表情的对比度都达到 AA。
+
+### 交互反馈（2026-11-29）
+
+站主要求“把其他交互给优化一下”。先在 Chrome 158 里对四套主题 32 个页面的 1510 个可点元素量了静止、悬停、键盘聚焦和按下四种状态（脚本和结果在工作区 `outputs/interaction-audit/`），补的是量出来缺的几处：
+
+- **按下**：原来四套主题几乎所有链接、按钮和展开项按下时都没有变化（只有少数按钮会缩一下），手机上点了没有回应，因为 `body[data-blank]` 关掉了 iOS 的灰色点按高亮。现在按住时整个控件变淡：Blank 到 62%，樱色档案 74%，终末地和明日方舟 70%（`--site-press`）。规则在 Blank 的 `theme.css` 末尾，四套主题共用；用 `filter: opacity()`，和控件自己的透明度相乘，本来就淡的控件（例如标题旁的 `#`）按下后仍比别的淡。明日方舟和终末地首页的正文（`main` 里有 `.ak-hero` / `.ef-hero`）不受影响，顶栏和页脚照常。没有位移，所以暂停动效和系统减少动态时照样有。iOS 只在页面监听了 `touchstart` 时才应用 `:active`，预取脚本已经在 `document` 上监听，所以不用另加。
+- **文章目录**：点目录现在平滑滚到那一节，四套主题一样（原来只有 Blank 是平滑的，其余三套直接跳）。做法和「回到顶部」相同（`GLIDE_LINKS`），暂停动效和减少动态时仍然直接跳。Blank、终末地、明日方舟的目录链接在指针下预先显出当前小节那条竖线的淡色版本（樱色档案原来就有）。
+- **筛选和可放大的图**：Blank 没选中的分类在指针下变墨色并显出 1px 下划线（选中的是 2px）；终末地没选中的筛选显出左边 8px 宽的一条强调色，是选中时灌满的那块的开头；樱色档案没选中的筛选变樱粉。樱色档案和终末地作品页里能点开放大的图，在指针下出现一圈细框（樱粉 / 墨色）。
+- **明日方舟文字页打字时整列重播**：共用的筛选脚本每次输入都把所有文章行重新插入一遍，明日方舟给文章行写了进场动画，重新插入就会重播，所以每打一个字整列闪一下。现在只有顺序变了（换排序）才移动文章行。
+- **点按范围**：Blank 和樱色档案页脚的「RSS」只有 22–24px 宽，点按范围向两边各扩 11px 到 44px，看起来不变。
+- `tests/interaction-polish.test.mjs` 和 `tests/features.test.mjs` 的最后一项守着这些约定。
+
 ### 回到顶部
 
 Ema、终末地和明日方舟页脚的「回到顶部」链接带 `data-site-top`（2026-11-27，站主要求给这些按钮加上滚动的动效）。它仍是指向本页 `<main>` 的普通链接：落点、地址栏里的 `#…-main`、后退回到页脚、焦点移到 `<main>` 都和以前一样，没有 JavaScript 时照常跳转。公共核心的 `src/core/features/back-to-top.mjs` 在捕获阶段监听点击，赶在 Astro 路由处理之前：点击时给根元素写上行内的 `scroll-behavior: smooth`，等这次滚动结束（`scrollend`）再撤掉，原来有行内值就还原；没有收到 `scrollend` 时（本来就在顶部，或者浏览器不支持这个事件），3 秒后撤掉。所以只有这一次跳转是平滑滚动，主题里其他的滚动照旧，例如跳到正文的链接、Ema 首页的场景切换。不能在下一帧就撤掉（PR #51 最初这样做）：页面还在加载图片时，Chrome 和 WebKit 都会把锚点跳转推迟到下一次排版，那时已经撤掉，就变成直接跳。线上的 Ema 页面经常碰到这种情况；在本机把图片放慢 2.5 秒，Ema 在 Chrome 和 WebKit 里都会直接跳，终末地和明日方舟在 Chrome 里也会。PR #52 改成等滚动结束。滚动的快慢由浏览器决定，和 Blank 相同。系统减少动态或者按了站内的暂停按钮时不处理，照旧瞬间跳到顶部；带修饰键或用中键的点击也不处理。Blank 不加这个属性：它的根元素本来就是 `scroll-behavior: smooth`（暂停和减少动态时为 `auto`），效果一样。地址里带着筛选条件时（例如收藏页选了一个类型），路由把页内的 `#` 链接当作换页，重新换上整个页面（路线图第 4.1 节第 1 项），这时四套主题的「回到顶部」都和以前一样直接跳到顶部，不滚动。在 Playwright 驱动的 Chrome 158 和 WebKit 27.2 里，滚动途中转动滚轮停不下它（Blank 的也一样，这是浏览器自己的平滑滚动），从点击到停在顶部，Chrome 里按距离约 0.3 到 1.2 秒，WebKit 里约 0.3 秒；真机和真正的 Safari 上没有试过。`tests/back-to-top.test.mjs` 守着这些约定。

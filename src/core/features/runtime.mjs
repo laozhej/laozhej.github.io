@@ -6,6 +6,7 @@ import { mountProse } from "./prose.mjs";
 import { mountCommandPalette } from "./command-palette.mjs";
 import { mountSerendipity } from "./serendipity.mjs";
 import { mountFriends } from "./friends.mjs";
+import { mountComments } from "./comments.mjs";
 import { mountColorMode } from "../preferences/color-mode.mjs";
 
 const mountedDocuments = new WeakMap();
@@ -31,6 +32,7 @@ export function mountSiteFeatures(doc, win) {
     mountBackToTop(doc, win),
     mountProse(doc, win),
     mountCommandPalette(doc, win),
+    mountComments(doc, win),
   ];
   let disposed = false;
   const cleanup = () => {

@@ -11,6 +11,10 @@ export const BACK_TO_TOP_HOLD_MS = 3000;
 // so every other scroll in the theme stays as it was. The scroll itself may start a little later
 // than the click: while a page is still loading media, browsers defer the fragment jump to the
 // next layout. Reduced motion and the site's pause button keep the instant jump.
+// The article's table of contents ([data-site-toc] links, 2026-11-29) glides the same way, so a
+// reader sees where in the text a section sits instead of the page jumping.
+export const GLIDE_LINKS = "a[data-site-top], [data-site-toc] a[href^='#']";
+
 export function mountBackToTop(doc, win) {
   const root = doc.documentElement;
   let timer = 0;
@@ -26,7 +30,7 @@ export function mountBackToTop(doc, win) {
   };
   const onClick = (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (!event.target?.closest?.("a[data-site-top]") || motionIsPaused(win)) return;
+    if (!event.target?.closest?.(GLIDE_LINKS) || motionIsPaused(win)) return;
     if (previous === null) previous = root.style.scrollBehavior || "";
     root.style.scrollBehavior = "smooth";
     win.clearTimeout(timer);

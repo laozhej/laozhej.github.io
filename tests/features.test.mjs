@@ -311,3 +311,24 @@ test("shared runtime survives cached navigation and remounts without duplicate h
   assert.equal(b.frames.size, 0);
   cleanup();
 });
+
+test("typing leaves the rows where they are, so a theme's row entrance does not replay (2026-11-29)", () => {
+  const c = collection("arknights");
+  const b = browser("https://example.com/blog/");
+  let moves = 0;
+  const append = c.nodes.entries.append;
+  c.nodes.entries.append = function (entry) { moves++; return append.call(this, entry); };
+  const cleanup = mountCollection(c.root, b.win);
+  const settled = moves;
+  for (const value of ["日", "日本", "日本語"]) {
+    c.nodes.query.value = value;
+    c.nodes.query.dispatchEvent(new Event("input"));
+  }
+  assert.deepEqual(c.visible(), ["second"]);
+  assert.equal(moves, settled, "no row moves while the order stays the same");
+  c.nodes.sort.value = "oldest";
+  c.nodes.sort.dispatchEvent(new Event("change"));
+  assert.ok(moves > settled, "a new order still moves the rows");
+  assert.deepEqual(c.nodes.entries.children.map((node) => node.id), ["first", "third", "second"]);
+  cleanup();
+});

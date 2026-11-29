@@ -80,7 +80,10 @@ export function mountCollection(root, win) {
     if (sort) {
       const direction = state.sort === "oldest" ? 1 : -1;
       const ordered = entries.toSorted((a, b) => direction * (Number(a.dataset.date) - Number(b.dataset.date)));
-      for (const entry of ordered) list.append(entry);
+      // Move rows only when the order changes: a re-inserted row restarts its theme's entry animation, so moving
+      // every row on each keystroke made the list replay that animation while the reader typed (2026-11-29).
+      const current = [...(list.children ?? [])].filter((child) => entries.includes(child));
+      if (ordered.some((entry, index) => current[index] !== entry)) for (const entry of ordered) list.append(entry);
       sort.value = state.sort;
     }
     for (const group of groups) {

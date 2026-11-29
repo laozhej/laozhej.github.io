@@ -60,6 +60,7 @@ function page({ fine = true, reduced = false, paused = false, store = new Map(),
   const plain = el("p");
   body.append(plain);
   const zones = [];
+  const frameList = []; // the page's iframes, as the live collection getElementsByTagName("iframe") would be
   // A control or text block occupying a box; closest() finds the control for itself and its descendants.
   const place = (node, rect, { control = true, computed = {}, offset } = {}) => {
     node.rects = Array.isArray(rect) ? rect : [rect];
@@ -69,6 +70,7 @@ function page({ fine = true, reduced = false, paused = false, store = new Map(),
     if (control) node.closest = (s) => (s.includes("a[href]") ? node : null);
     body.append(node);
     zones.push(node);
+    if (node.tagName === "IFRAME") frameList.push(node);
     return node;
   };
   const pill = place(el("a"), box(100, 100, 80, 40), { computed: { borderTopLeftRadius: "999px", borderTopRightRadius: "999px", borderBottomRightRadius: "999px", borderBottomLeftRadius: "999px" } });
@@ -84,6 +86,7 @@ function page({ fine = true, reduced = false, paused = false, store = new Map(),
       return node;
     },
     createRange: () => { counts.ranges++; return { selectNodeContents(n) { this.node = n; }, getClientRects() { counts.rects++; return this.node.rects; } }; },
+    getElementsByTagName: (tag) => (tag === "iframe" ? frameList : []),
     elementFromPoint: (x, y) => { counts.hits++; return zones.findLast((zone) => zone.rects.some((r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)) ?? plain; },
   });
   const clock = { now: 0 };
@@ -293,6 +296,24 @@ test("text fields count as text; the comments frame and other embeds hide the ri
   assert.equal(Number(p.circle().style.opacity), 0, "the pointer's events go to the frame, so the ring waits outside");
   p.move(50, 60, { over: p.plain });
   assert.ok(Number(p.circle().style.opacity) > .8);
+  p.cleanup();
+});
+
+test("the comments frame from another site: a pointer that goes silent right next to it lets the ring go", () => {
+  const p = page();
+  // A cross-site frame runs in its own process: the page gets no event at all once the pointer is inside.
+  p.place(el("iframe"), box(100, 600, 600, 200), { control: false });
+  const opacity = () => Number(p.circle().style.opacity);
+  p.move(300, 400, { over: p.plain });
+  p.pointer("pointermove", 300, 585, { over: p.plain, run: false }); // the last event the page hears, 15 px above
+  p.flush(48);
+  assert.ok(opacity() > .5, "visible while events still come");
+  p.flush(1000);
+  assert.equal(opacity(), 0, "silent next to the frame: the pointer went in, the ring goes");
+  p.move(300, 480, { over: p.plain });
+  assert.ok(opacity() > .8, "back on the page it returns at once");
+  p.flush(400);
+  assert.ok(opacity() > .8, "and stays when the pointer rests away from the frame");
   p.cleanup();
 });
 

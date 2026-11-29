@@ -1042,6 +1042,16 @@ dialog.site-cmdk::backdrop {
   font: 400 var(--blank-fs-md, 1rem)/1.4 var(--blank-sans);
 }
 .site-cmdk-input::placeholder { color: var(--blank-muted); opacity: 1; }
+/* Phones: the hint shrinks with the field so the whole sentence shows, never above the input's own size or below 11px.
+   92px is the icon, gaps, Esc button and input padding; the divisor is the hint's width per pixel of font size in the widest
+   theme font (Blank), per language. Typed text keeps the input's size (16px stops iOS zooming on focus). */
+@media (max-width: 600px) {
+  .site-cmdk-head { container-type: inline-size; }
+  .site-cmdk-input { --site-cmdk-hint-k: 12.2; }
+  .site-cmdk-input:lang(en) { --site-cmdk-hint-k: 18.4; }
+  .site-cmdk-input:lang(ja) { --site-cmdk-hint-k: 19.2; }
+  .site-cmdk-input::placeholder { font-size: clamp(11px, (100cqi - 92px) / var(--site-cmdk-hint-k), 1em); }
+}
 body[data-blank] dialog.site-cmdk .site-cmdk-input:focus-visible { outline: 0; }
 .site-cmdk-input::-webkit-search-cancel-button { display: none; }
 .site-cmdk-clear, .site-cmdk-close {

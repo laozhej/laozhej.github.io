@@ -29,8 +29,14 @@ export function installNavigationLifecycle(doc, win, mountPage) {
     // position before a temporary, shorter server-rendered layout can clamp it.
     const state = event.navigationType === "traverse" ? win.history?.state : undefined;
     historyPosition = Number.isFinite(state?.scrollY) ? { top: state.scrollY, left: state.scrollX ?? 0 } : undefined;
-    // The parsed destination has not executed its head scripts yet. Apply the
-    // current preference before Astro captures it, avoiding a light-theme flash.
+    // The parsed destination has not executed its head scripts yet, and Astro
+    // replaces the root's attributes with its bare ones; the head script that
+    // sets them stays in place and does not run again. Carry them over before
+    // Astro captures them: the scripts flag (it would otherwise be lost after the
+    // first in-site link, leaving each page in its no-script layout, e.g. the
+    // Arknights Journal falling to one column under its sticky search rail),
+    // and the current preferences, avoiding a light-theme flash.
+    event.newDocument.documentElement.dataset.siteJs = "true";
     const mode = doc.documentElement.dataset.colorMode;
     if (mode) {
       event.newDocument.documentElement.dataset.colorMode = mode;

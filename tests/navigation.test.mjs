@@ -48,6 +48,8 @@ test("a page is mounted once and old listeners are cleaned before each Astro swa
     newDocument: destination, viewTransition: { skipTransition() { skipped = true; } },
   }));
   assert.equal(cleanups, 1);
+  // Astro swaps in the destination's bare root attributes and does not rerun the head script that sets this flag.
+  assert.equal(destination.documentElement.dataset.siteJs, "true");
   assert.equal(destination.documentElement.dataset.colorMode, "dark");
   assert.equal(destination.documentElement.dataset.motionPaused, "false");
   assert.equal(meta.attributes.content, "#20232c");

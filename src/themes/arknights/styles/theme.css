@@ -57,7 +57,7 @@ body[data-arknights] ::selection { background:var(--ak-signal); color:var(--ak-o
 
 /* shared pieces */
 .ak-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.ak-annot,.ak-eyebrow,.ak-record-head,.ak-record-meta,.ak-log time,.ak-log-no,.ak-terms-no,.ak-signals-no,.ak-panel-no,.ak-counter-of,.ak-rail-host,.ak-mark small { font-family:var(--ak-mono); font-variant-numeric:tabular-nums; letter-spacing:.06em; }
+.ak-annot,.ak-eyebrow,.ak-record-head,.ak-record-meta,.ak-log time,.ak-log-no,.ak-project-bar,.ak-project-spec b,.ak-signals-no,.ak-panel-no,.ak-counter-of,.ak-rail-host,.ak-mark small { font-family:var(--ak-mono); font-variant-numeric:tabular-nums; letter-spacing:.06em; }
 .ak-annot { display:flex; flex-wrap:wrap; gap:4px 18px; margin:0 0 22px; font-size:11.5px; color:var(--ak-ink-2); text-transform:uppercase; }
 .ak-annot>span+span::before { content:""; display:inline-block; width:5px; height:5px; margin-right:18px; background:var(--ak-rule); vertical-align:.12em; }
 .ak-eyebrow { margin:0 0 6px; font-size:12px; font-weight:500; color:var(--ak-ink-2); text-transform:uppercase; letter-spacing:.14em; }
@@ -205,12 +205,37 @@ body[data-arknights] ::selection { background:var(--ak-signal); color:var(--ak-o
 @media(hover:hover) and (pointer:fine) { .ak-log a:hover { transform:translateX(8px); } .ak-log a:hover::before { transform:none; } }
 .ak-log a:focus-visible::before { transform:none; }
 
-/* Practice: the tools, as a two-column term list with a rule under each. */
-.ak-terms { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 56px; }
-.ak-terms li { display:grid; grid-template-columns:2.4rem minmax(0,1fr); align-items:baseline; gap:2px 12px; padding:20px 0 16px; border-bottom:1px solid var(--ak-rule); }
-.ak-terms-no { grid-row:1/3; font-size:12px; color:var(--ak-ink-2); }
-.ak-terms strong { font:500 clamp(1.45rem,2.4vw,2rem)/1.15 var(--ak-display); letter-spacing:.01em; text-transform:uppercase; }
-.ak-terms li>span:last-child { color:var(--ak-ink-2); font-size:14.5px; }
+/* Practice (2026-11-29): the projects as file cards, three across, each opening its file on the Works page. A card is a
+   small copy of the Works file: the File // number bar, the lead capture in the viewfinder's corner brackets and a spec
+   sheet (type, status, logs with the latest date). Pointing at a card or focusing it closes the brackets in on the capture
+   and draws the signal along its foot. Below 1024px the cards become rows with the capture on the left. */
+.ak-projects { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 clamp(24px,2.6vw,36px); }
+/* Blank's list reset (body[data-blank] :where(ul,ol), and the same for p) outranks a single class, so the lede's own margin
+   never applies; the space above the cards' ink rule is set here. */
+[data-arknights] .ak-projects { margin-top:28px; }
+.ak-projects>li { min-width:0; }
+.ak-project { position:relative; isolation:isolate; display:flex; flex-direction:column; height:100%; padding-bottom:22px; border-top:1px solid var(--ak-ink); }
+.ak-project-bar { display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px solid var(--ak-rule); font-size:11.5px; font-weight:600; line-height:1.6; letter-spacing:.14em; text-transform:uppercase; color:var(--ak-ink-2); }
+.ak-project-bar>span:first-child { flex:none; color:var(--ak-ink); }
+.ak-project-bar>span:first-child::before { content:""; display:inline-block; width:7px; height:7px; margin-right:9px; background:var(--ak-signal); vertical-align:.08em; }
+.ak-project-bar>span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:.06em; text-transform:none; }
+.ak-project-shot { position:relative; display:block; margin:24px 11px 26px; padding:8px; background:var(--ak-panel); border:1px solid var(--ak-rule); }
+.ak-project-shot::before { content:""; position:absolute; inset:-11px; pointer-events:none; --b:var(--ak-trace);
+  background:linear-gradient(var(--b),var(--b)) 0 0/18px 2px,linear-gradient(var(--b),var(--b)) 0 0/2px 18px,linear-gradient(var(--b),var(--b)) 100% 0/18px 2px,linear-gradient(var(--b),var(--b)) 100% 0/2px 18px,
+    linear-gradient(var(--b),var(--b)) 0 100%/18px 2px,linear-gradient(var(--b),var(--b)) 0 100%/2px 18px,linear-gradient(var(--b),var(--b)) 100% 100%/18px 2px,linear-gradient(var(--b),var(--b)) 100% 100%/2px 18px;
+  background-repeat:no-repeat; transition:inset .3s var(--ak-out); }
+.ak-project-shot::after { content:""; position:absolute; right:-1px; top:-1px; width:8px; height:8px; background:var(--ak-signal); }
+.ak-project-shot img { display:block; width:100%; height:auto!important; aspect-ratio:16/10; object-fit:cover; border:1px solid var(--ak-rule); }
+html[data-theme="arknights"]:not([data-color-mode="dark"]) .ak-project-shot .is-dark,html[data-theme="arknights"][data-color-mode="dark"] .ak-project-shot .is-light { display:none; }
+.ak-project-title { margin:0 0 16px; font-size:clamp(1.1rem,1.45vw,1.3rem); font-weight:800; line-height:1.45; }
+.ak-project-spec { display:block; margin-top:auto; border-top:1px solid var(--ak-ink); }
+.ak-project-spec>span { display:grid; grid-template-columns:4.4rem minmax(0,1fr); align-items:baseline; gap:12px; padding:8px 0; border-bottom:1px solid var(--ak-rule); font-size:13.5px; line-height:1.6; }
+.ak-project-spec b { font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--ak-ink-2); }
+.ak-project::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--ak-signal); transform:scaleX(0); transform-origin:left; transition:transform .3s var(--ak-cut); }
+@media(hover:hover) and (pointer:fine) { .ak-project:hover .ak-project-shot::before { inset:-5px; } .ak-project:hover::after { transform:none; } }
+.ak-project:focus-visible .ak-project-shot::before { inset:-5px; }
+.ak-project:focus-visible::after { transform:none; }
+.ak-project:focus-visible { outline-offset:4px; }
 
 /* Play: the favourite games as four tall panels. The pictures stay muted until one is pointed at or focused. */
 .ak-panels { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
@@ -415,7 +440,7 @@ a.ak-panel:focus-visible { outline-offset:4px; }
 @keyframes ak-turn { from { clip-path:inset(0 0 100% 0); transform:translateY(-10px); } to { clip-path:inset(0); transform:none; } }
 @media(prefers-reduced-motion:reduce) {
   [data-ak-enter] *,[data-ak-enter] { animation:none!important; }
-  [data-arknights] :is(.ak-button,.ak-button::before,.ak-button svg,.ak-link svg,.ak-icon),.ak-nav a::after,.ak-index a::before,.ak-log a,.ak-log a::before,.ak-panel::before,.ak-panel-art img,.ak-record::before,.ak-record-plate svg,.ak-content .blank-post-row,.ak-content .blank-post-row::before,:is(.ak-content,.ak-coll) .blank-filters button { transition:none; }
+  [data-arknights] :is(.ak-button,.ak-button::before,.ak-button svg,.ak-link svg,.ak-icon),.ak-nav a::after,.ak-index a::before,.ak-log a,.ak-log a::before,.ak-project::after,.ak-project-shot::before,.ak-panel::before,.ak-panel-art img,.ak-record::before,.ak-record-plate svg,.ak-content .blank-post-row,.ak-content .blank-post-row::before,:is(.ak-content,.ak-coll) .blank-filters button { transition:none; }
 }
 @media(forced-colors:active) { .ak-record,.ak-mark-plate,.ak-title-plate>span { forced-color-adjust:auto; } }
 
@@ -477,7 +502,13 @@ a.ak-panel:focus-visible { outline-offset:4px; }
   .ak-log a { grid-template-columns:auto minmax(0,1fr) auto; gap:4px 16px; }
   .ak-log-title,.ak-log-text { grid-column:1/-1; }
   .ak-log-no { grid-column:3; }
-  .ak-terms { grid-template-columns:1fr; }
+  .ak-projects { grid-template-columns:1fr; }
+  .ak-project { display:grid; grid-template-columns:minmax(0,38%) minmax(0,1fr); grid-template-areas:"bar bar" "shot title" "shot spec"; grid-template-rows:auto auto 1fr; column-gap:clamp(18px,3.4vw,32px); height:auto; }
+  .ak-project-bar { grid-area:bar; }
+  .ak-project-shot { grid-area:shot; align-self:start; margin:22px 9px 4px; padding:6px; }
+  .ak-project-shot::before { inset:-9px; }
+  .ak-project-title { grid-area:title; margin:18px 0 12px; }
+  .ak-project-spec { grid-area:spec; align-self:start; margin-top:0; }
   .ak-panels { grid-template-columns:repeat(2,minmax(0,1fr)); }
   [data-arknights] .ak-panel { min-height:300px; }
   .ak-footer-top { grid-template-columns:1fr; }
@@ -502,6 +533,9 @@ a.ak-panel:focus-visible { outline-offset:4px; }
   .ak-nav-label { font-size:10.5px; }
   .ak-panels { grid-template-columns:1fr; gap:8px; }
   [data-arknights] .ak-panel { min-height:180px; }
+  .ak-project { grid-template-columns:minmax(0,42%) minmax(0,1fr); column-gap:16px; }
+  .ak-project-title { margin-top:16px; font-size:1rem; }
+  .ak-project-spec>span { grid-template-columns:3.5rem minmax(0,1fr); gap:8px; padding:6px 0; font-size:12.5px; }
   [data-arknights] .ak-cta .ak-button { flex:1 1 100%; }
 }
 @media(max-width:389px) { .ak-mark-glyph { width:26px; height:26px; } .ak-mark-glyph::before { inset:7px; } }
@@ -640,11 +674,11 @@ html[data-theme="arknights"][data-shelf-swap]::view-transition-group(ak-shelf-sc
   html:not([data-motion-paused="true"]) [data-ak-armed] .ak-head { animation:ak-wipe .55s var(--ak-cut) backwards paused; }
   html:not([data-motion-paused="true"]) [data-ak-armed] .ak-head-no { animation:ak-turn .42s var(--ak-cut) .16s backwards paused; }
   html:not([data-motion-paused="true"]) [data-ak-armed] .ak-lede { animation:ak-rise .42s var(--ak-out) .22s backwards paused; }
-  html:not([data-motion-paused="true"]) [data-ak-armed] :is(.ak-log,.ak-terms)>li { animation:ak-from-left .5s var(--ak-cut) backwards paused; animation-delay:calc(260ms + var(--i,0) * 70ms); }
+  html:not([data-motion-paused="true"]) [data-ak-armed] :is(.ak-log,.ak-projects)>li { animation:ak-from-left .5s var(--ak-cut) backwards paused; animation-delay:calc(260ms + var(--i,0) * 70ms); }
   html:not([data-motion-paused="true"]) [data-ak-armed] .ak-panels>li { animation:ak-from-right .62s var(--ak-out) backwards paused; animation-delay:calc(240ms + var(--i,0) * 90ms); }
   html:not([data-motion-paused="true"]) [data-ak-armed] .ak-signals>div { animation:ak-switch .44s var(--ak-cut) backwards paused; animation-delay:calc(260ms + var(--i,0) * 90ms); }
   html:not([data-motion-paused="true"]) [data-ak-armed]>.ak-ghost::before { animation:ak-ghost-in 1.1s var(--ak-out) .1s backwards paused; }
-  html:not([data-motion-paused="true"]) [data-ak-shown] :is(.ak-head,.ak-head-no,.ak-lede,.ak-log>li,.ak-terms>li,.ak-panels>li,.ak-signals>div) { animation-play-state:running; }
+  html:not([data-motion-paused="true"]) [data-ak-shown] :is(.ak-head,.ak-head-no,.ak-lede,.ak-log>li,.ak-projects>li,.ak-panels>li,.ak-signals>div) { animation-play-state:running; }
   html:not([data-motion-paused="true"]) [data-ak-shown]>.ak-ghost::before { animation-play-state:running; }
 }
 

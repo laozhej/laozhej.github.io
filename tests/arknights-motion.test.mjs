@@ -97,7 +97,7 @@ test("sectors below the first screen wait for the reader, and nothing waits with
   }
   // Each waiting part is released by data-ak-shown.
   const running = [...arrivals.matchAll(/html:not\(\[data-motion-paused="true"\]\) \[data-ak-shown\]([^{]+)\{ animation-play-state:running; \}/g)].map((m) => m[1]).join(" ");
-  for (const part of [".ak-head", ".ak-head-no", ".ak-lede", ".ak-log>li", ".ak-terms>li", ".ak-panels>li", ".ak-signals>div", ">.ak-ghost::before"]) assert.ok(running.includes(part), part);
+  for (const part of [".ak-head", ".ak-head-no", ".ak-lede", ".ak-log>li", ".ak-projects>li", ".ak-panels>li", ".ak-signals>div", ">.ak-ghost::before"]) assert.ok(running.includes(part), part);
   // The runtime arms only sectors that start below the window, never the first, and lets go of all of them when motion stops.
   assert.match(runtime, /if \("akEnter" in sector\.dataset \|\| sector\.getBoundingClientRect\(\)\.top < win\.innerHeight - 40\) continue;/);
   assert.match(runtime, /if \(moving\(\) && sectors\.length && "IntersectionObserver" in win\) \{/);
@@ -105,7 +105,7 @@ test("sectors below the first screen wait for the reader, and nothing waits with
   // Focus never lands on a part still waiting: a sector reached by the keyboard is simply shown.
   assert.match(runtime, /on\(doc, "focusin", \(event\) => \{\s*const sector = event\.target\?\.closest\?\.\("\[data-ak-armed\]:not\(\[data-ak-shown\]\)"\);/);
   // Every entry knows its place for the stagger.
-  for (const list of ["posts.slice(0, 5).map((post, index) => (\n          <li style={`--i:${index}`}>", "profileTech.map((item, index) => <li style={`--i:${index}`}>", "<li style={`--i:${index}`}>\n              <Tag class=\"ak-panel\"", "currentSignals.map((signal, index) => <div style={`--i:${index}`}>"]) {
+  for (const list of ["posts.slice(0, 5).map((post, index) => (\n          <li style={`--i:${index}`}>", "works.map(({ project, number, dark, logs, last }, index) => (\n          <li style={`--i:${index}`}>", "<li style={`--i:${index}`}>\n              <Tag class=\"ak-panel\"", "currentSignals.map((signal, index) => <div style={`--i:${index}`}>"]) {
     assert.ok(home.includes(list), list.slice(0, 40));
   }
 });

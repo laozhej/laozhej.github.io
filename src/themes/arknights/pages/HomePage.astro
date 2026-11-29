@@ -1,17 +1,20 @@
 ---
 // Arknights homepage: one running screen in five numbered sectors. The first is a typographic title block beside the
-// latest entry, shown as its serial number on a dot-matrix board; then the log of entries, the tools in practice,
-// the favourite games and the current status. Everything shown comes from the shared sources.
+// latest entry, shown as its serial number on a dot-matrix board; then the log of entries, the projects in practice
+// (since 2026-11-29 the project files, each opening its file on the Works page; the tools are on the About page), the
+// favourite games and the current status. Everything shown comes from the shared sources.
 import { Icon } from "astro-icon/components";
 import { getSiteContent } from "@/core/i18n/content";
 import { getPublishedPosts } from "@/core/content/blog";
+import { projectsWithLogs } from "@/core/content/project-logs.mjs";
+import { projectJournals } from "@/core/data/projects";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
 import PageLayout from "../layouts/ArknightsLayout.astro";
 import { keepTails } from "@/core/i18n/wrap.mjs";
 import { dotMatrix, gatherFrom } from "../lib/matrix.mjs";
 import { homeSectors, pad } from "../lib/sections.mjs";
 const { locale, t, unit, href, categoryLabel, formatDate } = getI18n(Astro.url.pathname);
-const { profileTech, currentSignals, projectEntries, favoriteGames, gameShelf } = getSiteContent(locale);
+const { currentSignals, projectEntries, favoriteGames, gameShelf } = getSiteContent(locale);
 const posts = await getPublishedPosts(locale);
 const [latest] = posts;
 // Entries are numbered oldest first, so a number never changes once given.
@@ -43,6 +46,13 @@ const present = new Set(["ak-index", "ak-records", "ak-practice", ...(favoriteGa
 const sectors = homeSectors.filter(({ id }) => present.has(id)).map((sector, index) => ({ ...sector, number: pad(index) }));
 const sector = Object.fromEntries(sectors.map((entry) => [entry.id, entry]));
 const games = favoriteGames.map((item) => ({ ...item, art: gameShelf.find((game) => game.key === item.key)?.art }));
+// The project files: the number of each project on the Works page, its lead capture (with the dark-mode capture where the
+// project has one), and its logs with the date of the latest.
+const works = projectsWithLogs(projectEntries, projectJournals, posts).map((work, index) => ({
+  ...work,
+  number: pad(index + 1),
+  dark: "darkSrc" in work.project.image ? work.project.image.darkSrc : undefined,
+}));
 ---
 <PageLayout title={`${brand} | ${t("home.title")}`} description={t("arknights.description")} home>
   <section class="ak-hero ak-sector" id="ak-index" aria-labelledby="ak-home-title" data-ak-sector={sector["ak-index"].number} data-ak-word={sector["ak-index"].word} data-ak-enter>
@@ -119,13 +129,29 @@ const games = favoriteGames.map((item) => ({ ...item, art: gameShelf.find((game)
   <section class="ak-sector" id="ak-practice" aria-labelledby="ak-practice-title" data-ak-sector={sector["ak-practice"].number} data-ak-word={sector["ak-practice"].word}>
     <header class="ak-head">
       <span class="ak-head-no" aria-hidden="true">{sector["ak-practice"].number}</span>
-      <div><p class="ak-eyebrow" lang="en">// {sector["ak-practice"].word}</p><h2 id="ak-practice-title">{t("home.inProgress")}</h2></div>
+      <div><p class="ak-eyebrow" lang="en">// {sector["ak-practice"].word}</p><h2 id="ak-practice-title">{t("projects.label")}</h2></div>
       <a class="ak-link" href={href("/projects/")}>{t("common.projectNotes")}<Icon name="tabler:chevron-right" size={16} aria-hidden="true" /></a>
     </header>
-    <p class="ak-lede">{join(t("home.practice1"), t("home.practice2"))}</p>
-    <ol class="ak-terms">
-      {profileTech.map((item, index) => <li style={`--i:${index}`}><span class="ak-terms-no" aria-hidden="true">{pad(index + 1)}</span><strong>{item.name}</strong><span>{item.note}</span></li>)}
-    </ol>
+    <p class="ak-lede">{keepTails(t("projects.intro"))}</p>
+    {works.length > 0 && (
+      <ol class="ak-projects">
+        {works.map(({ project, number, dark, logs, last }, index) => (
+          <li style={`--i:${index}`}><a class="ak-project" href={href(`/projects/#${project.id}`)}>
+            <span class="ak-project-bar" aria-hidden="true"><span>File // {number}</span><span>{project.id}</span></span>
+            <span class="ak-project-shot" aria-hidden="true">
+              <img class:list={[dark && "is-light"]} src={project.image.src} alt="" width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />
+              {dark && <img class="is-dark" src={dark} alt="" width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />}
+            </span>
+            <strong class="ak-project-title">{keepTails(project.title)}</strong>
+            <span class="ak-project-spec">
+              <span><b lang="en">Type</b><span>{project.type}</span></span>
+              <span><b lang="en">Status</b><span>{project.status}</span></span>
+              {last && <span><b lang="en">Logs</b><span>{pad(logs.length)} · <time datetime={last.toISOString()}><span aria-hidden="true">{stamp(last)}</span><span class="ak-sr">{formatDate(last)}</span></time></span></span>}
+            </span>
+          </a></li>
+        ))}
+      </ol>
+    )}
     <span class="ak-ghost" data-ghost={sector["ak-practice"].word} aria-hidden="true"></span>
   </section>
 

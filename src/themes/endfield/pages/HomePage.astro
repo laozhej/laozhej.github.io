@@ -1,11 +1,13 @@
 ---
 import { getSiteContent } from "@/core/i18n/content";
 import { getPublishedPosts } from "@/core/content/blog";
+import { projectsWithLogs } from "@/core/content/project-logs.mjs";
+import { projectJournals } from "@/core/data/projects";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
 import PageLayout from "../layouts/EndfieldLayout.astro";
 import { keepTails } from "@/core/i18n/wrap.mjs";
 const { locale, t, unit, href, categoryLabel, formatDate } = getI18n(Astro.url.pathname);
-const { profileTech, currentSignals, projectEntries, favoriteGames, gameShelf } = getSiteContent(locale);
+const { currentSignals, projectEntries, favoriteGames, gameShelf } = getSiteContent(locale);
 const posts = await getPublishedPosts(locale);
 const [latest, ...older] = posts;
 // Entries are numbered oldest first, so a number never changes once given.
@@ -19,6 +21,13 @@ const possessive = brandHead.slice(brandName.length);
 // Chinese and Japanese sentences join directly; English needs a space.
 const join = (...parts: string[]) => parts.join(locale === "en" ? " " : "");
 const entryDate = (post: (typeof posts)[number]) => post.data.updatedDate ?? post.data.pubDate;
+// In practice (2026-11-29): the projects as boards, each opening its card on the Works page, with its lead capture (and the
+// dark-mode capture where the project has one) and its logs with the date of the latest. The tools are on the About page.
+const works = projectsWithLogs(projectEntries, projectJournals, posts).map((work, index) => ({
+  ...work,
+  number: count(index + 1),
+  dark: "darkSrc" in work.project.image ? work.project.image.darkSrc : undefined,
+}));
 ---
 <PageLayout title={`${brand} | ${t("home.title")}`} description={t("endfield.description")} home>
   <section class="ef-hero" aria-labelledby="ef-home-title" data-ef-enter>
@@ -69,11 +78,26 @@ const entryDate = (post: (typeof posts)[number]) => post.data.updatedDate ?? pos
   </section>
 
   <section class="ef-section" aria-labelledby="ef-practice-title">
-    <header class="ef-head"><div><p class="ef-eyebrow">// 02 In practice</p><h2 id="ef-practice-title">{t("home.inProgress")}</h2></div><a class="ef-link" href={href("/projects/")}>{t("common.projectNotes")}</a></header>
-    <p class="ef-lede">{join(t("home.practice1"), t("home.practice2"))}</p>
-    <dl class="ef-boards">
-      {profileTech.map((item, index) => <div class="ef-board"><dt><span class="ef-num">{count(index + 1)}</span>{item.name}</dt><dd>{item.note}</dd></div>)}
-    </dl>
+    <header class="ef-head"><div><p class="ef-eyebrow">// 02 In practice</p><h2 id="ef-practice-title">{t("projects.label")}</h2></div><a class="ef-link" href={href("/projects/")}>{t("common.projectNotes")}</a></header>
+    <p class="ef-lede">{keepTails(t("projects.intro"))}</p>
+    {works.length > 0 && (
+      <ol class="ef-projects">
+        {works.map(({ project, number, dark, logs, last }) => (
+          <li><a class="ef-project" href={href(`/projects/#${project.id}`)}>
+            <span class="ef-project-shot" aria-hidden="true">
+              <img class:list={[dark && "is-light"]} src={project.image.src} alt="" width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />
+              {dark && <img class="is-dark" src={dark} alt="" width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />}
+            </span>
+            <span class="ef-project-type"><span class="ef-num">{number}</span><span>{project.type}</span></span>
+            <strong class="ef-project-title">{keepTails(project.title)}</strong>
+            <span class="ef-project-foot">
+              <span class="ef-project-state"><span class="ef-project-lamp" aria-hidden="true"></span>{project.status}</span>
+              {last && <span class="ef-project-logs">{logs.length} {unit("common.entries", logs.length)} · <time datetime={last.toISOString()}>{formatDate(last)}</time></span>}
+            </span>
+          </a></li>
+        ))}
+      </ol>
+    )}
   </section>
 
   <section class="ef-section ef-now" aria-label={t("about.now")}>

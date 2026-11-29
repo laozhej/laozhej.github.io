@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-11-28",
+  "verified_on": "2026-11-30",
   "scope": "Portraits for the owner-selected favorite characters. Third-party art is excluded from the repository software license. Source records do not grant republication rights.",
-  "processing": "The 65 portraits use rectangular crops, LANCZOS resizing to 160×160 (2.4× the maximum 66px display size) and WebP encoding. The Ema and Yuki entries keep their two existing 480×480 circular crops recovered byte-for-byte from Git.",
+  "processing": "Since 2026-11-30 the portraits share one framing: a square crop centred on the face, with the eye line at 44% of the height and the side 3.9× the eye-to-chin distance. Where a caption, a neighbouring figure or the edge of an opaque frame leaves less room, the crop is the largest square that avoids it, recorded in crop.box. LANCZOS resizing to at most 256×256 (about 1.7× the largest 153px display) and lossy WebP (quality 82). Rectangular crops only: no recolouring, retouching or generated pixels. The eleven Arknights avatars keep their 160×160 full-frame files, and the Ema and Yuki entries keep their two 480×480 circular crops recovered byte-for-byte from Git.",
   "assets": [
     {
       "key": "emma",
@@ -116,21 +116,21 @@
           298
         ],
         "box": [
-          110,
+          148,
           0,
-          408,
-          298
+          388,
+          240
         ],
         "outputSize": [
-          160,
-          160
+          240,
+          240
         ]
       },
-      "sha256": "a0e6e2379ca44efab30c2e9badf810f6125f4c773b05b0613a73872bca1b9b28",
-      "bytes": 4064,
+      "sha256": "6ede99c0629919cf1138471f2f3422c0a943f88658de96356eb5a8a11ee2e1fc",
+      "bytes": 6544,
       "dimensions": [
-        160,
-        160
+        240,
+        240
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -159,21 +159,21 @@
           298
         ],
         "box": [
-          110,
+          160,
           0,
-          408,
-          298
+          380,
+          220
         ],
         "outputSize": [
-          160,
-          160
+          220,
+          220
         ]
       },
-      "sha256": "c13a643e4e50766a0d6c6eb390c5e6618c732abdc1bd46d63043ab7fad846fbe",
-      "bytes": 4708,
+      "sha256": "f4aa15a0c4fbe582cfb453a1710fbe7a443de864200b6a642dfbae3f5ba5edd7",
+      "bytes": 5966,
       "dimensions": [
-        160,
-        160
+        220,
+        220
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -190,36 +190,38 @@
         "ja": "Fate/stay night",
         "en": "Fate/stay night"
       },
-      "sourcePage": "https://www.fate-sn.com/ubw/chara/",
-      "sourceImage": "https://www.fate-sn.com/ubw/chara/img/ch04.jpg",
+      "sourcePage": "https://www.fate-sn.com/1st/story-chara/chara.html",
+      "sourceImage": "https://www.fate-sn.com/1st/assets/img/character/archer.jpg",
       "copyright": "© TYPE-MOON・ufotable・FSNPC",
-      "creator": "ufotable; original character designs by 武内崇 (Takashi Takeuchi)",
-      "provenance": "Official 2014–2015 TV anime character page and credited studio; existing published animation frame.",
+      "creator": "ufotable; original character designs by 武内崇 (Takashi Takeuchi); film character design by 須藤友徳 (Tomonori Sudō)",
+      "provenance": "Official character page of the 2017 film Fate/stay night [Heaven’s Feel] I. presage flower (copyright line ©TYPE-MOON・ufotable・FSNPC on the page); existing published animation frame. Replaced the 2014 TV still on 2026-11-30 because that frame was too tight for a head-and-shoulders crop and carried a translucent “Servant” caption.",
       "path": "/characters/archer.webp",
       "crop": {
         "sourceSize": [
-          530,
-          298
+          820,
+          460
         ],
         "box": [
-          110,
-          0,
-          408,
-          298
+          159,
+          43,
+          428,
+          312
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
-      "sha256": "39e1ef1f6757dfc2ffb1a7a6e42c0b4d1e77fbd658b1c5f19a84e6b24d9dd28d",
-      "bytes": 3356,
+      "sha256": "29b68b95fb08cd443d714a8fdd6f8838aef0fd4b63637e0cbb40b589acf0b808",
+      "bytes": 7444,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
-      "generative_ai_used": false
+      "generative_ai_used": false,
+      "retrievedAt": "2026-11-30",
+      "sourceSha256": "a4fe39840fa3747654e0df2656df4f14b6da553d85b158607960d067628a2052"
     },
     {
       "key": "rin-tohsaka",
@@ -233,36 +235,38 @@
         "ja": "Fate/stay night",
         "en": "Fate/stay night"
       },
-      "sourcePage": "https://www.fate-sn.com/ubw/chara/",
-      "sourceImage": "https://www.fate-sn.com/ubw/chara/img/ch03.jpg",
+      "sourcePage": "https://www.fate-sn.com/2nd/chara/",
+      "sourceImage": "https://www.fate-sn.com/assets/img/2nd/chara/rin.jpg",
       "copyright": "© TYPE-MOON・ufotable・FSNPC",
-      "creator": "ufotable; original character designs by 武内崇 (Takashi Takeuchi)",
-      "provenance": "Official 2014–2015 TV anime character page and credited studio; existing published animation frame.",
+      "creator": "ufotable; original character designs by 武内崇 (Takashi Takeuchi); film character design by 須藤友徳 (Tomonori Sudō)",
+      "provenance": "Official character page of the 2019 film Fate/stay night [Heaven’s Feel] II. lost butterfly (copyright line ©TYPE-MOON・ufotable・FSNPC on the page); existing published animation frame. Replaced the 2014 TV still on 2026-11-30, which carried a translucent “Master” caption across the chest.",
       "path": "/characters/rin-tohsaka.webp",
       "crop": {
         "sourceSize": [
-          530,
-          298
+          820,
+          460
         ],
         "box": [
-          110,
+          217,
           0,
-          408,
-          298
+          650,
+          433
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
-      "sha256": "d6e728959b1867ea730c3d9addd6535e18829ced65655c1bf8fc0d4e777ada8d",
-      "bytes": 2808,
+      "sha256": "32fa9b12ccf24ea1df3eec8d1aa26388b50348dc898f41c508e9a595fd96a27d",
+      "bytes": 8512,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
-      "generative_ai_used": false
+      "generative_ai_used": false,
+      "retrievedAt": "2026-11-30",
+      "sourceSha256": "d06cedee5b2cf82bbaea49c6bfd910237af11e22aeef8e79c838709f4cd7ba15"
     },
     {
       "key": "aoko",
@@ -288,21 +292,21 @@
           1000
         ],
         "box": [
-          290,
-          15,
-          610,
-          335
+          282,
+          58,
+          578,
+          354
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
-      "sha256": "39a44c6866a1bd92ce9ab5fe3f8f40c979631747fc7d45ef20887a5cbead183a",
-      "bytes": 5116,
+      "sha256": "db1fb186a0e5efc5f51cbbd6bc3c41802685b96ec8028916ed54f0d68df7b85a",
+      "bytes": 12088,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -331,21 +335,21 @@
           1000
         ],
         "box": [
-          210,
-          15,
-          550,
-          355
+          233,
+          77,
+          514,
+          358
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
-      "sha256": "185c0807ccecf5d117dd0efd0bcd607f97b197b44554a94d38f7b44d8eaacb43",
-      "bytes": 3700,
+      "sha256": "d28f89116be982bf9c4a2cd3b6be08b4ed26415dd4f9b8cc9f2bc5f3262abab8",
+      "bytes": 8138,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -362,11 +366,11 @@
         "ja": "空の境界",
         "en": "The Garden of Sinners"
       },
-      "sourcePage": "https://www.karanokyoukai.com/archive/index.html",
-      "sourceImage": "https://www.karanokyoukai.com/archive/images/images-c1/character/character_set01-Shiki.png",
+      "sourcePage": "https://www.karanokyoukai.com/archive/chapter2.html",
+      "sourceImage": "https://www.karanokyoukai.com/archive/images/images-c2/character/character_set02-Shiki.png",
       "copyright": "© 奈須きのこ／講談社・アニプレックス・ノーツ・ufotable",
       "creator": "ufotable; original character designs by 武内崇; anime character designs by 須藤友徳／高橋タクロヲ",
-      "provenance": "Official first-film character introduction, 2007; staff credited on the same page.",
+      "provenance": "Official character introduction for the second film (第二章 殺人考察（前）) on the same archive site; staff credited there. Replaced the first-film image on 2026-11-30: that frame is dark and its caption text sits beside the face.",
       "path": "/characters/shiki.webp",
       "crop": {
         "sourceSize": [
@@ -374,24 +378,26 @@
           400
         ],
         "box": [
-          340,
+          338,
           0,
-          670,
-          330
+          618,
+          280
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
-      "sha256": "b82ce621b3529b7355e29aee45aa5c22d76371a85211df6e8ee17b21b00a8271",
-      "bytes": 2270,
+      "sha256": "cd5b562f2cf7d615ccf7e4f7b2f9161e5f945e06c713a0bf864f3e701eda9aae",
+      "bytes": 5324,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
-      "generative_ai_used": false
+      "generative_ai_used": false,
+      "retrievedAt": "2026-11-30",
+      "sourceSha256": "f1a801884cc97fad057ce661edbea1580d1ce9e910fd6d97bcc4bcd75b4c6c15"
     },
     {
       "key": "mimi",
@@ -407,40 +413,37 @@
       },
       "path": "/characters/mimi.webp",
       "sourcePage": "https://kimishinu-anime.com/character/",
-      "sourceImage": "https://kimishinu-anime.com/assets/img/character/chara2_face1-1.png",
+      "sourceImage": "https://kimishinu-anime.com/assets/img/character/chara2_main.png",
       "copyright": "©あおのなち・一迅社／「きみ死ぬ」製作委員会",
       "creator": "Original manga: あおのなち; anime character design: 油布京子",
       "crop": {
         "sourceSize": [
-          400,
-          400
+          704,
+          1440
         ],
         "box": [
-          0,
-          0,
-          400,
-          400
-        ],
-        "output": [
-          320,
-          320
+          209,
+          188,
+          474,
+          453
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
-      "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
-      "retrievedAt": "2026-10-29",
+      "provenance": "Official standing illustration from the same character page. Replaced the rounded face icon on 2026-11-30 because the icon shape clips the top of the head. Cropped and resized only; no generative AI tools used.",
+      "retrievedAt": "2026-11-30",
       "notes": "Official full name: カガリ・ミミ / Kagari Mimi.",
-      "sha256": "ce87408db4a26d0c9e69598ad022dcd56a5ea0dc9db1a0fb97ef31a85d0eec2c",
-      "bytes": 8238,
+      "sha256": "c775a3d2541451c91316b546a15ba0fbcbd26aabfe7355f09d8f4f8ce4085b66",
+      "bytes": 16436,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
-      "generative_ai_used": false
+      "generative_ai_used": false,
+      "sourceSha256": "312595ebec738d67cbe6a9d4118269bfb1f2816c2a1df4fd26b2c0d77c0c466f"
     },
     {
       "key": "sheena",
@@ -456,40 +459,37 @@
       },
       "path": "/characters/sheena.webp",
       "sourcePage": "https://kimishinu-anime.com/character/",
-      "sourceImage": "https://kimishinu-anime.com/assets/img/character/chara1_face1-1.png",
+      "sourceImage": "https://kimishinu-anime.com/assets/img/character/chara1_main.png",
       "copyright": "©あおのなち・一迅社／「きみ死ぬ」製作委員会",
       "creator": "Original manga: あおのなち; anime character design: 油布京子",
       "crop": {
         "sourceSize": [
-          400,
-          400
+          704,
+          1440
         ],
         "box": [
-          0,
-          0,
-          400,
-          400
-        ],
-        "output": [
-          320,
-          320
+          216,
+          98,
+          470,
+          352
         ],
         "outputSize": [
-          160,
-          160
+          254,
+          254
         ]
       },
-      "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
-      "retrievedAt": "2026-10-29",
+      "provenance": "Official standing illustration from the same character page. Replaced the rounded face icon on 2026-11-30 because the icon shape clips the top of the head. Cropped and resized only; no generative AI tools used.",
+      "retrievedAt": "2026-11-30",
       "notes": "Official full name: トツキ・シーナ / Totsuki Sheena.",
-      "sha256": "5b38986eccb2d17bebc01824fbe9567b29441f9607b72e57629b56618f89baac",
-      "bytes": 7408,
+      "sha256": "d01c18a49feee88b46bfbff24a3cc2d898283ed18393372586e6e69cdc251353",
+      "bytes": 13804,
       "dimensions": [
-        160,
-        160
+        254,
+        254
       ],
       "format": "image/webp",
-      "generative_ai_used": false
+      "generative_ai_used": false,
+      "sourceSha256": "f638a12b20ab4598dba83ccbcd96b7d5aa7647fd0609a825a7145b3ff39f66a6"
     },
     {
       "key": "frieren",
@@ -514,27 +514,23 @@
           683
         ],
         "box": [
-          280,
-          0,
-          485,
-          205
-        ],
-        "output": [
           320,
-          320
+          22,
+          441,
+          143
         ],
         "outputSize": [
-          160,
-          160
+          121,
+          121
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
-      "sha256": "b9d21a29c36c0dc5769124b596df7e1050992e4595dfc2ab3aed65485ac0a13f",
-      "bytes": 8574,
+      "sha256": "9c7b65a40c6d8a46f298e4f9a6aca67c762ec325bdddbc5956bbd19f34c3a714",
+      "bytes": 6318,
       "dimensions": [
-        160,
-        160
+        121,
+        121
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -562,27 +558,23 @@
           683
         ],
         "box": [
-          330,
-          0,
-          530,
-          200
-        ],
-        "output": [
-          320,
-          320
+          372,
+          14,
+          508,
+          150
         ],
         "outputSize": [
-          160,
-          160
+          136,
+          136
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
-      "sha256": "2672928836fee0910a000b5c5351442bfdf2b4fbe774349138e0739dc992a4ba",
-      "bytes": 5420,
+      "sha256": "c463f3971691f37c4c5c8b86f955f89014348e3771d19b3d0804388cd0c32f46",
+      "bytes": 4620,
       "dimensions": [
-        160,
-        160
+        136,
+        136
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1098,26 +1090,22 @@
         "box": [
           0,
           0,
-          245,
-          245
-        ],
-        "output": [
-          320,
-          320
+          214,
+          214
         ],
         "outputSize": [
-          160,
-          160
+          214,
+          214
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
       "notes": "P5R official page labels the playable protagonist 主人公 / Hero; Ren Amamiya is the user-specified name.",
-      "sha256": "3d2e3899c2e5ecc00e8244563946064dc16ba0768acb649163bdfa5b7e86a39a",
-      "bytes": 9188,
+      "sha256": "b86a07905f8fbc26644ff4125543b736f32c4c878c75fb4ad88c5e5d3e0c2716",
+      "bytes": 13040,
       "dimensions": [
-        160,
-        160
+        214,
+        214
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1145,27 +1133,23 @@
           599
         ],
         "box": [
-          300,
-          0,
-          580,
-          280
-        ],
-        "output": [
-          320,
-          320
+          355,
+          58,
+          566,
+          269
         ],
         "outputSize": [
-          160,
-          160
+          211,
+          211
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
-      "sha256": "ba1808b595149f3e9d49f1caf20a23c3900bb6b4b5e2b3efae034a5e86d0eaea",
-      "bytes": 9576,
+      "sha256": "ca0afd3f795bb2aa9de5a16187ff64b46feb8c8161defe4e97515b2fe47db900",
+      "bytes": 14644,
       "dimensions": [
-        160,
-        160
+        211,
+        211
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1193,28 +1177,24 @@
           1080
         ],
         "box": [
-          430,
-          70,
-          690,
-          330
-        ],
-        "output": [
-          320,
-          320
+          442,
+          118,
+          582,
+          258
         ],
         "outputSize": [
-          160,
-          160
+          140,
+          140
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
       "notes": "P3R official page labels the playable protagonist 主人公 / Hero; Makoto Yuki is the user-specified name.",
-      "sha256": "8666ee4f364c724a452052f31b758d4a3080098ae2d4c7a0417f20643b00ef79",
-      "bytes": 5664,
+      "sha256": "282d0fc1ae29c836f1be51ce3bc4ca394a68f93844431df2fc6787c55d87aa9a",
+      "bytes": 6248,
       "dimensions": [
-        160,
-        160
+        140,
+        140
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1244,21 +1224,21 @@
           386
         ],
         "box": [
-          25,
-          45,
-          300,
-          320
+          64,
+          79,
+          271,
+          286
         ],
         "outputSize": [
-          160,
-          160
+          207,
+          207
         ]
       },
-      "sha256": "45701018e6ff97c7acfe327f2e23170174ebe505d4f5971e92764cd314a98367",
-      "bytes": 11766,
+      "sha256": "ad6ed1a32ad0b7ccfd8c9261cc7c7bba624bc7e99a081856590ab4ccdf965812",
+      "bytes": 16296,
       "dimensions": [
-        160,
-        160
+        207,
+        207
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1288,21 +1268,21 @@
           386
         ],
         "box": [
-          20,
-          40,
-          300,
-          320
+          10,
+          34,
+          291,
+          315
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
-      "sha256": "f731e346459537f5dd15c50197013756aa86ea438534334ca3683128131db9fd",
-      "bytes": 13306,
+      "sha256": "d68d27ef1442305bc7b41a565725b5107283207945d2f738311e12d1c520fc0e",
+      "bytes": 30902,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1332,22 +1312,22 @@
           386
         ],
         "box": [
-          10,
-          35,
-          300,
-          325
+          52,
+          79,
+          243,
+          270
         ],
         "outputSize": [
-          160,
-          160
+          191,
+          191
         ]
       },
       "inputAlias": "洛西",
-      "sha256": "3a0eb849371f9d1949a53b011c76c4b5cb0481df8e7e842c162f1fc9eb036473",
-      "bytes": 10478,
+      "sha256": "4499fa39f6964ad0542c7602c245b9c9da85a1c77967a91d7cb30987b7d53d6e",
+      "bytes": 14886,
       "dimensions": [
-        160,
-        160
+        191,
+        191
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1376,21 +1356,21 @@
           1140
         ],
         "box": [
-          40,
-          0,
-          370,
-          330
+          85,
+          81,
+          307,
+          303
         ],
         "outputSize": [
-          160,
-          160
+          222,
+          222
         ]
       },
-      "sha256": "256cb64947e2c2323cdec913d6211d638d55a55600ed043b540dabaff23f6a3f",
-      "bytes": 7242,
+      "sha256": "ba0a15dd4360ed5c6960ea6fe3b33d18761738de1a098fa5732bf243ae20f585",
+      "bytes": 11828,
       "dimensions": [
-        160,
-        160
+        222,
+        222
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1418,27 +1398,23 @@
           1800
         ],
         "box": [
-          790,
-          280,
-          1130,
-          620
-        ],
-        "output": [
-          320,
-          320
+          804,
+          318,
+          1065,
+          579
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
-      "sha256": "10cec9a5f72c13bfe7c58277a01f079f7f3c2d50f55052257d50ffb7887e8e0a",
-      "bytes": 7480,
+      "sha256": "0bbce0e70dbec000757700ab9ff1e3a4f5f5fe3ae4b5fe04e5f5cad3c7b989f4",
+      "bytes": 17568,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1466,27 +1442,23 @@
           1800
         ],
         "box": [
-          750,
-          245,
-          1170,
-          665
-        ],
-        "output": [
-          320,
-          320
+          798,
+          312,
+          1118,
+          632
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
-      "sha256": "92c5c4ed0261a9335757b99761b3af9a5ce6bcbc7b4020c4f992962e6d8a3438",
-      "bytes": 8864,
+      "sha256": "e6b061a73cf43d5f222f5ba0edd5b7daf3e7fef21787b9490c0c33b585bc7cfd",
+      "bytes": 20724,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1514,28 +1486,24 @@
           1800
         ],
         "box": [
-          720,
-          300,
-          1180,
-          760
-        ],
-        "output": [
-          320,
-          320
+          800,
+          357,
+          1085,
+          642
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
       "notes": "Official English surname is Runami; Japanese surname 月見 is pronounced Runami for this character, per official English name.",
-      "sha256": "4f14847e88ae73cc75cf0b26aacb48d5e428ee576def036955f6e2245fdfbda5",
-      "bytes": 8102,
+      "sha256": "28ddcd756e7ae34bffae5fd1d255dd011078989930f60a2c9792bcc77b1db57c",
+      "bytes": 17352,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1563,27 +1531,23 @@
           910
         ],
         "box": [
-          145,
-          55,
-          315,
-          225
-        ],
-        "output": [
-          320,
-          320
+          150,
+          102,
+          290,
+          242
         ],
         "outputSize": [
-          160,
-          160
+          140,
+          140
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
-      "sha256": "6cf305c015e9a54d64ac899203fe26a85c222b1926e57780a96a65f5a6fc5601",
-      "bytes": 7432,
+      "sha256": "f8118d185c828bd17e142e9ea81d10307584108f8d152df6f9c5753b2f762a4d",
+      "bytes": 6162,
       "dimensions": [
-        160,
-        160
+        140,
+        140
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1611,27 +1575,23 @@
           910
         ],
         "box": [
-          145,
-          65,
-          315,
-          235
-        ],
-        "output": [
-          320,
-          320
+          143,
+          105,
+          283,
+          245
         ],
         "outputSize": [
-          160,
-          160
+          140,
+          140
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
-      "sha256": "78e3dfd7c20de71a51f78c489e655b5e8cc58641ed052c3355d66f44f27ab119",
-      "bytes": 6174,
+      "sha256": "27cfd9bc3218831850c66d5ba3a6e466420a1e0888615402177062c9ad1978df",
+      "bytes": 4574,
       "dimensions": [
-        160,
-        160
+        140,
+        140
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1659,27 +1619,23 @@
           1429
         ],
         "box": [
-          260,
-          20,
-          560,
-          320
-        ],
-        "output": [
-          320,
-          320
+          280,
+          44,
+          565,
+          329
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
       "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
       "retrievedAt": "2026-10-29",
-      "sha256": "940dc9ee2ee6f5adbc8a6d1cdc86376b09c9ad4cf3842cc15609b5f987f26ab4",
-      "bytes": 7968,
+      "sha256": "3e2ce5e6ccda4f09fdd295b37484e25637aacfdd7cac0038b6ae5b070d713175",
+      "bytes": 19290,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1712,21 +1668,21 @@
         ],
         "box": [
           0,
-          100,
-          175,
-          275
+          108,
+          170,
+          278
         ],
         "outputSize": [
-          160,
-          160
+          170,
+          170
         ]
       },
       "sourceSha256": "36ffb6ebe26c4213eb5096b4cfdd9c0e7499287001b93fcb4396b1e5029178e5",
-      "sha256": "3fd280da575c7dadb27f14b6e3b132c7b8b1dd00bd59fea78249355a6789cf64",
-      "bytes": 8694,
+      "sha256": "98ffad7fef03280520f2e9408eb7be34647dc2ba0a47ff777f850b682e371125",
+      "bytes": 7420,
       "dimensions": [
-        160,
-        160
+        170,
+        170
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1759,9 +1715,9 @@
         ],
         "box": [
           0,
-          100,
-          175,
-          275
+          137,
+          160,
+          297
         ],
         "outputSize": [
           160,
@@ -1769,8 +1725,8 @@
         ]
       },
       "sourceSha256": "896ed23f17b17465e8792f7640f138fd8759db4a38e26e4916cfc551a5a91926",
-      "sha256": "3bc04df1084293ecf41b78b8d772f0907b6232d45d761aa308a5e43095548c78",
-      "bytes": 5762,
+      "sha256": "7c7192489fd6af8271bf92f578f016e3bf819f80b4bdd7b67dd7feaf2b3efc6a",
+      "bytes": 4992,
       "dimensions": [
         160,
         160
@@ -1806,21 +1762,21 @@
         ],
         "box": [
           0,
-          100,
-          175,
-          275
+          133,
+          168,
+          301
         ],
         "outputSize": [
-          160,
-          160
+          168,
+          168
         ]
       },
       "sourceSha256": "0b7497834ed9650e804581ea4a997badbf450b466d02db98f3ba2c97763f4d71",
-      "sha256": "5a41f9417cab0eb6f043696d212e3bd21e1dfa94feeac0ade35b00736554d942",
-      "bytes": 7844,
+      "sha256": "39d4ed4fc8f39670c53a2f6eb82480d46c030d75d707ce6cde86e6e3a6c72e2b",
+      "bytes": 6544,
       "dimensions": [
-        160,
-        160
+        168,
+        168
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1852,22 +1808,22 @@
           520
         ],
         "box": [
-          190,
-          60,
-          350,
-          220
+          181,
+          87,
+          331,
+          237
         ],
         "outputSize": [
-          160,
-          160
+          150,
+          150
         ]
       },
       "sourceSha256": "6093963b72d301805a9ff772ca3759fd0e8c587f10845d5b339f1eecdcf99fd2",
-      "sha256": "1130ed7683a62ee90512b9082a60a5b283cba79b70c26b5c9dc47c0ce59eb72b",
-      "bytes": 8756,
+      "sha256": "a0122dcfef9f910e3e41085f358f590a499f6d18a5ef76d8684340faa842958f",
+      "bytes": 7754,
       "dimensions": [
-        160,
-        160
+        150,
+        150
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1899,22 +1855,22 @@
           865
         ],
         "box": [
-          185,
-          10,
-          410,
-          235
+          522,
+          21,
+          652,
+          151
         ],
         "outputSize": [
-          160,
-          160
+          130,
+          130
         ]
       },
       "sourceSha256": "b8f5cdf3ca1e7cd3f48aa1f3c6cff5ca2ac85689cccbc8598cdef9822fd0efc8",
-      "sha256": "89efcb0c9752e2797ce0cdda46056a208d56ce31cb3ccd4b965b2e1f388fa752",
-      "bytes": 5810,
+      "sha256": "8ad22149e697e0689fd8dcb7f87d47bff4cfdd7b33a3de5283ca4623b846a83b",
+      "bytes": 4618,
       "dimensions": [
-        160,
-        160
+        130,
+        130
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1946,22 +1902,22 @@
           865
         ],
         "box": [
-          225,
-          10,
-          405,
-          190
+          205,
+          32,
+          390,
+          217
         ],
         "outputSize": [
-          160,
-          160
+          185,
+          185
         ]
       },
       "sourceSha256": "aad9d2eba0ae68f03c2ceb5c060bc38354b5d27f86c3841acd3d7058ce78ee6e",
-      "sha256": "cdc403dd69c954094120214ca07ef8ec9a3a51cdfd6f76628edf679faf1e1816",
-      "bytes": 4010,
+      "sha256": "c8b26499973c38aba89ca80008c3a123ad3c2c6314ac30db1e9dbf78390b57d5",
+      "bytes": 5502,
       "dimensions": [
-        160,
-        160
+        185,
+        185
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -1982,33 +1938,33 @@
       },
       "path": "/characters/david-martinez.webp",
       "sourcePage": "https://www.cyberpunk.net/ja/edgerunners",
-      "sourceImage": "https://www.cyberpunk.net/build/images/edgerunners/characters/david@1x-6aa86c3e.png",
+      "sourceImage": "https://www.cyberpunk.net/build/images/edgerunners/characters/david@2x-e48d9f8a.png",
       "copyright": "CD PROJEKT RED / TRIGGER; Cyberpunk: Edgerunners",
       "creator": "Animation production: TRIGGER; CD PROJEKT RED",
-      "provenance": "Existing character artwork published on the work’s official anime website. Cropped and resized only; no generative AI tools used.",
-      "retrievedAt": "2026-10-30",
+      "provenance": "Existing character artwork published on the work’s official anime website; since 2026-11-30 the page’s 2× file of the same artwork. Cropped and resized only; no generative AI tools used.",
+      "retrievedAt": "2026-11-30",
       "crop": {
         "sourceSize": [
-          273,
-          400
+          546,
+          800
         ],
         "box": [
-          70,
-          15,
-          190,
-          135
+          149,
+          94,
+          371,
+          316
         ],
         "outputSize": [
-          160,
-          160
+          222,
+          222
         ]
       },
-      "sourceSha256": "dd5f48b737d30e33633033a0726d9393f15c414fbd3b2c56294cce05578006f9",
-      "sha256": "b05b208fa4f56c4ea91fd98e06dcf9fc5ead38b132e5c85b1de30c5c358ac604",
-      "bytes": 5340,
+      "sourceSha256": "0999bc1f8aaf4d4c4094bf7286cc52d5e3c03b69a49799812fa10c5904d9e429",
+      "sha256": "517171c6cbe11386ba9053597fd246d35d6a5fb09e2be7be9694e7a9061a4314",
+      "bytes": 8780,
       "dimensions": [
-        160,
-        160
+        222,
+        222
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2029,30 +1985,30 @@
       },
       "path": "/characters/rebecca.webp",
       "sourcePage": "https://www.cyberpunk.net/ja/edgerunners",
-      "sourceImage": "https://www.cyberpunk.net/build/images/edgerunners/characters/rebecca@1x-b8bc9202.png",
+      "sourceImage": "https://www.cyberpunk.net/build/images/edgerunners/characters/rebecca@2x-6a96c002.png",
       "copyright": "CD PROJEKT RED / TRIGGER; Cyberpunk: Edgerunners",
       "creator": "Animation production: TRIGGER; CD PROJEKT RED",
-      "provenance": "Existing character artwork published on the work’s official anime website. Cropped and resized only; no generative AI tools used.",
-      "retrievedAt": "2026-10-30",
+      "provenance": "Existing character artwork published on the work’s official anime website; since 2026-11-30 the page’s 2× file of the same artwork. Cropped and resized only; no generative AI tools used.",
+      "retrievedAt": "2026-11-30",
       "crop": {
         "sourceSize": [
-          273,
-          400
+          546,
+          800
         ],
         "box": [
-          80,
-          43,
-          200,
-          163
+          204,
+          144,
+          364,
+          304
         ],
         "outputSize": [
           160,
           160
         ]
       },
-      "sourceSha256": "bec04f6c692b34dcce1095842f4ed8b36c32a97366d4d6594ac9ba121d68deee",
-      "sha256": "822271403cc4395fa1b7a6fcded3a307715745d092c3f55a8e5d95df737c4afd",
-      "bytes": 6952,
+      "sourceSha256": "285f69a7df00a51307b8dbac0a979b2ede8bc5a1ea433e2f5df7ca69f0e37009",
+      "sha256": "8fa84fc07ee495478511c3275e9423e116d439138ff3012bd613f3a1c3a83d7f",
+      "bytes": 6232,
       "dimensions": [
         160,
         160
@@ -2087,22 +2043,22 @@
           1056
         ],
         "box": [
-          265,
-          0,
-          460,
-          195
+          266,
+          9,
+          465,
+          208
         ],
         "outputSize": [
-          160,
-          160
+          199,
+          199
         ]
       },
       "sourceSha256": "b1cbe7a6c93e08e88bce2cb3604ae3d5e62ba08ebb09d3dfc49ca45a3401138a",
-      "sha256": "342095802db113f9542e26157d08851c3a22758d013f5ab4e83c2ce7be01702e",
-      "bytes": 7212,
+      "sha256": "0e0d42d37c7826a2842e1586f9c7e1214c2af783fab0fd853f077c0c50a1788f",
+      "bytes": 8468,
       "dimensions": [
-        160,
-        160
+        199,
+        199
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2134,22 +2090,22 @@
           1056
         ],
         "box": [
-          230,
-          0,
-          425,
-          195
+          224,
+          17,
+          407,
+          200
         ],
         "outputSize": [
-          160,
-          160
+          183,
+          183
         ]
       },
       "sourceSha256": "1a6374775d2072fd899b5746dd8f1e4178812d4cf27e9e2bdd291d76a06bda90",
-      "sha256": "f8e85c1d565d6e22ddcebd9e1a709af79d94433f3726a9a66f08156160e18175",
-      "bytes": 7210,
+      "sha256": "9a76393e5158b6a3d02426610525ff4cf68d45071b1669ff6d3583e155cf71df",
+      "bytes": 8738,
       "dimensions": [
-        160,
-        160
+        183,
+        183
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2181,22 +2137,22 @@
           460
         ],
         "box": [
-          15,
-          5,
+          0,
+          27,
           375,
-          365
+          402
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
       "sourceSha256": "576139b8d15b71cac805fb712fc097218bcb534e6d63f2a7aba201587f8b03f6",
-      "sha256": "72caa3999d1a35370b476047b6d53c57e39a753a09f932c4840c102d23aa11cb",
-      "bytes": 4230,
+      "sha256": "cb53378459c3601d02853ef0e21e17394e66f838e6319facf31700fb074caa2e",
+      "bytes": 7794,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2228,22 +2184,22 @@
           730
         ],
         "box": [
-          240,
-          360,
-          490,
-          610
+          492,
+          391,
+          732,
+          631
         ],
         "outputSize": [
-          160,
-          160
+          240,
+          240
         ]
       },
       "sourceSha256": "7a2e40e69a46434549a649184b2e76078319a32aec872be797d9ccd0eaf6ca15",
-      "sha256": "ba915187d6f8184122dd93ee57fb799c5e6de254a768daca3a97f0535611a768",
-      "bytes": 9196,
+      "sha256": "df2f6ee8a8bf56d7693f4431b4c44894714eb1b07928ed2c57ea10540fa3e03d",
+      "bytes": 12718,
       "dimensions": [
-        160,
-        160
+        240,
+        240
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2275,22 +2231,22 @@
           658
         ],
         "box": [
-          300,
-          320,
-          520,
+          485,
+          350,
+          675,
           540
         ],
         "outputSize": [
-          160,
-          160
+          190,
+          190
         ]
       },
       "sourceSha256": "44c46b1e43a998564204cbd2ddde9b48bd5c8c4d40d964019205644866add317",
-      "sha256": "360ef8faac2f2684270d785ca8e0b8872df0e7d1f59a13795b57ea91bc881789",
-      "bytes": 11640,
+      "sha256": "49dda2ba44de6a8507397d4ee3c53808d5ff83a2208c33894818ab47414d11ed",
+      "bytes": 12586,
       "dimensions": [
-        160,
-        160
+        190,
+        190
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2322,22 +2278,22 @@
           1440
         ],
         "box": [
-          870,
-          130,
-          1310,
-          570
+          886,
+          231,
+          1280,
+          625
         ],
         "outputSize": [
-          160,
-          160
+          256,
+          256
         ]
       },
       "sourceSha256": "b2bef69211232c0b0ce6d5ea4caebe2fe044c54c2befb1a289dbb2f2da5bb211",
-      "sha256": "cffc6f69cbe53dd212cec1e52c1a8fd0f91278633ba68227a79bec2cb50e3a5d",
-      "bytes": 6194,
+      "sha256": "efdfe110901bea678264f8fed5cd26f70bd74c8bba5213c7c21bcc18bf4d79d9",
+      "bytes": 14408,
       "dimensions": [
-        160,
-        160
+        256,
+        256
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2369,22 +2325,22 @@
           974
         ],
         "box": [
-          210,
-          15,
-          440,
-          245
+          241,
+          64,
+          428,
+          251
         ],
         "outputSize": [
-          160,
-          160
+          187,
+          187
         ]
       },
       "sourceSha256": "63744158d0812cf430c9612e48402851ae144603a6cb53fb6a9d6e629a3ab3eb",
-      "sha256": "0bf33a97aba8dbdc4f697c39da7774fcf59da5668f21ba885334903b9c04bca6",
-      "bytes": 8352,
+      "sha256": "7bee21335cbf5cbc0f20c44d5be38779c88c5bf2a645b24ef7c8e0ada4d41189",
+      "bytes": 10916,
       "dimensions": [
-        160,
-        160
+        187,
+        187
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2405,33 +2361,33 @@
       },
       "path": "/characters/megumin.webp",
       "sourcePage": "https://konosuba.com/bakuen/character/",
-      "sourceImage": "https://konosuba.com/bakuen/character/img/megmin.png",
+      "sourceImage": "https://konosuba.com/bakuen/character/img/megmin-2.png",
       "copyright": "©2023 暁なつめ・三嶋くろね／KADOKAWA／このすば爆焔製作委員会",
       "creator": "Original work: 暁なつめ; original illustrations: 三嶋くろね; official Bakuen TV anime character illustration",
-      "provenance": "Existing character artwork published on the work’s official anime website. Cropped and resized only; no generative AI tools used.",
-      "retrievedAt": "2026-10-30",
+      "provenance": "Second official illustration of Megumin on the same character page (976×1378), used from 2026-11-30 because the first (488×689) leaves her face too small for a head-and-shoulders crop. Cropped and resized only; no generative AI tools used.",
+      "retrievedAt": "2026-11-30",
       "crop": {
         "sourceSize": [
-          488,
-          689
+          976,
+          1378
         ],
         "box": [
-          125,
-          40,
-          345,
-          260
+          367,
+          243,
+          601,
+          477
         ],
         "outputSize": [
-          160,
-          160
+          234,
+          234
         ]
       },
-      "sourceSha256": "d37ddc03556925a5b1ec59e8aa02a3f85591a0e3669c7272c8ae6b3917551476",
-      "sha256": "c946746a3fe0b6eaf456a6702fd4db518ea6b434c82417ba2d1026b89e9303ea",
-      "bytes": 10038,
+      "sourceSha256": "75c9faefaaeaa1a46bf02930d28c233ab066037cd0ac161ca962defe3c013e12",
+      "sha256": "19fc300187caf0e4b90b4a082171f74d5c8f765792be7cfed628466f0a1d62de",
+      "bytes": 10100,
       "dimensions": [
-        160,
-        160
+        234,
+        234
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2463,22 +2419,22 @@
           600
         ],
         "box": [
-          330,
-          15,
-          550,
-          235
+          304,
+          54,
+          499,
+          249
         ],
         "outputSize": [
-          160,
-          160
+          195,
+          195
         ]
       },
       "sourceSha256": "e57d7f4b4eb93ce151a095bd0a7a125c6e4b87bbceb41f446a851e45be704f6d",
-      "sha256": "f3d4b12603bb6c22fcfeb2421bdbf4174dd181fb6fbba46c3135a2b942411d1e",
-      "bytes": 5734,
+      "sha256": "fb1f634daa6b8cb9081c53167ac96b7aa3e115d42db76d673069eae616cbefd6",
+      "bytes": 10090,
       "dimensions": [
-        160,
-        160
+        195,
+        195
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2510,22 +2466,22 @@
           650
         ],
         "box": [
-          270,
-          395,
-          485,
-          610
+          249,
+          427,
+          459,
+          637
         ],
         "outputSize": [
-          160,
-          160
+          210,
+          210
         ]
       },
       "sourceSha256": "036d28082e8dc0466f010d7a8e85a7c7d9a95eb95f6b8584d3039e8076004825",
-      "sha256": "285bc6cef88241b687b747043a35dfda2747a7560173c5f5377228db39763322",
-      "bytes": 7030,
+      "sha256": "6b64c3af06c0927eb8ff73960b257098c0938cef1c6d07c47a2522a6c2a57c99",
+      "bytes": 8916,
       "dimensions": [
-        160,
-        160
+        210,
+        210
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2557,22 +2513,22 @@
           480
         ],
         "box": [
-          60,
-          55,
-          180,
-          175
+          81,
+          81,
+          159,
+          159
         ],
         "outputSize": [
-          160,
-          160
+          78,
+          78
         ]
       },
       "sourceSha256": "74e44680222a9745f24b7356339b609b7ea23adf46865de00b3898b395fa2e07",
-      "sha256": "59abc88fecfe4213c628339f529046b4a26bfa151acc587efae6ce998887dc4e",
-      "bytes": 5042,
+      "sha256": "055e1226da00e44de516669ad65306cd3b5c78e1df140af135da517200cec693",
+      "bytes": 1990,
       "dimensions": [
-        160,
-        160
+        78,
+        78
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2604,22 +2560,22 @@
           762
         ],
         "box": [
-          55,
-          20,
-          325,
-          290
+          112,
+          71,
+          315,
+          274
         ],
         "outputSize": [
-          160,
-          160
+          203,
+          203
         ]
       },
       "sourceSha256": "64ca8f336e0ecf5f40473dc7410580c5fedaa7084436ea40cdf2198354b68410",
-      "sha256": "ae2efe547821d4afb492ead28549e75fd30d76db9e12127ea1304421eb467fbf",
-      "bytes": 10302,
+      "sha256": "3e9b24da960ba7dbdc0a71e011a650b530e412bc1692824202f0a6fccf924580",
+      "bytes": 13660,
       "dimensions": [
-        160,
-        160
+        203,
+        203
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2651,22 +2607,22 @@
           448
         ],
         "box": [
-          239,
-          23,
-          487,
-          271
+          294,
+          84,
+          430,
+          220
         ],
         "outputSize": [
-          160,
-          160
+          136,
+          136
         ]
       },
       "sourceSha256": "9a6c6e15ed738ca1014423577526fa10c6400b41e2c8db3c3038d39dbf375cff",
-      "sha256": "bc866067f035960f488ef3bbe5147755c275957367f850b71caa5a2d6e46f5c3",
-      "bytes": 14396,
+      "sha256": "4242c5c4ddc5e68ff66ef158d851728f6be8993f05cd38af41e33b269a14751e",
+      "bytes": 9260,
       "dimensions": [
-        160,
-        160
+        136,
+        136
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2698,22 +2654,22 @@
           420
         ],
         "box": [
-          28,
-          3,
-          252,
-          227
+          69,
+          50,
+          217,
+          198
         ],
         "outputSize": [
-          160,
-          160
+          148,
+          148
         ]
       },
       "sourceSha256": "afd4b4536081ba353f97a6a937d46de15f2f5ca3553682d2f9f94f855f05a8ed",
-      "sha256": "903e751d150a5599ab005e417b21e71e5ebf4a91ed31b7a94c6afcf973a2082c",
-      "bytes": 12526,
+      "sha256": "56e2d57c7a9bf9860555aea51c3f103ec9797e652da5e8efc17ab0c529ab502a",
+      "bytes": 10560,
       "dimensions": [
-        160,
-        160
+        148,
+        148
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2745,22 +2701,22 @@
           517
         ],
         "box": [
-          292,
-          0,
-          550,
-          258
+          333,
+          58,
+          497,
+          222
         ],
         "outputSize": [
-          160,
-          160
+          164,
+          164
         ]
       },
       "sourceSha256": "f74e4c49c0e3b0279c2f2f49beaa3b8fea943db8ff6030c2e503b17455757a9d",
-      "sha256": "25a2afcfdaf3c27cde74af76d736ee86e59452b88146011e5005a01bc982ad1a",
-      "bytes": 12716,
+      "sha256": "575e293ebb83dc41df0dccdb9f41c4814f8834ea578358bc641f5f06d44a1edc",
+      "bytes": 12188,
       "dimensions": [
-        160,
-        160
+        164,
+        164
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2792,22 +2748,22 @@
           462
         ],
         "box": [
-          139,
-          0,
-          321,
-          182
+          149,
+          12,
+          289,
+          152
         ],
         "outputSize": [
-          160,
-          160
+          140,
+          140
         ]
       },
       "sourceSha256": "cc612bf7e5fa29cb2457016eae439eacd693c363f4bcf484ab4526d19f7b9ecf",
-      "sha256": "79231d5a83182127f45e276373b99570689fb3253dc919be8951e1fb57bc5755",
-      "bytes": 10620,
+      "sha256": "6cea7471c6d01b046904b087f434341e310ae37eeee434cb1f5193a91b4dfe13",
+      "bytes": 7666,
       "dimensions": [
-        160,
-        160
+        140,
+        140
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2839,22 +2795,22 @@
           467
         ],
         "box": [
-          56,
-          0,
-          302,
-          246
+          84,
+          52,
+          252,
+          220
         ],
         "outputSize": [
-          160,
-          160
+          168,
+          168
         ]
       },
       "sourceSha256": "17cd873d644c05ff53849c3a9ba77916155e755ade8b8504660b48d7756f61b8",
-      "sha256": "ce4731098301e593e53b38c94da7300272dba892ad69e5b569af3a724e93c3dd",
-      "bytes": 13512,
+      "sha256": "ee8c3e6ad0982f999dfbe4003bf4e8c602cd74693a79544fc407fb6eb62d3c06",
+      "bytes": 13448,
       "dimensions": [
-        160,
-        160
+        168,
+        168
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2886,22 +2842,22 @@
           482
         ],
         "box": [
-          204,
-          0,
-          402,
-          198
+          247,
+          29,
+          380,
+          162
         ],
         "outputSize": [
-          160,
-          160
+          133,
+          133
         ]
       },
       "sourceSha256": "f26defe2ce1b93567ae58763672d7408d5f9b381df1506679934bca9fff11cd5",
-      "sha256": "175797c8899cdebeb8815e0e63c6cbd10195c6469797a76d219816d6ea1051be",
-      "bytes": 12702,
+      "sha256": "caddb888d5ebeb97dc9aefa4368144752034a8d91bf5c16eb90b4ce7887e51f6",
+      "bytes": 9362,
       "dimensions": [
-        160,
-        160
+        133,
+        133
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2933,22 +2889,22 @@
           430
         ],
         "box": [
-          88,
-          17,
-          250,
-          179
+          124,
+          48,
+          264,
+          188
         ],
         "outputSize": [
-          160,
-          160
+          140,
+          140
         ]
       },
       "sourceSha256": "7f6e92d2e6c72795c53e074cbd0f682341b7fe55485d1370ce514e2d4b402773",
-      "sha256": "3036aa6b0586a737de92608595e6c35ecf714f1bf27141d1cfe1c8ce19bf3133",
-      "bytes": 12352,
+      "sha256": "e96192c8b48aa81843278bd35025502d1894799149a30cac0887b92b93887507",
+      "bytes": 9508,
       "dimensions": [
-        160,
-        160
+        140,
+        140
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -2980,22 +2936,22 @@
           440
         ],
         "box": [
-          126,
-          0,
-          322,
-          196
+          145,
+          45,
+          278,
+          178
         ],
         "outputSize": [
-          160,
-          160
+          133,
+          133
         ]
       },
       "sourceSha256": "547c836e7d50c09c20f4f34a81759383aa29f0ada91e22142825d42a78b4abd0",
-      "sha256": "3b9b649e06ab9df46b1ef37cc6f144a7dd5814dcd99269c6d5bd2cc1798a6257",
-      "bytes": 12050,
+      "sha256": "1cc375dd7f742ec6e6efc17d83ee8f69b5fec353cc99bd9d3a6f8b39f63386da",
+      "bytes": 8164,
       "dimensions": [
-        160,
-        160
+        133,
+        133
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -3027,22 +2983,22 @@
           444
         ],
         "box": [
-          68,
-          12,
-          268,
-          212
+          81,
+          30,
+          237,
+          186
         ],
         "outputSize": [
-          160,
-          160
+          156,
+          156
         ]
       },
       "sourceSha256": "0b230072d1b845f838379316fa5278fc2c6c9e18f0679ad3ab470cf972bc818c",
-      "sha256": "34964aa6539e2d1da796f0c211ee7fcb374dc81ef702abdd358e88948094d11a",
-      "bytes": 10926,
+      "sha256": "4209e53160ec80c41e2beb15bb7c894f3991eb2a8a166cfc0d8a9d7402e739bd",
+      "bytes": 9508,
       "dimensions": [
-        160,
-        160
+        156,
+        156
       ],
       "format": "image/webp",
       "generative_ai_used": false
@@ -3074,10 +3030,10 @@
           433
         ],
         "box": [
-          70,
-          2,
-          280,
-          212
+          77,
+          43,
+          237,
+          203
         ],
         "outputSize": [
           160,
@@ -3085,8 +3041,8 @@
         ]
       },
       "sourceSha256": "c19a09fdb0a6b951b7d2aa4fb054e69a9f7025122a43c964db791b69e4cf8790",
-      "sha256": "70cf8d7e3af4ec123a27eefb97f54e3c48814aa3d033b1b034298046bce65ab5",
-      "bytes": 9750,
+      "sha256": "883b99c6f426138d55c346581df46c1a7fd4f345586eeef438b0e7bba0c5883d",
+      "bytes": 10096,
       "dimensions": [
         160,
         160

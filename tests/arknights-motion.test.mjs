@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dotMatrix, gatherFrom } from "../src/themes/arknights/lib/matrix.mjs";
-import { decodeFrame, navShift, pageScanDuration, pagesToScan, repel, tickPlace, SECTOR_LINE } from "../src/themes/arknights/lib/runtime.mjs";
+import { decodeFrame, navShift, pageScanDuration, pagesToScan, repel, tickPlace, wideGlyphs, SECTOR_LINE } from "../src/themes/arknights/lib/runtime.mjs";
 
 // The Arknights theme's interactive motion (2026-11-28): the board gathering and answering the pointer, sectors arriving
 // once, the rail's decode and marks, the page change scanned across the window. These tests keep each piece behind the
@@ -13,9 +13,9 @@ const runtime = read("src/themes/arknights/lib/runtime.mjs");
 const layout = read("src/themes/arknights/layouts/ArknightsLayout.astro");
 const home = read("src/themes/arknights/pages/HomePage.astro");
 
-// The rules inside one at-rule block, found by its exact prelude.
-const block = (prelude) => {
-  const start = css.indexOf(`${prelude} {`);
+// The rules inside one at-rule block, found by its exact prelude (the first one after `from`).
+const block = (prelude, from = 0) => {
+  const start = css.indexOf(`${prelude} {`, from);
   assert.ok(start >= 0, `missing ${prelude}`);
   let depth = 0;
   for (let i = css.indexOf("{", start); i < css.length; i++) {
@@ -166,4 +166,38 @@ test("the page change is a scan across the window drawn by the runtime, only bet
 test("in the dark the section pointed at lights in the signal; on paper only the bar answers", () => {
   assert.match(css, /@media\(hover:hover\) and \(pointer:fine\) \{\s*html\[data-theme="arknights"\]\[data-color-mode="dark"\] \.ak-nav a:hover :is\(\.ak-nav-word,\.ak-nav-label\) \{ color:var\(--ak-signal\); \}/);
   assert.doesNotMatch(css.replace(/html\[data-theme="arknights"\]\[data-color-mode="dark"\] \.ak-nav a:hover[^}]*\}/, ""), /\.ak-nav a:hover[^{]*\{[^}]*color:var\(--ak-signal\)/);
+});
+
+test("a footer contact label is decoded in its own script and ends as the real label", () => {
+  const first = () => 0;
+  assert.equal(decodeFrame("发邮件", 0, first, "文字"), "文文文", "Chinese stands in for Chinese, from characters the footer shows");
+  assert.equal(decodeFrame("发邮件", 0, first), "发邮件", "without stand-ins a character stays, so no font has to load");
+  assert.equal(decodeFrame("メールを送る", 0.5, first, "文"), "メール文文文");
+  assert.equal(decodeFrame("GitHub", 0, first, "文"), "AAAAAA", "Latin letters still stand in for Latin");
+  assert.equal(decodeFrame("寫信", 1, first, "文"), "寫信");
+  assert.equal([...decodeFrame("Email", 0.4, Math.random, "文字")].length, 5, "the label keeps its length");
+  assert.equal(wideGlyphs("文字归档 GitHub 文字：メール"), "文字归档メール", "each Chinese or Japanese character once; Latin and punctuation left out");
+});
+
+test("the footer contact links light in the signal, decode on pointing or keyboard focus, and the arrow leaves and returns", () => {
+  const rest = block("@media(hover:hover) and (pointer:fine)", css.indexOf(".ak-footer-links .blank-text-link {"));
+  assert.match(css, /\.ak-footer-links \.blank-text-link \{ text-decoration:none; background:linear-gradient\(var\(--ak-signal\),var\(--ak-signal\)\) 100% calc\(50% \+ 9px\)\/0% 1px no-repeat;/);
+  assert.match(css, /\.ak-footer-links \.blank-text-link:is\(:focus-visible,:active\) \{ background-position:0 calc\(50% \+ 9px\); background-size:100% 1px; color:var\(--ak-signal\);/);
+  assert.match(rest, /\.ak-footer-links \.blank-text-link:hover \{ background-position:0 calc\(50% \+ 9px\); background-size:100% 1px; color:var\(--ak-signal\);/);
+  // The arrow moves only with motion on; Blank's hover nudge is cancelled here.
+  assert.match(css, /\.ak-footer \.ak-footer-links \.blank-text-link svg \{ translate:0 0; transform:none; transition:none; \}/);
+  for (const line of css.split("\n").filter((entry) => /animation(-name)?:ak-launch/.test(entry))) {
+    assert.ok(line.trim().startsWith('html:not([data-motion-paused="true"]) .ak-footer-links .blank-text-link'), `the arrow moves while paused: ${line.trim().slice(0, 90)}`);
+  }
+  const launches = css.slice(css.indexOf("@keyframes ak-launch-mail"));
+  assert.ok(launches.indexOf("@media(prefers-reduced-motion:no-preference) {") >= 0);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\) \{ \.ak-footer-links \.blank-text-link \{ transition:none; \} \}/);
+  // The runtime decodes only for a mouse, pen or keyboard, restores every label when motion is paused or the page goes,
+  // and the names announced come from aria-label, never from the label being decoded.
+  assert.match(runtime, /if \(event\.pointerType === "touch" \|\| !fine\.matches\) return;/);
+  assert.match(runtime, /keyboard = link\.matches\(":focus-visible"\)/);
+  assert.match(runtime, /if \(moving\(\)\) return;\s*restoreLabels\(\);/);
+  assert.match(runtime, /cleanups\.push\(restoreLabels\);/);
+  assert.match(runtime, /label\.node\.data = done >= 1 \? label\.final : decodeFrame\(label\.final, done, Math\.random, glyphs\);/);
+  assert.match(read("src/core/components/SocialLinks.astro"), /aria-label=\{name\}/);
 });

@@ -127,6 +127,7 @@ tags: [标签一, 标签二]
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | 作業ルール：承認、作業ツリー、デザイン方針、素材のライセンス、言語、検証（英語） |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 現在の進捗、次に行うアートと最適化の作業、サイト管理者の判断待ちの事項（簡体字中国語） |
+| [docs/DEVICE-CHECKLIST.md](docs/DEVICE-CHECKLIST.md) | iPhone、Mac の Safari、トラックパッドでサイト管理者が確認するためのチェックリスト（簡体字中国語） |
 | [docs/REFERENCE.md](docs/REFERENCE.md) | 参考サイトとのレイアウト・操作の対応表と、すべての相違点（英語） |
 | [docs/ART-DIRECTION.md](docs/ART-DIRECTION.md) | エマテーマのアート方針、素材の出典とライセンスの状況（英語） |
 | [docs/THEMES.md](docs/THEMES.md) | 新しいテーマを追加するための技術的な取り決め（簡体字中国語） |

@@ -127,6 +127,7 @@ People and AI agents working on the site read `AGENTS.md` first, then the roadma
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Working rules: approvals, worktrees, design direction, asset licences, languages, verification |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Current status, the next art and optimisation work, and decisions waiting for the owner (Simplified Chinese) |
+| [docs/DEVICE-CHECKLIST.md](docs/DEVICE-CHECKLIST.md) | Checklist for the owner to run on an iPhone, Mac Safari and a trackpad (Simplified Chinese) |
 | [docs/REFERENCE.md](docs/REFERENCE.md) | Layout and interaction mapping to the reference site, with every deviation |
 | [docs/ART-DIRECTION.md](docs/ART-DIRECTION.md) | Ema's art direction, asset sources and licensing status |
 | [docs/THEMES.md](docs/THEMES.md) | Technical contract for adding a theme (Simplified Chinese) |

@@ -158,6 +158,42 @@ html[data-theme="blank"] .bj-footer-links .blank-footer-links { gap: 20px 32px; 
   html[data-theme="blank"] .bj-work-list .blank-row-arrow { transition: none; }
 }
 
+/* ---------- Discord (2026-11-29): a copy button, not a link ----------
+   The owner's Discord friend links expire after seven days, so the button copies the username instead
+   (src/core/features/handle.mjs). Pointing at it or reaching it with the keyboard opens a small black label above it with
+   the name; it rises 4px into place, joined to the button by a hairline. A click or tap copies the name: the icon turns
+   into a check, a rule draws under the name, and 已复制 replaces 点击复制. In the black footer the label stays black inside a
+   white hairline, since it may reach above the footer onto the white page. */
+html[data-theme="blank"] .bj-footer-links .site-handle-button { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 36px; font-size: var(--blank-fs-xs, .75rem); }
+html[data-theme="blank"] .bj-footer-links .site-handle-button::after { content: ""; position: absolute; inset: -4px 0; }
+html[data-theme="blank"] .site-handle-tip {
+  --handle-bg: var(--blank-ink); --handle-fg: var(--blank-paper);
+  gap: 1px; padding: 7px 12px 6px; background: var(--handle-bg); color: var(--handle-fg);
+  font: 400 var(--blank-fs-xs, .6875rem)/1.45 var(--blank-sans); letter-spacing: .02em;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 160ms var(--blank-ease);
+}
+html[data-theme="blank"] .blank-footer .site-handle-tip { --handle-bg: var(--blank-footer-bg); --handle-fg: var(--blank-footer-ink); box-shadow: inset 0 0 0 1px var(--blank-footer-ink); }
+html[data-theme="blank"] .blank-footer .site-handle-tip::before { background: var(--blank-footer-ink); }
+html[data-theme="blank"] .site-handle[data-open] .site-handle-tip { transform: none; transition: opacity 160ms ease, transform 220ms var(--blank-ease); }
+html[data-theme="blank"] .site-handle[data-flip] .site-handle-tip { transform: translateY(-4px); }
+html[data-theme="blank"] .site-handle[data-flip][data-open] .site-handle-tip { transform: none; }
+html[data-theme="blank"] .site-handle-tip::before { content: ""; position: absolute; inset-inline-start: calc(50% - var(--site-handle-shift, 0px)); inset-block-start: 100%; inline-size: 1px; block-size: 7px; background: var(--handle-bg); }
+html[data-theme="blank"] .site-handle[data-flip] .site-handle-tip::before { inset-block-start: auto; inset-block-end: 100%; }
+html[data-theme="blank"] .site-handle-value { font: 600 var(--blank-fs-sm, .8125rem)/1.4 var(--blank-mono); letter-spacing: .03em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 280ms var(--blank-ease); }
+html[data-theme="blank"] .site-handle[data-state="copied"] .site-handle-value { background-size: 100% 1px; }
+html[data-theme="blank"] .site-handle-hint { opacity: .72; }
+/* About: the Discord circle fills in while the check shows. */
+html[data-theme="blank"] .site-handle[data-state="copied"] .social-circle { border-color: var(--blank-ink); background: var(--blank-ink); color: var(--blank-paper); }
+html[data-theme="blank"] .site-handle-button.social-circle { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  /* Blank's reduced-motion rule stops every transition; the label still fades, briefly. */
+  html[data-theme="blank"] .site-handle-tip { transition-property: opacity !important; transition-duration: 100ms !important; transform: none !important; }
+}
+html[data-theme="blank"][data-motion-paused="true"] .site-handle-tip { transform: none; transition: opacity 100ms ease; }
+html[data-theme="blank"][data-motion-paused="true"] .site-handle-value { transition: none; }
+
 /* ---------- Tap targets ----------
    Whatever can be pressed answers over at least 44px. Where the layout leaves room this is an empty ::before or ::after
    around the control and nothing looks different; where links sit too close together for that, they were spaced out

@@ -73,7 +73,7 @@ const tags = [
   ...take(xpFavorites.slice(0, 8).map((item) => item.title)),
   ...take(projectTechLines.map((item) => item.label)),
   ...take(Object.values(categoryLabel)),
-  ...take(socialLinks.filter((link) => link.key !== "email").map((link) => link.label)),
+  ...take(socialLinks.filter((link) => "href" in link && link.key !== "email").map((link) => link.label)),
 ];
 const sitePath = localizePath(Astro.url.pathname, locale).replace(/\/$/, "") || "/";
 ---

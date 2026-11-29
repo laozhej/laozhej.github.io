@@ -12,10 +12,40 @@ interface Props {
 const { class: className = "blank-contact-links", label, iconsOnly = false } = Astro.props;
 const { t } = getI18n(Astro.url.pathname);
 // Cloudflare reads the paired HTML comments to preserve the public mailto link without JavaScript.
+// An entry with `copy` (Discord) is a button, not a link: src/core/features/handle.mjs copies the text on one click or tap,
+// and the tip above the button shows it on hover and keyboard focus. The tip's text is hidden from assistive technology
+// because the button's name already carries it; its status line is the live region that says the text was copied.
+// Each theme draws the tip and its motion (docs/THEMES.md, "Discord copy button").
 ---
 <nav class={className} aria-label={label ?? t("social.heading")}>
   <!--email_off-->
   {socialLinks.map((link) => {
+    if ("copy" in link) {
+      const name = t(`social.${link.key}`).replace("{id}", link.copy);
+      return (
+        <span class:list={["site-handle", iconsOnly ? "site-handle-icon-only" : "site-handle-text"]} data-site-handle>
+          <button
+            type="button"
+            class:list={[iconsOnly ? "social-circle" : "blank-text-link", "site-handle-button"]}
+            aria-label={name}
+            data-site-handle-text={link.copy}
+          >
+            {!iconsOnly && link.label}
+            <Icon class="site-handle-glyph" name={iconsOnly ? link.icon : "tabler:copy"} size={iconsOnly ? 20 : 16} aria-hidden="true" />
+            <Icon class="site-handle-check" name="tabler:check" size={iconsOnly ? 20 : 16} aria-hidden="true" />
+          </button>
+          <span class="site-handle-tip" data-site-handle-tip>
+            <span class="site-handle-label" aria-hidden="true">{link.label}</span>
+            <span class="site-handle-value" aria-hidden="true" data-site-handle-value>{link.copy}</span>
+            <span class="site-handle-line">
+              <span class="site-handle-hint" aria-hidden="true">{t("social.copyHint")}</span>
+              <span class="site-handle-status" role="status" data-site-handle-status data-copied={t("social.copied")} data-failed={t("social.copyFailed")}></span>
+            </span>
+            <span class="site-handle-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+        </span>
+      );
+    }
     const name = t(`social.${link.key}`);
     const isEmail = link.key === "email";
     const caption = isEmail ? name : link.label;
@@ -48,4 +78,50 @@ const { t } = getI18n(Astro.url.pathname);
   }
   .social-circle:is(:hover, :focus-visible) { border-color: currentColor; }
   .blank-text-link { min-inline-size: 44px; }
+</style>
+
+<style is:global>
+  /* The copy button's shared mechanics, at zero specificity so every theme's own rules win. Without JavaScript the tip
+     still shows the text on hover and focus, without the promise to copy it. */
+  :where(.site-handle) { position: relative; display: inline-flex; flex: none; }
+  :where(.site-handle-button) { font: inherit; color: inherit; cursor: pointer; }
+  :where(.site-handle-button.social-circle) { padding: 0; background: transparent; }
+  :where(.site-handle-button) :where(svg) { flex: none; }
+  :where(.site-handle-check) { display: none; }
+  :where(.site-handle[data-state="copied"]) :where(.site-handle-glyph) { display: none; }
+  :where(.site-handle[data-state="copied"]) :where(.site-handle-check) { display: inline-block; }
+  :where(.site-handle-tip) {
+    --site-handle-gap: 10px;
+    position: absolute;
+    z-index: 40;
+    inset-block-end: calc(100% + var(--site-handle-gap));
+    inset-inline-start: calc(50% + var(--site-handle-shift, 0px));
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    inline-size: max-content;
+    max-inline-size: calc(100vw - 16px);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+  }
+  /* The strip between the button and the tip belongs to the tip, so the pointer can move onto it without closing it. */
+  :where(.site-handle-tip)::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 100%; block-size: calc(var(--site-handle-gap) + 2px); }
+  :where(.site-handle[data-flip]) :where(.site-handle-tip) { inset-block-end: auto; inset-block-start: calc(100% + var(--site-handle-gap)); }
+  :where(.site-handle[data-flip]) :where(.site-handle-tip)::after { inset-block-start: auto; inset-block-end: 100%; }
+  :where(.site-handle[data-open]) :where(.site-handle-tip) { opacity: 1; pointer-events: auto; }
+  :where(.site-handle:not([data-ready]):is(:hover, :focus-within)) :where(.site-handle-tip) { opacity: 1; }
+  :where(.site-handle-label, .site-handle-burst) { display: none; }
+  :where(.site-handle-value) { user-select: all; -webkit-user-select: all; }
+  /* The hint and the status share one cell, so the tip does not jump when one replaces the other. */
+  :where(.site-handle-line) { display: grid; }
+  :where(.site-handle-line) > * { grid-area: 1 / 1; }
+  /* A longer message (the failure note in Japanese or English) wraps instead of running out of the tip. */
+  :where(.site-handle-status) { max-inline-size: 15em; white-space: normal; }
+  :where(.site-handle:not([data-ready])) :where(.site-handle-hint),
+  :where(.site-handle[data-state]) :where(.site-handle-hint) { visibility: hidden; }
+  @media (forced-colors: active) {
+    :where(.site-handle-tip) { border: 1px solid CanvasText; background: Canvas; color: CanvasText; padding: 6px 10px; }
+  }
 </style>

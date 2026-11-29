@@ -719,3 +719,49 @@ html[data-theme="endfield"] .site-code-fold:hover { background:var(--ef-signal);
   :is(.ef-content,.ef-coll) .blank-filters button:not([aria-pressed="true"]):hover { background-size:8px 100%,auto; }
   .ef-page .site-zoom-trigger:hover { outline:1px solid var(--ef-ink); outline-offset:3px; }
 }
+
+/* Discord (2026-11-29): a copy button, not a link. The owner's Discord friend links expire after seven days, so the button
+   copies the username instead (src/core/features/handle.mjs). Pointing at it or reaching it with the keyboard slides a
+   plate out above it, flush with its left edge: an ink plate with the cut corner and a yellow edge, // DISCORD, the name
+   and the hint (in the always-dark footer the plate is light, like the footer's tag). It wipes in from the left and out to
+   the right like the theme's other mechanical parts. A click or tap copies the name: yellow pours across the plate as it
+   does across the footer links, the icon snaps to a check and 已复制 replaces 点击复制. In the footer the button pours like
+   the links beside it, without their launching arrow (it copies; it goes nowhere). Paused or reduced motion: no wipe. */
+html[data-theme="endfield"] .site-handle { --site-handle-align:start; }
+html[data-theme="endfield"] .site-handle-tip {
+  --h-bg:var(--ef-tag-bg); --h-fg:var(--ef-tag-fg);
+  inset-inline-start:var(--site-handle-shift,0px); translate:none; justify-items:start; gap:1px; text-align:start;
+  padding:7px calc(14px + var(--ef-cut)) 8px 15px;
+  background:linear-gradient(315deg,transparent var(--ef-cut-at),var(--ef-signal) 0) 0 0/0% 100% no-repeat,linear-gradient(315deg,transparent var(--ef-cut-at),var(--h-bg) 0);
+  box-shadow:inset 3px 0 0 var(--ef-signal); color:var(--h-fg);
+  font:600 10.5px/1.4 var(--ef-ui); font-stretch:112%; letter-spacing:.04em;
+  transition:opacity .12s linear,background-size .24s var(--ef-mech),color .1s linear;
+}
+html[data-theme="endfield"] .ef-footer .site-handle-tip { --h-bg:var(--blank-footer-ink); --h-fg:var(--blank-footer-bg); }
+html[data-theme="endfield"] .site-handle-label { display:block; font:700 9px/1.3 var(--ef-ui); font-stretch:125%; letter-spacing:.2em; text-transform:uppercase; opacity:.62; }
+html[data-theme="endfield"] .site-handle-label::before { content:"// " / ""; }
+html[data-theme="endfield"] .site-handle-value { font:700 16px/1.25 var(--ef-ui); font-stretch:108%; letter-spacing:.02em; }
+html[data-theme="endfield"] .site-handle-hint { opacity:.7; }
+html[data-theme="endfield"] .site-handle[data-state="copied"] .site-handle-tip { background-size:100% 100%,auto; color:var(--ef-on-signal); transition-delay:0s,0s,.08s; }
+/* The footer button pours like the links beside it. */
+.ef-footer-links .site-handle-button { position:relative; margin-left:-8px; padding:0 calc(8px + var(--ef-cut)) 0 8px;
+  background:linear-gradient(315deg,transparent var(--ef-cut-at),var(--ef-signal) 0) 100% 50%/0% 26px no-repeat;
+  transition:background-size .24s var(--ef-mech),color .1s linear; }
+.ef-footer-links .site-handle-button:is(:focus-visible,:active),.ef-footer-links .site-handle[data-state="copied"] .site-handle-button { background-position:0 50%; background-size:100% 26px; color:var(--ef-on-signal); text-decoration:none; transition-delay:0s,.08s; }
+@media(hover:hover) and (pointer:fine) {
+  .ef-footer-links .site-handle-button:hover { background-position:0 50%; background-size:100% 26px; color:var(--ef-on-signal); text-decoration:none; transition-delay:0s,.08s; }
+}
+html .ef-footer .ef-footer-links .site-handle-button.blank-text-link:is(:hover,:focus-visible) svg { animation:none; }
+/* About: the Discord square stays filled while the check shows. */
+[data-endfield] .ef-about-social .site-handle[data-state="copied"] .social-circle { color:var(--ef-on-signal); }
+[data-endfield] .ef-about-social .site-handle[data-state="copied"] .social-circle::before { clip-path:inset(0); }
+@keyframes ef-handle-in { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+@keyframes ef-handle-out { from { clip-path:inset(0); } to { clip-path:inset(0 0 0 100%); } }
+@keyframes ef-handle-snap { from { opacity:0; scale:.3; rotate:-24deg; } }
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion-paused="true"])[data-theme="endfield"] .site-handle[data-ready] .site-handle-tip { transition:opacity 0s .2s,background-size .24s var(--ef-mech),color .1s linear; animation:ef-handle-out .2s var(--ef-mech) both; }
+  html:not([data-motion-paused="true"])[data-theme="endfield"] .site-handle[data-open] .site-handle-tip { transition:opacity 0s,background-size .24s var(--ef-mech),color .1s linear; animation:ef-handle-in .26s var(--ef-mech) both; }
+  html:not([data-motion-paused="true"])[data-theme="endfield"] .site-handle[data-state="copied"] .site-handle-tip { transition-delay:0s,0s,.08s; }
+  html:not([data-motion-paused="true"])[data-theme="endfield"] .site-handle[data-state="copied"] .site-handle-check { animation:ef-handle-snap .32s var(--ef-snap); }
+}
+@media(forced-colors:active) { html[data-theme="endfield"] .site-handle-tip { background:Canvas; } .ef-footer-links .site-handle-button { background-size:0 0!important; } }

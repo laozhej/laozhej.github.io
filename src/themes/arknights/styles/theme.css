@@ -836,3 +836,53 @@ html[data-theme="arknights"] .site-code-fold:hover { background:var(--ak-signal)
 @media (hover:hover) and (pointer:fine) {
   :is(.ak-content,.ak-article) .blank-toc a:not([aria-current]):hover { box-shadow:inset 3px 0 0 color-mix(in srgb,var(--ak-trace) 38%,transparent); }
 }
+
+/* Discord (2026-11-29): a copy button, not a link. The owner's Discord friend links expire after seven days, so the button
+   copies the username instead (src/core/features/handle.mjs). Pointing at it or reaching it with the keyboard opens a
+   terminal panel above it, flush with its left edge: dark in both colour modes, signal-coloured corner brackets,
+   DISCORD // ID, the name and a > prompt with the hint. The panel prints from the top down behind a signal line, and the runtime decodes
+   the name into place like the footer labels (runtime.mjs, section 6). A click or tap copies the name: a signal line scans
+   down the panel, the icon turns into a check and 已复制 replaces 点击复制. In the footer the button draws its line and
+   decodes its label like the links beside it, without their launching arrow. Paused or reduced motion: no unfolding. */
+html[data-theme="arknights"] .site-handle { --site-handle-align:start; }
+html[data-theme="arknights"] .site-handle-tip {
+  --h-line:var(--ak-signal);
+  inset-inline-start:var(--site-handle-shift,0px); translate:none; justify-items:start; gap:2px; min-inline-size:9.5rem; text-align:start;
+  padding:8px 16px 9px 12px; border:1px solid #2a2e32;
+  background:
+    linear-gradient(var(--h-line),var(--h-line)) 0 0/10px 2px no-repeat,linear-gradient(var(--h-line),var(--h-line)) 0 0/2px 10px no-repeat,
+    linear-gradient(var(--h-line),var(--h-line)) 100% 100%/10px 2px no-repeat,linear-gradient(var(--h-line),var(--h-line)) 100% 100%/2px 10px no-repeat,
+    #0d0f11;
+  color:#e9eae6; font:500 10.5px/1.45 var(--ak-mono); letter-spacing:.02em;
+  transition:opacity .12s linear;
+}
+html[data-theme="arknights"] .ak-footer .site-handle-tip { border-color:#33383d; background-color:#121518; }
+html[data-theme="arknights"] .site-handle-label { display:block; color:var(--ak-signal); font:600 9px/1.4 var(--ak-mono); letter-spacing:.2em; text-transform:uppercase; }
+html[data-theme="arknights"] .site-handle-label::after { content:" // ID" / ""; color:#a0a6ab; }
+html[data-theme="arknights"] .site-handle-value { font:600 15px/1.3 var(--ak-mono); letter-spacing:.03em; }
+html[data-theme="arknights"] .site-handle-hint { color:#a0a6ab; }
+html[data-theme="arknights"] .site-handle-line > *::before { content:"> " / ""; color:var(--ak-signal); }
+html[data-theme="arknights"] .site-handle-status:empty::before { content:none; }
+html[data-theme="arknights"] .site-handle-status { color:var(--ak-signal); }
+/* The scanning line of a copy. */
+html[data-theme="arknights"] .site-handle-tip::before { content:""; position:absolute; inset:0 0 auto; block-size:1px; background:var(--ak-signal); box-shadow:0 0 8px var(--ak-signal); opacity:0; pointer-events:none; }
+/* The footer button draws its line like the links beside it. */
+.ak-footer-links .site-handle-button { position:relative; text-decoration:none; background:linear-gradient(var(--ak-signal),var(--ak-signal)) 100% calc(50% + 9px)/0% 1px no-repeat; transition:background-size .32s var(--ak-cut),color .2s ease; }
+.ak-footer-links .site-handle-button:is(:focus-visible,:active),.ak-footer-links .site-handle[data-state="copied"] .site-handle-button { background-position:0 calc(50% + 9px); background-size:100% 1px; color:var(--ak-signal); text-decoration:none; }
+@media(hover:hover) and (pointer:fine) {
+  .ak-footer-links .site-handle-button:hover { background-position:0 calc(50% + 9px); background-size:100% 1px; color:var(--ak-signal); text-decoration:none; }
+}
+html .ak-footer .ak-footer-links .site-handle-button.blank-text-link:is(:hover,:focus-visible) svg { animation:none; }
+@media(prefers-reduced-motion:reduce) { .ak-footer-links .site-handle-button { transition:none; } }
+/* About: the Discord square stays lit while the check shows. */
+[data-arknights] .ak-dossier-social .site-handle[data-state="copied"] .social-circle { border-color:var(--ak-signal); background:var(--ak-signal); color:var(--ak-on-signal); }
+@keyframes ak-handle-in { from { clip-path:inset(0 0 100% 0); } to { clip-path:inset(0); } }
+@keyframes ak-handle-scan { 0% { inset-block-start:0; opacity:1; } 80% { opacity:1; } 100% { inset-block-start:calc(100% - 1px); opacity:0; } }
+@keyframes ak-handle-rescan { 0% { inset-block-start:0; opacity:1; } 80% { opacity:1; } 100% { inset-block-start:calc(100% - 1px); opacity:0; } }
+@media(prefers-reduced-motion:no-preference) {
+  /* Opening prints the panel from the top down behind the signal line; a copy runs the line down it again. */
+  html:not([data-motion-paused="true"]) [data-arknights] .site-handle[data-open] .site-handle-tip { animation:ak-handle-in .3s var(--ak-cut) both; }
+  html:not([data-motion-paused="true"]) [data-arknights] .site-handle[data-open] .site-handle-tip::before { animation:ak-handle-scan .3s var(--ak-cut) both; }
+  html:not([data-motion-paused="true"]) [data-arknights] .site-handle[data-state="copied"] .site-handle-tip::before { animation:ak-handle-rescan .5s var(--ak-cut) both; }
+}
+@media(forced-colors:active) { .ak-footer-links .site-handle-button:is(:hover,:focus-visible,:active) { text-decoration:underline; } }

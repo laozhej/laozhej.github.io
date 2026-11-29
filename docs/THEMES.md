@@ -8,7 +8,7 @@
 | --- | --- |
 | 个人资料、近况、兴趣、作品、收藏 | `getSiteContent(locale)`，来自 `src/core/i18n/content.ts` |
 | 中文资料源 | `src/core/data/profile.ts`、`projects.ts`、`games.ts`；收藏的漫画和电视剧在 `collection.ts`，电影在 `movies.ts`，动漫在 `anime-list.ts`，由 `animes.ts` 按语言读取 |
-| GitHub / Steam 等外链 | `socialLinks`，来自 `src/core/data/social.ts` |
+| GitHub / Steam 等外链；Discord 用户名 | `socialLinks`，来自 `src/core/data/social.ts`；带 `copy` 而不是 `href` 的一项（Discord）不是链接，是复制按钮（见「Discord 复制按钮」） |
 | 已发布文章、稳定 slug、译文缺失处理 | `getPublishedPosts(locale)`，来自 `src/core/content/blog.ts` |
 | 站名和全站导航定义 | `site`，来自 `src/lib/site.ts` |
 | UI、无障碍与 SEO 文案 | `getI18n(pathname)`，来自 `src/core/i18n` |
@@ -224,6 +224,18 @@ URL 参数 `q`、`category`、`sort` 由公共核心读写，保留当前语言�
 - **明日方舟文字页打字时整列重播**：共用的筛选脚本每次输入都把所有文章行重新插入一遍，明日方舟给文章行写了进场动画，重新插入就会重播，所以每打一个字整列闪一下。现在只有顺序变了（换排序）才移动文章行。
 - **点按范围**：Blank 和樱色档案页脚的「RSS」只有 22–24px 宽，点按范围向两边各扩 11px 到 44px，看起来不变。
 - `tests/interaction-polish.test.mjs` 和 `tests/features.test.mjs` 的最后一项守着这些约定。
+
+### Discord 复制按钮（2026-11-29）
+
+站主要求在四套主题的首页和关于页加 Discord 按钮，但不用链接：Discord 的好友邀请链接 7 天就过期，所以按钮复制用户名（`jiuzhea`）。`socialLinks` 里 Discord 一项写 `copy`，没有 `href`；`SocialLinks.astro` 遇到这种项输出一个 `<button>`，后面跟一个提示框，凡是用到 `SocialLinks` 的地方都有它：四套主题的页脚联系方式（所以每一页的页脚都有，首页也在页脚里）、四个关于页的图标行、樱色档案首页的资料卡。樱色档案首页落下的标签只取有链接的平台，所以没有多出「Discord」。
+
+- **行为**（`src/core/features/handle.mjs`，挂在 `[data-site-handle]` 上）：指针移到按钮上，或用键盘把焦点移到按钮上（`:focus-visible`），提示框在按钮上方打开，写着用户名和「点击复制」；指针可以移到提示框上而不关掉它，按 Esc 关掉（WCAG 1.4.13）。点一下或在手机上轻点一下就复制：图标换成对勾，「已复制」替换「点击复制」，2 秒后复原。触屏没有悬停，轻点时直接复制并打开提示框。浏览器拒绝写入剪贴板时，先用 `execCommand("copy")` 再试一次，仍然不行就显示「没能复制，请手动选中复制」，并选中提示框里的用户名。提示框离窗口左右边缘不到 8px 时横向挪进来（`--site-handle-shift`），离窗口顶部太近（会钻到固定顶栏下面）时改在按钮下方打开（`data-flip`）。
+- **读屏**：按钮的名称以它显示的字开头，并带上用户名（「Discord：复制用户名 jiuzhea」，四种语言在 `social.discord`）；提示框里的用户名和提示对读屏隐藏，免得念两遍。提示框里的状态行是 `role="status"`，复制后念「已复制」，和眼睛看到的是同一行字；连续复制两次时第二次的消息末尾加一个不换行空格，VoiceOver 才会再念。
+- **没有 JavaScript 时**：悬停或聚焦仍会显示用户名，但不显示「点击复制」。
+- **钩子**：外层 `.site-handle` 上的 `data-ready`（脚本在运行）、`data-open`（提示框打开）、`data-state="copied" | "failed"`（反馈期间）、`data-flip`，以及冒泡的 `site:handle` 事件（`detail.type` 为 `open`、`copied`、`failed`、`close`）。主题只按这些属性画提示框和动效。基础的显示和隐藏写在 `SocialLinks.astro` 里，全部用 `:where()`，特异性为零，主题的规则总能覆盖。**类名不要用 `site-copy-*`**：代码块和友链卡片的复制按钮已经在用，而且四套主题都给它们写了样式。
+- **各主题**：Blank 是一块黑底白字的小标签，上浮 4px 出现，用一根细线连到按钮；复制后名字下面画出一条线。页脚是黑底，标签保持黑底并加一圈白色细线，因为它可能伸出页脚、落在白色页面上。樱色档案是一个圆角气泡，带小尖角，从按钮弹出来；复制后气泡轻轻一弹，五朵小樱花从气泡上飘起。终末地是一块和按钮左边对齐的切角牌子，左边一条黄色，标着 `// DISCORD`，从左往右划入、往右划出；复制后黄色从左往右灌满整块牌子，和页脚链接的效果一样（页脚是深色的，牌子用浅色，和页脚的标签一致）。明日方舟是一块左边对齐、深浅色模式下都是深色的终端面板，有信号色的转角括号，标着 `DISCORD // ID`，跟着一条信号色的扫描线从上往下显示出来，运行时脚本让用户名像页脚的链接文字一样解码出来；复制后扫描线再扫一遍。关于页的图标在复制后保持填满的状态（樱粉、黄、信号蓝、黑）。终末地和明日方舟页脚里的这个按钮像旁边的链接一样灌色或画线，明日方舟的文字也解码，但没有链接那个飞出去再回来的箭头：它只复制，不跳到别处。
+- **暂停动效和减少动态**：提示框只淡入淡出，没有弹出、划入、扫描、樱花和解码。
+- `tests/discord-copy.test.mjs` 守着这些约定。
 
 ### 回到顶部
 

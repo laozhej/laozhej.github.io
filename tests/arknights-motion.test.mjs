@@ -200,7 +200,8 @@ test("the footer links light in the signal and decode on pointing or keyboard fo
   assert.match(runtime, /cleanups\.push\(restoreLabels\);/);
   // Every footer link decodes, the section links included; those are named by their text, so while the runtime is mounted
   // they carry the same text as an aria-label, and a screen reader never hears a label mid-decode.
-  assert.match(runtime, /const footerLinks = \[\.\.\.doc\.querySelectorAll\("\.ak-footer-links a"\)\];/);
+  // The Discord copy button in the contact list (2026-11-29) decodes too; it is a button, so it is named in the selector.
+  assert.match(runtime, /const footerLinks = \[\.\.\.doc\.querySelectorAll\("\.ak-footer-links :is\(a, \.site-handle-button\)"\)\];/);
   assert.match(runtime, /if \(link\.hasAttribute\("aria-label"\)\) continue;\s*link\.setAttribute\("aria-label", link\.textContent\.trim\(\)\);\s*cleanups\.push\(\(\) => link\.removeAttribute\("aria-label"\)\);/);
   assert.match(layout, /<nav class="ak-footer-links ak-footer-sections"/, "the section links are inside .ak-footer-links");
   assert.match(runtime, /label\.node\.data = done >= 1 \? label\.final : decodeFrame\(label\.final, done, Math\.random, glyphs\);/);

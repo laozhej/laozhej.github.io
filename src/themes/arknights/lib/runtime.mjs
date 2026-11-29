@@ -428,7 +428,8 @@ export function mountArknights(doc, win) {
   // arrow). A contact link is named by its aria-label; a section link is named by its text, so it is given an aria-label
   // with that same text while the runtime is mounted: a screen reader announcing it mid-decode still says the real name.
   // The label always ends exactly as it was.
-  const footerLinks = [...doc.querySelectorAll(".ak-footer-links a")];
+  // The Discord copy button in the contact list (2026-11-29) decodes its label the same way; it already has its name.
+  const footerLinks = [...doc.querySelectorAll(".ak-footer-links :is(a, .site-handle-button)")];
   for (const link of footerLinks) {
     if (link.hasAttribute("aria-label")) continue;
     link.setAttribute("aria-label", link.textContent.trim());
@@ -472,7 +473,14 @@ export function mountArknights(doc, win) {
       if (keyboard) decodeLabel(link);
     });
   }
-  const restoreLabels = () => footerLinks.forEach(restore);
+  // The Discord copy panel (theme.css, "Discord"): each time it opens, the name decodes into place inside it. The panel's
+  // text is hidden from assistive technology (the button's name carries the username), so nothing is read mid-decode.
+  on(doc, "site:handle", (event) => {
+    if (event.detail?.type !== "open") return;
+    const value = event.target.querySelector?.("[data-site-handle-value]");
+    if (value) decodeLabel(value);
+  });
+  const restoreLabels = () => [...labels.keys()].forEach(restore);
   cleanups.push(restoreLabels);
 
   // 7. Motion paused: whatever is running shows its final state at once, sectors not yet reached are simply there, and

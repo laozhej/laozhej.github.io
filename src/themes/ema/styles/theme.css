@@ -570,6 +570,56 @@ html[data-theme="ema"] .site-code-fold:hover { background:var(--ema-pink); borde
   html[data-theme="ema"] .ema-content .blank-filters button:not([aria-pressed="true"]):hover { color: var(--ema-pink); }
   html[data-theme="ema"] .site-zoom-trigger:hover { outline: 2px solid var(--ema-pink-soft); outline-offset: 4px; border-radius: var(--ema-r-sm); }
 }
+/* Discord (2026-11-29): a copy button, not a link. The owner's Discord friend links expire after seven days, so the button
+   copies the username instead (src/core/features/handle.mjs). Pointing at it or reaching it with the keyboard pops a
+   rounded sakura bubble out of the button with the name; a click or tap copies it: the bubble gives a soft bounce, five
+   blossoms float up from it, the icon turns into a check and 已复制 replaces 点击复制. Paused or reduced motion: the
+   bubble only fades. The same button sits in the footer, the About links and the homepage card. */
+html[data-theme="ema"] .ema-social-links .site-handle-button { position: relative; text-underline-offset: 5px; }
+html[data-theme="ema"] .ema-social-links .site-handle-button::after { content: ""; position: absolute; inset: -4px 0; }
+html[data-theme="ema"] .ema-about .about-links .site-handle-button { background: var(--card); color: var(--blank-ink); text-decoration: none; box-shadow: var(--ema-shadow-flat); transition: transform 160ms var(--blank-ease), border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="ema"] .ema-social-links .site-handle-button:hover { text-decoration: underline; }
+  html[data-theme="ema"] .ema-about .about-links .site-handle-button:hover { transform: translateY(-2px); border-color: var(--ema-pink); color: var(--ema-pink); box-shadow: var(--ema-shadow-lift); }
+}
+html[data-motion-paused="true"][data-theme="ema"] .ema-about .about-links .site-handle-button { transition: none; }
+html[data-theme="ema"] .site-handle[data-state="copied"] .social-circle,
+html[data-theme="ema"] .ema-about .about-links .site-handle[data-state="copied"] .site-handle-button { border-color: var(--ema-pink); background: var(--ema-pink); color: var(--ema-on-pink); }
+html[data-theme="ema"] .site-handle-tip {
+  gap: 1px; padding: 8px 15px 7px; border: 1px solid var(--ema-pink-soft); border-radius: var(--ema-r-md);
+  background: var(--ema-card); color: var(--blank-muted); box-shadow: var(--ema-shadow-lift);
+  font: 400 var(--blank-fs-xs, 12px)/1.5 var(--blank-sans); letter-spacing: .04em;
+  transition: opacity 140ms ease;
+}
+html[data-theme="ema"] .site-handle-tip::before {
+  content: ""; position: absolute; inset-inline-start: calc(50% - 5px - var(--site-handle-shift, 0px)); inset-block-start: calc(100% - 5px);
+  inline-size: 9px; block-size: 9px; border: solid var(--ema-pink-soft); border-width: 0 1px 1px 0; background: var(--ema-card); rotate: 45deg;
+}
+html[data-theme="ema"] .site-handle[data-flip] .site-handle-tip::before { inset-block-start: auto; inset-block-end: calc(100% - 5px); border-width: 1px 0 0 1px; }
+html[data-theme="ema"] .site-handle-value { font: 600 var(--blank-fs-md, 15px)/1.35 var(--blank-mono); color: var(--ema-pink); letter-spacing: .02em; }
+html[data-theme="ema"] .site-handle-status { color: var(--ema-pink); font-weight: 600; }
+html[data-theme="ema"] .site-handle-burst { display: block; position: absolute; inset-inline-start: calc(50% - var(--site-handle-shift, 0px)); inset-block-start: 0; inline-size: 0; block-size: 0; pointer-events: none; }
+html[data-theme="ema"] .site-handle-burst i { position: absolute; inset: -6px auto auto -6px; inline-size: 12px; block-size: 12px; background: var(--ema-blossom) center / contain no-repeat; opacity: 0; }
+html[data-theme="ema"] .site-handle-burst i:nth-child(1) { --dx: -38px; --dy: -18px; --r: -140deg; --s: .8; }
+html[data-theme="ema"] .site-handle-burst i:nth-child(2) { --dx: -19px; --dy: -34px; --r: 90deg; --s: 1; animation-delay: 40ms; }
+html[data-theme="ema"] .site-handle-burst i:nth-child(3) { --dx: 3px; --dy: -42px; --r: -60deg; --s: .7; animation-delay: 15ms; }
+html[data-theme="ema"] .site-handle-burst i:nth-child(4) { --dx: 22px; --dy: -31px; --r: 150deg; --s: .95; animation-delay: 60ms; }
+html[data-theme="ema"] .site-handle-burst i:nth-child(5) { --dx: 39px; --dy: -15px; --r: -110deg; --s: .75; animation-delay: 25ms; }
+@keyframes ema-handle-pop { from { opacity: 0; transform: translateY(8px) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes ema-handle-bounce { 0% { transform: none; } 30% { transform: scale(1.07, .94); } 58% { transform: scale(.97, 1.03); } 100% { transform: none; } }
+@keyframes ema-handle-blossom {
+  0% { opacity: 0; transform: translate(0, 4px) scale(.3) rotate(0); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--s)) rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused="true"])[data-theme="ema"] .site-handle-tip { transform-origin: calc(50% - var(--site-handle-shift, 0px)) calc(100% + 10px); transform: translateY(4px) scale(.92); transition: opacity 140ms ease, transform 160ms ease; }
+  html:not([data-motion-paused="true"])[data-theme="ema"] .site-handle[data-flip] .site-handle-tip { transform-origin: calc(50% - var(--site-handle-shift, 0px)) -10px; }
+  html:not([data-motion-paused="true"])[data-theme="ema"] .site-handle[data-open] .site-handle-tip { transform: none; animation: ema-handle-pop 380ms cubic-bezier(.34, 1.56, .64, 1) both; }
+  html:not([data-motion-paused="true"])[data-theme="ema"] .site-handle[data-open][data-state="copied"] .site-handle-tip { animation: ema-handle-pop 380ms cubic-bezier(.34, 1.56, .64, 1) both, ema-handle-bounce 460ms 40ms var(--blank-ease); }
+  html:not([data-motion-paused="true"])[data-theme="ema"] .site-handle[data-state="copied"] .site-handle-burst i { animation: ema-handle-blossom 900ms cubic-bezier(.2, .7, .3, 1) both; }
+}
+
 /* ---------- Tap targets (2026-11-26, at the owner's request, as on Endfield and Blank) ----------
    Whatever can be pressed answers over at least 44px. Where the layout leaves room this is an empty ::before or ::after
    around the control and nothing looks different; where controls sat too close together they were spaced out: the

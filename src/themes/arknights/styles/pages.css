@@ -197,7 +197,7 @@ html[data-theme="arknights"]:not([data-color-mode="dark"]) .ak-viewfinder-shot.i
 .ak-page .ak-work-summary { margin:0 0 14px; font-size:15.5px; line-height:1.85; }
 .ak-page .ak-work-points { list-style:none; margin:0 0 6px; padding:0; }
 .ak-page .ak-work-points li { display:flex; gap:12px; padding:4px 0; color:var(--ak-ink-2); font-size:14.5px; }
-.ak-page .ak-work-points span { font:500 12px/1.9 var(--ak-mono); color:var(--ak-ink-2); }
+.ak-page .ak-work-points span { flex:none; white-space:nowrap; font:500 12px/1.9 var(--ak-mono); color:var(--ak-ink-2); }
 .ak-page .ak-work-subhead { display:flex; flex-direction:column; gap:2px; margin:0 0 16px; font-size:1.25rem; font-weight:800; }
 .ak-page .ak-work-subhead .ak-eyebrow { margin:0; }
 .ak-page .ak-work-journal { margin-top:clamp(44px,5vw,64px); }
@@ -260,6 +260,7 @@ html[data-theme="arknights"]:not([data-color-mode="dark"]) .ak-viewfinder-shot.i
 @media(hover:hover) and (pointer:fine) { .ak-card-tags a:hover { color:var(--ak-ink); text-decoration:underline; text-decoration-color:var(--ak-signal); } }
 .ak-page .ak-article-sector.ak-sector { padding:clamp(36px,4vw,52px) var(--ak-pad) clamp(72px,9vw,120px); }
 .ak-page .ak-article-shell { padding-top:0; }
+.ak-page .ak-article-shell .blank-prose :where(img,video,iframe,canvas) { filter:none; }
 /* The end: a mark, the related records, the colophon and the way back. */
 .ak-page .ak-article-end { margin-top:72px; }
 .ak-page .ak-article-endmark { display:flex; align-items:center; gap:14px; margin:0 0 22px; font:500 12px/1.6 var(--ak-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ak-ink-2); }

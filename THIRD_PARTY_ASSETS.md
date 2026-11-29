@@ -96,7 +96,9 @@
 
 ## 作品实拍截图
 
-个人网站作品的浅色、深色主图于 2026-11-28 截自本站 Blank 首页，使用本站自有界面。图集保留 2026-10-31 的历史截图。各图来源、拍摄环境和文件校验值见[作品素材清单](public/projects/ASSETS.json)。
+个人网站作品的浅色、深色主图于 2026-11-28 截自本站 Blank 首页，使用本站自有界面。图集保留 2026-10-31 的历史截图。
+
+2026-11-29 新增《CLOUDHERD · 牧云》（`public/projects/cloudherd/`，6 张，取自站主开源仓库 [`laozhej/cloudherd`](https://github.com/laozhej/cloudherd) `screenshots/`）与《FROSTBLOOM · 霜华》（`public/projects/frostbloom/`，6 张，取自站主开源仓库 [`laozhej/frostbloom`](https://github.com/laozhej/frostbloom) `screenshots/`）的实机截图，用于作品页与对应博客文章配图。两款游戏的所有 3D 模型、贴图、着色器与音频均由程序代码生成（内含 MIT 许可的 Three.js），截图均为无头 Chrome 运行实机渲染所得，仅按 1600 × 900 原尺寸转为 WebP（quality 88），未裁切、未调色、未使用生成式 AI。各图来源提交、原始与输出文件校验值见[作品素材清单](public/projects/ASSETS.json)。
 
 ## 软件、图标及字体
 

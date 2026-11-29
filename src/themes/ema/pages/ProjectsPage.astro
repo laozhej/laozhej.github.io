@@ -29,7 +29,7 @@ const sheets = projectEntries.map((project, index) => {
   // A capture without a gallery entry has no recorded caption, so it is shown without one.
   const pick = (src?: string): Shot | undefined => (src ? gallery.find((shot) => shot.src === src) ?? { ...image, src } : undefined);
   const light = pick(image?.src);
-  const dark = pick(image?.darkSrc);
+  const dark = pick("darkSrc" in image ? image.darkSrc : undefined);
   const contacts = gallery.filter((shot) => shot.src !== light?.src && shot.src !== dark?.src);
   const direction = projectTechLines.find((line) => line.key === project.line);
   return { project, number: pad(index + 1), leads: [light, dark].filter((shot): shot is Shot => Boolean(shot)), contacts, direction };
@@ -75,7 +75,7 @@ const sheets = projectEntries.map((project, index) => {
             <p class="ema-works-summary">{keepTails(project.summary)}</p>
             <ul class="ema-works-details">{project.details.map((detail) => <li>{keepTails(detail)}</li>)}</ul>
             {direction && <dl class="ema-works-direction"><dt>{t("projects.directions")}</dt><dd><b>{direction.label}</b> {keepTails(direction.note)}</dd></dl>}
-            <a class="blank-text-link ema-works-link" href={project.url}>{t("projects.caseStudy")} <Icon name="tabler:arrow-up-right" size={17} /></a>
+            <a class="blank-text-link ema-works-link" href={project.url}>{t(project.linkKey ?? "projects.caseStudy")} <Icon name="tabler:arrow-up-right" size={17} /></a>
             <ProjectJournalLinks projectId={project.id} />
           </div>
           {contacts.length > 0 && (

@@ -254,7 +254,7 @@ html[data-color-mode="dark"] .blank-search input::placeholder { color: var(--bla
 .blank-sort label { color: var(--blank-muted); }
 .blank-sort select { min-height: 44px; max-width: 160px; padding: 6px 24px 6px 8px; border: 0; border-radius: 0; background: var(--blank-paper); }
 .blank-filters { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 0; margin: 0; border: 0; border-bottom: 1px solid var(--blank-line); }
-.blank-filters button { position: relative; display: inline-flex; align-items: baseline; gap: 8px; min-height: 46px; padding: 10px 0 16px; background: transparent; border: 0; color: var(--blank-muted); font-size: var(--blank-fs-sm, .8125rem); }
+.blank-filters button { position: relative; display: inline-flex; align-items: baseline; justify-content: center; gap: 8px; min-width: 24px; min-height: 46px; padding: 10px 0 16px; background: transparent; border: 0; color: var(--blank-muted); font-size: var(--blank-fs-sm, .8125rem); }
 .blank-filters button > span { font: var(--blank-fs-xs, .625rem)/1 var(--blank-mono); }
 .blank-filters button[aria-pressed="true"] { color: var(--blank-ink); font-weight: 700; }
 .blank-filters button[aria-pressed="true"]::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--blank-ink); }

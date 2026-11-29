@@ -27,7 +27,7 @@ const cards = projectEntries.map((project, index) => {
   const gallery: Shot[] = (project.gallery ?? []).map((shot, at) => ({ ...shot, number: pad(at + 1) }));
   const image = project.image;
   const pick = (src?: string): Shot | undefined => (src ? gallery.find((shot) => shot.src === src) ?? { ...image, src } : undefined);
-  const leads = [pick(image?.src), pick(image?.darkSrc)].filter((shot): shot is Shot => Boolean(shot));
+  const leads = [pick(image?.src), pick("darkSrc" in image ? image.darkSrc : undefined)].filter((shot): shot is Shot => Boolean(shot));
   // Captures grouped by the date in their recorded caption ("… · 2026-10-31 …"), newest first; none without a date.
   const groups = new Map<string, Shot[]>();
   for (const shot of gallery) {
@@ -97,7 +97,7 @@ const cards = projectEntries.map((project, index) => {
                 </table>
                 <p class="ef-device-summary">{keepTails(project.summary)}</p>
                 <ol class="ef-spec-lines ef-device-points">{project.details.map((detail, at) => <li><span class="ef-num" aria-hidden="true">{pad(at + 1)}</span><span>{keepTails(detail)}</span></li>)}</ol>
-                <p class="ef-hero-actions"><a class="ef-button ef-button--main" href={project.url}>{t("projects.caseStudy")}<Icon name="tabler:arrow-up-right" size={17} aria-hidden="true" /></a></p>
+                <p class="ef-hero-actions"><a class="ef-button ef-button--main" href={project.url}>{t(project.linkKey ?? "projects.caseStudy")}<Icon name="tabler:arrow-up-right" size={17} aria-hidden="true" /></a></p>
               </div>
               {journal.length > 0 && (
                 <nav class="ef-device-journal" aria-label={t("projects.journal")}>

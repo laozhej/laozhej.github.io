@@ -26,11 +26,11 @@ test("Ema's Works page shows the shared project data and keeps no copy of it", (
   assert.match(page, /const \{ projectEntries, projectTechLines \} = getSiteContent\(locale\);/);
   const code = page.split("\n").filter((line) => !line.trim().startsWith("//")).join("\n");
   assert.doesNotMatch(code, /\/projects\/gallery|\.png|个人网站|Personal Website|20\d\d-\d\d-\d\d/, "no project text, date or image path is written in the page");
-  for (const field of ["project.title", "project.type", "project.status", "project.summary", "project.details", "project.url", "project.gallery", "project.image", "image?.darkSrc", "shot.label", "shot.meta", "shot.alt"]) {
+  for (const field of ["project.title", "project.type", "project.status", "project.summary", "project.details", "project.url", "project.gallery", "project.image", "darkSrc", "shot.label", "shot.meta", "shot.alt"]) {
     assert.ok(page.includes(field), `reads ${field}`);
   }
-  // The case-study link, its label and the filter hooks are those of Blank's Works page.
-  assert.match(page, /<a class="blank-text-link ema-works-link" href=\{project\.url\}>\{t\("projects\.caseStudy"\)\}/);
+  // The project link, its label and the filter hooks are those of Blank's Works page.
+  assert.match(page, /<a class="blank-text-link ema-works-link" href=\{project\.url\}>\{t\(project\.linkKey \?\? "projects\.caseStudy"\)\}/);
   assert.match(page, /const filterable = projectEntries\.length > 1 && projectTechLines\.length > 1;/);
   for (const hook of ["data-site-collection", "data-site-entries", "data-site-entry", "data-category={project.line}", "data-site-filter-form", "data-site-count", "data-site-empty"]) assert.ok(page.includes(hook), hook);
   assert.match(read("pages/themes/ema/[...page].astro"), /import ProjectsPage from "@\/themes\/ema\/pages\/ProjectsPage\.astro";/);

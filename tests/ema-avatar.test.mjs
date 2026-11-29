@@ -72,7 +72,7 @@ test("月代雪 is described as the former avatar character in all four language
   }
 });
 
-test("every locale serves the same recorded portraits, including the two original crops", () => {
+test("every locale serves the same recorded portraits, Ema and Yuki from the Pixiv artworks the owner chose", () => {
   const publicDir = new URL("../public/", import.meta.url);
   const manifest = JSON.parse(readFileSync(new URL("characters/ASSETS.json", publicDir), "utf8"));
   const portraits = new Map(manifest.assets.map((asset) => [asset.key, asset.path]));
@@ -84,12 +84,15 @@ test("every locale serves the same recorded portraits, including the two origina
       assert.equal(portrait, portraits.get(key), `${locale}: ${key}`);
     }
   }
-  const originals = {
-    emma: "46ad6afdfc6dc3fb8c96034032e9ce9bf2cb4d0d59f27f4bea427158069cd298",
-    yuki: "4dfa4291fcdce46567611324b7ad7f406f59190c916db5dbfbe410d5437c6451",
+  // 2026-11-30: the owner replaced the two circular crops of an unrecorded screenshot with these artworks.
+  const chosen = {
+    emma: "https://www.pixiv.net/artworks/133960045",
+    yuki: "https://www.pixiv.net/artworks/133760245",
   };
-  for (const [key, expected] of Object.entries(originals)) {
-    const image = readFileSync(new URL("." + portraits.get(key), publicDir));
-    assert.equal(createHash("sha256").update(image).digest("hex"), expected, key);
+  for (const [key, page] of Object.entries(chosen)) {
+    const asset = manifest.assets.find((item) => item.key === key);
+    assert.equal(asset.sourcePage, page, key);
+    assert.equal(asset.generative_ai_used, false, key);
+    assert.match(asset.creator, /Pixiv user \d+/, key);
   }
 });

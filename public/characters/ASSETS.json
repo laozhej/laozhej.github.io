@@ -2,7 +2,7 @@
   "schema_version": 1,
   "verified_on": "2026-11-30",
   "scope": "Portraits for the owner-selected favorite characters. Third-party art is excluded from the repository software license. Source records do not grant republication rights.",
-  "processing": "Since 2026-11-30 the portraits share one framing: a square crop centred on the face, with the eye line at 44% of the height and the side 3.9× the eye-to-chin distance. Where a caption, a neighbouring figure or the edge of an opaque frame leaves less room, the crop is the largest square that avoids it, recorded in crop.box. LANCZOS resizing to at most 256×256 (about 1.7× the largest 153px display) and lossy WebP (quality 82). Rectangular crops only: no recolouring, retouching or generated pixels. The eleven Arknights avatars keep their 160×160 full-frame files, and the Ema and Yuki entries keep their two 480×480 circular crops recovered byte-for-byte from Git.",
+  "processing": "Since 2026-11-30 the portraits share one framing: a square crop centred on the face, with the eye line at 44% of the height and the side 3.9× the eye-to-chin distance. Where a caption, a neighbouring figure or the edge of an opaque frame leaves less room, the crop is the largest square that avoids it, recorded in crop.box. LANCZOS resizing to at most 256×256 (about 1.7× the largest 153px display) and lossy WebP (quality 82). Rectangular crops only: no recolouring, retouching or generated pixels. The eleven Arknights avatars keep their 160×160 full-frame files. Since 2026-11-30 the Ema and Yuki entries are square crops of the Pixiv artworks the owner chose, framed the same way.",
   "assets": [
     {
       "key": "emma",
@@ -19,33 +19,38 @@
         "en": "Magical Girl Witch Trials"
       },
       "path": "/characters/ema-sakuraba.webp",
-      "sourcePage": null,
-      "sourceImage": "User-supplied screenshot shared in a Claude Code session on 2026-10-29; original artist and publication not yet recorded.",
-      "creator": "Unverified",
-      "permission_status": "No permission for publication or redistribution has been established. Attribution is not a license.",
-      "restoration": {
-        "commit": "5236eb4bddb192a0176ea69e67963283b2f70692",
-        "path": "public/themes/ema/assets/ema-avatar.webp",
-        "verified_on": "2026-11-26"
+      "sourcePage": "https://www.pixiv.net/artworks/133960045",
+      "sourceImage": "https://i.pximg.net/img-original/img/2025/08/16/18/54/12/133960045_p0.jpg",
+      "copyright": "Artwork © 南霜; fan work. Character rights belong to Acacia (魔法少女ノ魔女裁判).",
+      "creator": "南霜 (Pixiv user 24262513)",
+      "provenance": "Fan illustration 「桜羽エマ」 posted on Pixiv on 2025-08-16 (one page, p0). Pixiv metadata reports aiType=1 (not AI-generated). Chosen by the site owner on 2026-11-30 to replace the earlier circular crop of an unrecorded screenshot; the owner’s attachment matched the Pixiv original at the same 826×1169 size (mean absolute RGB difference 0.1).",
+      "rights_reference": "https://manosaba.com/guidelines",
+      "permission_status": "Permission for public website use is unconfirmed. Attribution is not a license.",
+      "retrievedAt": "2026-11-30",
+      "sourceSha256": "8b66fc210d76c80e1868773f738c2f083c7c5ef86570ce454cf3810319528b65",
+      "crop": {
+        "sourceSize": [
+          826,
+          1169
+        ],
+        "box": [
+          38,
+          245,
+          788,
+          995
+        ],
+        "outputSize": [
+          256,
+          256
+        ]
       },
-      "original_dimensions": [
-        1130,
-        1600
-      ],
-      "crop_circle_center_radius": [
-        587.5,
-        617.5,
-        540
-      ],
+      "sha256": "8cd33ba8eb4bc2dd83bbe883e393e9973064eb92ab0e44fd661e4bee03e6020e",
+      "bytes": 15620,
       "dimensions": [
-        480,
-        480
+        256,
+        256
       ],
-      "has_alpha": true,
-      "sha256": "46ad6afdfc6dc3fb8c96034032e9ce9bf2cb4d0d59f27f4bea427158069cd298",
-      "bytes": 48120,
       "format": "image/webp",
-      "processing": "Square crop around the site owner's marked circle, LANCZOS resize to 480×480, antialiased circular alpha mask, lossy WebP (quality 90). No recoloring, retouching, or generated pixels.",
       "generative_ai_used": false
     },
     {
@@ -63,33 +68,38 @@
         "en": "Magical Girl Witch Trials"
       },
       "path": "/characters/yuki-tsukishiro.webp",
-      "sourcePage": null,
-      "sourceImage": "User-supplied screenshot shared in a Claude Code session on 2026-10-29; original artist and publication not yet recorded.",
-      "creator": "Unverified",
-      "permission_status": "No permission for publication or redistribution has been established. Attribution is not a license.",
-      "restoration": {
-        "commit": "5236eb4bddb192a0176ea69e67963283b2f70692",
-        "path": "public/themes/ema/assets/yuki.webp",
-        "verified_on": "2026-11-26"
+      "sourcePage": "https://www.pixiv.net/artworks/133760245",
+      "sourceImage": "https://i.pximg.net/img-original/img/2025/08/11/19/33/46/133760245_p0.png",
+      "copyright": "Artwork © ばるるん; fan work. Character rights belong to Acacia (魔法少女ノ魔女裁判).",
+      "creator": "ばるるん (Pixiv user 8004849)",
+      "provenance": "Fan illustration 「月代ユキ」 posted on Pixiv on 2025-08-11 (one page, p0). Pixiv metadata reports aiType=1 (not AI-generated). Chosen by the site owner on 2026-11-30 to replace the earlier circular crop of an unrecorded screenshot; the owner’s 1200×1200 attachment matched the 3000×3000 Pixiv original scaled to that size (mean absolute RGB difference 0.48).",
+      "rights_reference": "https://manosaba.com/guidelines",
+      "permission_status": "Permission for public website use is unconfirmed. Attribution is not a license.",
+      "retrievedAt": "2026-11-30",
+      "sourceSha256": "e4c4c520580a9b923c1347432499c7440460fd96d76e97860ca676a38a9115bd",
+      "crop": {
+        "sourceSize": [
+          3000,
+          3000
+        ],
+        "box": [
+          680,
+          514,
+          2080,
+          1914
+        ],
+        "outputSize": [
+          256,
+          256
+        ]
       },
-      "original_dimensions": [
-        1132,
-        1594
-      ],
-      "crop_circle_center_radius": [
-        546.5,
-        462.5,
-        375
-      ],
+      "sha256": "b92f5c1e8cfcc4698f118960d8079353d6b6e1e48b3456b6a4cd5f2e143b51f0",
+      "bytes": 15232,
       "dimensions": [
-        480,
-        480
+        256,
+        256
       ],
-      "has_alpha": true,
-      "sha256": "4dfa4291fcdce46567611324b7ad7f406f59190c916db5dbfbe410d5437c6451",
-      "bytes": 53316,
       "format": "image/webp",
-      "processing": "Square crop around the site owner's marked circle, LANCZOS resize to 480×480, antialiased circular alpha mask, lossy WebP (quality 90). No recoloring, retouching, or generated pixels.",
       "generative_ai_used": false
     },
     {

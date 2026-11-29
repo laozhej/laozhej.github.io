@@ -519,16 +519,25 @@ html[data-theme="ema"] .ema-header .site-theme-dock .site-theme-options {top:cal
   html[data-theme="ema"] [data-ema] .ema-header .site-theme-dock>summary {width:36px;}
 }
 
-/* Cursor ring (Home and Games, mouse or trackpad only; reviewed prototype r3): a thin ring keeps close to the
+/* Cursor ring (every page, mouse or trackpad only; reviewed prototype r3): a thin ring keeps close to the
    native pointer, which always stays visible. lib/cursor-ring.mjs writes its size and position inline, in
-   unscaled px, so it matches the system pointer at every window width. */
-.ema-ring {position:fixed;left:0;top:0;z-index:97;pointer-events:none;}
-.ema-ring i,.ema-ring b {position:absolute;left:0;top:0;box-sizing:border-box;pointer-events:none;will-change:transform;}
+   unscaled px, so it matches the system pointer at every window width. The layer covers the window and is a
+   manual popover where supported, so it sits in the top layer above open dialogs; the reset below undoes the
+   browser's popover box. Strict containment keeps the ring's changes from touching the page's layout. Its own
+   view-transition name keeps it live (not frozen in a snapshot) while pages and colour modes change. */
+.ema-ring {position:fixed;inset:0;z-index:97;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:inherit;overflow:hidden;contain:strict;pointer-events:none;view-transition-name:ema-ring;}
+.ema-ring::backdrop {background:none;}
+.ema-ring i,.ema-ring b {position:absolute;left:0;top:0;box-sizing:border-box;pointer-events:none;will-change:transform;transform-origin:50% 50%;}
 .ema-ring i {opacity:0;border:1.5px solid color-mix(in srgb,var(--ema-pink) 66%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--ema-pink-soft) 30%,transparent),transparent 72%);}
 .ema-ring[data-on="hug"] i {border-color:var(--ema-pink);background:none;}
+.ema-ring[data-on="text"] i {background:none;}
 .ema-ring b {opacity:0;border:1.5px solid var(--ema-pink);border-radius:50%;}
 .ema-ring b.is-pop {animation:ema-ring-pop 380ms ease-out;}
 @keyframes ema-ring-pop {from {opacity:.7;transform:translate3d(var(--x),var(--y),0) scale(.8);} to {opacity:0;transform:translate3d(var(--x),var(--y),0) scale(2.2);}}
+/* The page change raises the header's and the content's snapshots (z-index 2 and 1, core styles); the ring stays above. */
+html[data-theme="ema"]::view-transition-group(ema-ring) {z-index:10;animation:none;}
+html[data-theme="ema"]::view-transition-new(ema-ring) {animation:none;}
+html[data-theme="ema"]::view-transition-old(ema-ring) {display:none;}
 @keyframes ema-filter-in {from {opacity:0;scale:.96;}}
 @keyframes ema-filter-out {to {opacity:0;scale:.96;}}
 

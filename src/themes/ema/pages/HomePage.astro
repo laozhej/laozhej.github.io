@@ -78,7 +78,7 @@ const tags = [
 const sitePath = localizePath(Astro.url.pathname, locale).replace(/\/$/, "") || "/";
 ---
 
-<EmaLayout title={`${brand} | ${t("home.title")}`} description={t("ema.description")} home={true} cursorRing={true}>
+<EmaLayout title={`${brand} | ${t("home.title")}`} description={t("ema.description")} home={true}>
   <div id="ema-stage" class="k" data-k-root>
     <div class="k-stage" data-k-stage>
       <section class="k-hero" data-k-hero>

@@ -58,7 +58,7 @@ const genreLabel = (shelfKey: string, key: string) => {
 };
 const randomPool = current ? current.entries : filled.flatMap((shelf) => shelf.entries);
 ---
-<PageLayout title={title} description={description} cursorRing={true}>
+<PageLayout title={title} description={description}>
   <header class="collection-opening" data-collection-head>
     <div>
       <p class="collection-eyebrow">03 / {t("nav.collection")}</p>

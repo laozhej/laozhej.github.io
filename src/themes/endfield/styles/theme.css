@@ -329,20 +329,23 @@ html:not([data-motion-paused="true"]) [data-ef-enter] .ef-frame { animation-dela
 html[data-color-mode="dark"] .ef-nav[data-ef-sliding="go"] a[aria-current="page"] { color:var(--ef-ink); }
 html[data-color-mode="dark"] .ef-nav[data-ef-sliding="go"] a[aria-current="page"] .ef-nav-number { color:var(--ef-ink-2); }
 
-/* The contact links in the footer (2026-11-29, the owner asked for motion on them like the theme's other links). Pointing at
-   one, reaching it with the keyboard or pressing it pours the accent across it on a cut-corner block from the left, and the
-   block runs off to the right when the pointer leaves; the label turns to ink on it. The arrow (the envelope, for email)
-   leaves the way the link goes and comes back in from the other side. The link reaches 8px further left, and 8px plus the
-   cut further right, so the block has room around the label; the negative margin keeps the label where it was. The yellow
+/* The links in the footer (2026-11-29, the owner asked for motion on the contact links like the theme's other links, then on
+   the section links beside them too). Pointing at one, reaching it with the keyboard or pressing it pours the accent across
+   it on a cut-corner block from the left, and the block runs off to the right when the pointer leaves; the label turns to
+   ink on it. A contact link's arrow (the envelope, for email) leaves the way the link goes and comes back in from the other
+   side. Each link reaches 8px further left, and 8px plus the cut further right, so the block has room around the label; the
+   negative margin keeps the label where it was. The section links are 21px tall, so they also reach 3px up and down to hold
+   the 26px block, given back the same way (their tap area, under "Tap targets", is 3px shorter to match). The yellow
    underline these links had is gone: the block replaces it. */
-.ef-footer-links .blank-text-link { margin-left:-8px; padding:0 calc(8px + var(--ef-cut)) 0 8px;
+.ef-footer-links a { margin-left:-8px; padding:0 calc(8px + var(--ef-cut)) 0 8px;
   background:linear-gradient(315deg,transparent var(--ef-cut-at),var(--ef-signal) 0) 100% 50%/0% 26px no-repeat;
   transition:background-size .24s var(--ef-mech),color .1s linear; }
+.ef-footer-sections a { padding-block:3px; margin-block:-3px; }
 /* Blank nudges the arrow on hover; here it moves only in the animation below. */
 .ef-footer .ef-footer-links .blank-text-link svg { translate:0 0; transform:none; transition:none; }
-.ef-footer-links .blank-text-link:is(:focus-visible,:active) { background-position:0 50%; background-size:100% 26px; color:var(--ef-on-signal); text-decoration:none; transition-delay:0s,.08s; }
+.ef-footer-links a:is(:focus-visible,:active) { background-position:0 50%; background-size:100% 26px; color:var(--ef-on-signal); text-decoration:none; transition-delay:0s,.08s; }
 @media(hover:hover) and (pointer:fine) {
-  .ef-footer-links .blank-text-link:hover { background-position:0 50%; background-size:100% 26px; color:var(--ef-on-signal); text-decoration:none; transition-delay:0s,.08s; }
+  .ef-footer-links a:hover { background-position:0 50%; background-size:100% 26px; color:var(--ef-on-signal); text-decoration:none; transition-delay:0s,.08s; }
 }
 @keyframes ef-launch {
   0% { translate:0 0; opacity:1; animation-timing-function:cubic-bezier(.5,0,.9,.5); }
@@ -364,10 +367,10 @@ html[data-color-mode="dark"] .ef-nav[data-ef-sliding="go"] a[aria-current="page"
   html:not([data-motion-paused="true"]) .ef-footer-links .blank-text-link:hover svg { animation:ef-launch .46s; }
   html:not([data-motion-paused="true"]) .ef-footer-links .blank-text-link[href^="mailto:"]:hover svg { animation-name:ef-launch-mail; }
 }
-@media(prefers-reduced-motion:reduce) { .ef-footer-links .blank-text-link { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .ef-footer-links a { transition:none; } }
 
 /* Where forced colours replace backgrounds, the poured fills stay off so the label keeps its contrast. */
-@media(forced-colors:active) { .ef-link { background-size:100% 1px,0 0!important; } .ef-index b { background-size:0 0!important; } .ef-footer-links .blank-text-link { background-size:0 0!important; } .ef-footer-links .blank-text-link:is(:hover,:focus-visible,:active) { text-decoration:underline; } }
+@media(forced-colors:active) { .ef-link { background-size:100% 1px,0 0!important; } .ef-index b { background-size:0 0!important; } .ef-footer-links a { background-size:0 0!important; } .ef-footer-links a:is(:hover,:focus-visible,:active) { text-decoration:underline; } }
 
 @keyframes ef-on { from { opacity:0; } }
 @keyframes ef-sweep { from { transform:scaleX(0); } }
@@ -475,10 +478,11 @@ html[data-theme="endfield"].ef-moding::view-transition-old(root),html[data-theme
 .ef-footer { isolation:isolate; }
 /* In the one-column footer the name sits 24px above the first section link: it takes 5px of that and the link the other 19px. */
 .ef-footer-brand::after { content:""; position:absolute; inset:-14px 0 -5px; }
-/* The three section links are 21px tall and 24px apart (they were 8px apart until the owner asked for the room, 2026-11-26):
-   each takes half the space to its neighbour, 45px in all. */
+/* The section links are 21px tall and 24px apart (they were 8px apart until the owner asked for the room, 2026-11-26):
+   each takes half the space to its neighbour, 45px in all. Since 2026-11-29 each holds 3px of padding above and below for
+   its accent block (see "The links in the footer"), so the extension is 9px instead of 12px: the same 45px. */
 .ef-footer-sections { gap:24px; }
-.ef-footer-links a:not(.blank-text-link)::after { content:""; position:absolute; inset:-12px 0; }
+.ef-footer-links a:not(.blank-text-link)::after { content:""; position:absolute; inset:-9px 0; }
 /* The last row's links are 19px tall. When the row wraps, its lines are 26px apart (8px before), so each link has 13px
    above and below it, 45px in all, on one line or several. The extensions lie under the links themselves. */
 .ef-footer-bottom { row-gap:26px; }

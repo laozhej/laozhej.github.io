@@ -42,7 +42,10 @@ test("Endfield tap targets: home and footer", () => {
   assert.ok(has(".ef-footer { isolation:isolate; }"), "the footer is drawn as one layer, so positioning its links changes no pixel");
   assert.ok(has('.ef-link::after { content:""; position:absolute; inset:-6px 0; }'), "32px, plus 2 × 6px");
   assert.ok(has('.ef-footer-brand::after { content:""; position:absolute; inset:-14px 0 -5px; }'));
-  assert.ok(has('.ef-footer-links a:not(.blank-text-link)::after { content:""; position:absolute; inset:-12px 0; }'), "half of the 24px between two section links: 21px + 2 × 12px");
+  // Since 2026-11-29 each section link holds 3px of padding above and below for its accent block (margins give it back), so
+  // the extension is 9px: 21px + 2 × 3px + 2 × 9px, the same 45px.
+  assert.ok(css.includes(".ef-footer-sections a { padding-block:3px; margin-block:-3px; }"), "the padding (with the footer links' motion)");
+  assert.ok(has('.ef-footer-links a:not(.blank-text-link)::after { content:""; position:absolute; inset:-9px 0; }'), "half of the 24px between two section links");
   assert.doesNotMatch(block, /\.ef-footer-links a:not\(\.blank-text-link\):(first|last)-child/, "every section link has the same room now");
   // The last row wraps: its extensions lie under the links, inside a stacking context of the row's own, so a link's text always wins.
   assert.ok(has(".ef-footer-bottom,.ef-content .blank-tag-line { position:relative; z-index:0; }"));

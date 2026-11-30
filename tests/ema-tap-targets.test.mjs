@@ -69,8 +69,10 @@ test("Ema tap targets: the spacing that lets the closest controls reach 44px", (
 
 test("Ema phone menu: five icon-only 44px buttons whose words stay readable to screen readers (2026-11-30)", () => {
   const header = css.slice(css.indexOf("@media(max-width:760px) {"), css.indexOf("@media(max-width:480px) {"));
-  assert.ok(header.includes(".ema-nav a {display:grid;place-items:center;width:44px;min-width:0;min-height:44px;padding:0;}"));
+  assert.ok(header.includes(".ema-nav a {display:grid;grid-template-columns:100%;column-gap:0;place-items:center;width:44px;min-width:0;min-height:44px;padding:0;}"));
   assert.ok(header.includes(".ema-nav-label {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}"), "hidden from sight, not display:none");
+  // One column and no column gap: the wide layout's second (label) column pushed every icon 7px left of centre (PR 121).
+  assert.ok(header.includes("grid-template-columns:100%;column-gap:0;"), "the icon sits in the middle of its button");
   assert.ok(css.includes("@media(max-width:339px) { .ema-nav {gap:0;} .ema-nav a {width:40px;} }"), "narrower only below 340px");
   assert.doesNotMatch(css, /\.ema-nav-label \{[^}]*display:\s*none/, "the label is the link's name");
 });

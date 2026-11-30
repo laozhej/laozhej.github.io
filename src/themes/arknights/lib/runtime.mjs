@@ -443,22 +443,27 @@ export function mountArknights(doc, win) {
     win.cancelAnimationFrame(label.frame);
     label.frame = 0;
     label.node.data = label.final;
+    if (label.hold) label.hold.style.removeProperty("width");
   };
-  const decodeLabel = (link) => {
+  // `hold`: the label keeps the width it has at rest while it decodes, so the stand-in letters, wider or narrower than
+  // the real ones, never move what is beside it (the header's sections are centred as a row).
+  const decodeLabel = (link, hold = false) => {
     if (!moving()) return;
     let label = labels.get(link);
     if (!label) {
       const node = [...link.childNodes].find((child) => child.nodeType === 3 && child.data.trim());
       if (!node) return;
-      label = { node, final: node.data, frame: 0 };
+      label = { node, final: node.data, frame: 0, hold: hold ? link : null };
       labels.set(link, label);
     }
     win.cancelAnimationFrame(label.frame);
+    if (label.hold && !label.frame) label.hold.style.width = `${label.hold.getBoundingClientRect().width}px`;
     const started = win.performance.now();
     const step = (now) => {
       const done = Math.min(1, (now - started) / 300);
       label.node.data = done >= 1 ? label.final : decodeFrame(label.final, done, Math.random, glyphs);
       label.frame = done >= 1 ? 0 : win.requestAnimationFrame(step);
+      if (done >= 1 && label.hold) label.hold.style.removeProperty("width");
     };
     label.frame = win.requestAnimationFrame(step);
   };
@@ -480,6 +485,30 @@ export function mountArknights(doc, win) {
     const value = event.target.querySelector?.("[data-site-handle-value]");
     if (value) decodeLabel(value);
   });
+
+  // The header's sections (2026-11-30: the owner saw no answer from the words on Windows and other devices, which mostly
+  // show the light mode, where the word keeps its colour and only the bar answers): pointing at a section other than the
+  // current one, or reaching it with the keyboard, decodes its English word into place the same way, in both colour
+  // modes. A section is named by its text, so while the runtime is mounted it carries that text as an aria-label, as the
+  // footer's section links do.
+  for (const link of doc.querySelectorAll(".ak-nav a")) {
+    const word = link.querySelector(".ak-nav-word");
+    if (!word) continue;
+    if (!link.hasAttribute("aria-label")) {
+      link.setAttribute("aria-label", link.textContent.replace(/\s+/g, " ").trim());
+      cleanups.push(() => link.removeAttribute("aria-label"));
+    }
+    const decodeWord = () => { if (!link.hasAttribute("aria-current")) decodeLabel(word, true); };
+    on(link, "pointerenter", (event) => {
+      if (event.pointerType === "touch" || !fine.matches) return;
+      decodeWord();
+    });
+    on(link, "focus", () => {
+      let keyboard = false;
+      try { keyboard = link.matches(":focus-visible"); } catch {}
+      if (keyboard) decodeWord();
+    });
+  }
   const restoreLabels = () => [...labels.keys()].forEach(restore);
   cleanups.push(restoreLabels);
 

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { comments, commentsEnabled, commentTerm, discussionsUrl } from "../src/core/data/comments.ts";
 import { messages } from "../src/core/i18n/messages.ts";
 import { giscusThemeCss, giscusThemeNames, giscusThemeVersion } from "../src/core/content/giscus-themes.mjs";
-import { GISCUS_SESSION_KEY, SLOW_AFTER_MS, mountComments, takeSession, widgetUrl } from "../src/core/features/comments.mjs";
+import { GISCUS_SESSION_KEY, SLOW_AFTER_MS, discussionPage, hasComments, mountComments, takeSession, widgetUrl } from "../src/core/features/comments.mjs";
 
 // Article comments (owner's choice 2026-11-29: Giscus). One discussion per article shared by every theme and
 // language, giscus's frame built only when the reader nears the end, its theme following each site theme and the
@@ -63,6 +63,7 @@ test("the giscus address carries the shared term, the page language and the them
   assert.equal(params.backLink, "https://neroarataki.com/ja/themes/ema/blog/dev-log-01/");
   assert.equal(params.theme, "https://neroarataki.com/giscus/ema-dark.css?v=1");
   assert.equal(params.inputPosition, "top");
+  assert.equal(params.emitMetadata, "1", "giscus reports the discussion's address for the edit/delete line");
   assert.ok(!("session" in params), "no empty session");
   const signed = new URL(widgetUrl(data, { location: "https://neroarataki.com/blog/x/", session: "abc", theme: "t" }));
   assert.equal(signed.searchParams.get("session"), "abc");
@@ -92,10 +93,12 @@ function fakePage({ hash = "", colorMode = "light", io = true } = {}) {
   const listeners = new Map();
   const status = { textContent: "正在载入评论…", hidden: true };
   const fallback = { hidden: true };
+  const manageLink = { href: "https://github.com/laozhej/laozhej.github.io/discussions?discussions_q=x" };
+  const manage = { hidden: true, querySelector: (selector) => (selector === "a" ? manageLink : null) };
   const box = { append: (node) => frames.push(node) };
   const root = {
     dataset: { repo: "laozhej/laozhej.github.io", repoId: "R_1", category: "Announcements", categoryId: "DIC_1", term: "blog/a", lang: "zh-CN", reactions: "1", inputPosition: "top", themeLight: "L.css", themeDark: "D.css", origin: "https://giscus.app", frameTitle: "评论区", slow: "SLOW", failed: "FAILED" },
-    querySelector: (selector) => ({ "[data-site-comments-frame]": box, "[data-site-comments-status]": status, "[data-site-comments-fallback]": fallback })[selector] ?? null,
+    querySelector: (selector) => ({ "[data-site-comments-frame]": box, "[data-site-comments-status]": status, "[data-site-comments-fallback]": fallback, "[data-site-comments-manage]": manage })[selector] ?? null,
   };
   const html = { dataset: { colorMode } };
   const doc = {
@@ -120,7 +123,7 @@ function fakePage({ hash = "", colorMode = "light", io = true } = {}) {
     IntersectionObserver: io ? class { constructor(fn, options) { this.fn = fn; this.options = options; observers.io.push(this); } observe(el) { this.el = el; } disconnect() { this.off = true; } } : undefined,
     MutationObserver: class { constructor(fn) { this.fn = fn; observers.mo.push(this); } observe(el, options) { this.el = el; this.options = options; } disconnect() { this.off = true; } },
   };
-  return { doc, win, root, status, fallback, frames, listeners, observers, timers, html };
+  return { doc, win, root, status, fallback, manage, manageLink, frames, listeners, observers, timers, html };
 }
 
 test("giscus loads only when the reader nears the comments", () => {
@@ -183,6 +186,41 @@ test("giscus's messages size the frame; other windows are ignored", () => {
   assert.equal(page.fallback.hidden, false, "the GitHub link appears");
   send({ giscus: { resizeHeight: 200 } });
   assert.equal(page.fallback.hidden, false, "giscus redrawing its error box keeps the note");
+});
+
+test("only GitHub pages of this repository's discussions are linked", () => {
+  const repo = "laozhej/laozhej.github.io";
+  assert.equal(discussionPage(repo, { url: "https://github.com/laozhej/laozhej.github.io/discussions/7" }), "https://github.com/laozhej/laozhej.github.io/discussions/7");
+  for (const url of ["https://github.com/someone/else/discussions/7", "http://github.com/laozhej/laozhej.github.io/discussions/7", "https://evil.example/laozhej/laozhej.github.io/discussions/7", "https://github.com/laozhej/laozhej.github.io/issues/7", "https://github.com/laozhej/laozhej.github.io/discussions/7/x", "javascript:alert(1)", "not a url"]) {
+    assert.equal(discussionPage(repo, { url }), "", url);
+  }
+  assert.equal(discussionPage(repo, null), "");
+  assert.equal(hasComments({ totalCommentCount: 0, totalReplyCount: 0 }), false, "a discussion opened by a reaction alone");
+  assert.equal(hasComments({ totalCommentCount: 1, totalReplyCount: 0 }), true);
+});
+
+test("the edit/delete line appears once the discussion has a comment", () => {
+  const page = fakePage({ hash: "#site-comments" });
+  mountComments(page.doc, page.win);
+  const [frame] = page.frames;
+  const send = (data, origin = "https://giscus.app") => page.listeners.get("message")({ origin, source: frame.contentWindow, data });
+  const discussion = { id: "D_1", url: "https://github.com/laozhej/laozhej.github.io/discussions/3", totalCommentCount: 0, totalReplyCount: 0 };
+  send({ giscus: { discussion: { ...discussion, totalCommentCount: 2 } } }, "https://evil.example");
+  assert.equal(page.manage.hidden, true, "other windows are ignored");
+  send({ giscus: { discussion, viewer: null } });
+  assert.equal(page.manage.hidden, true, "reactions only: nothing to edit yet");
+  send({ giscus: { discussion: { ...discussion, totalCommentCount: 1 } } });
+  assert.equal(page.manage.hidden, false);
+  assert.equal(page.manageLink.href, "https://github.com/laozhej/laozhej.github.io/discussions/3");
+  send({ giscus: { discussion: { ...discussion, url: "https://github.com/someone/else/discussions/3", totalCommentCount: 1 } } });
+  assert.equal(page.manage.hidden, true, "a foreign address is never shown");
+  assert.equal(page.manageLink.href, "https://github.com/laozhej/laozhej.github.io/discussions/3");
+  send({ giscus: { discussion: { ...discussion, totalCommentCount: 1 } } });
+  send({ giscus: { discussion } });
+  assert.equal(page.manage.hidden, true, "the last comment deleted: the line goes again");
+  const component = read("src/core/components/ArticleComments.astro");
+  assert.match(component, /data-site-comments-manage hidden>/, "hidden until giscus reports a comment");
+  assert.match(component, /class="site-comments-note site-comments-manage"/, "styled like the note above the frame");
 });
 
 test("a failure reported before giscus's first size keeps the note", () => {

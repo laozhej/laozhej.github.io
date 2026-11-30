@@ -565,6 +565,9 @@ body[data-blank] .expressive-code .header { border-radius: 0; }
 .site-comments .site-comments-status { margin: 12px 0 0; color: var(--blank-muted); font-size: var(--blank-fs-sm, .875rem); line-height: 1.8; }
 .site-comments .site-comments-fallback { margin: 4px 0 0; }
 .site-comments .site-comments-github { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--blank-ink); font-size: var(--blank-fs-sm, .875rem); text-decoration: underline; text-underline-offset: 4px; }
+/* The line under the frame that points to the discussion on GitHub for editing or deleting a comment (2026-11-30). */
+.site-comments .site-comments-manage { margin-top: 12px; }
+.site-comments .site-comments-manage-link { color: var(--blank-ink); text-decoration: underline; text-underline-offset: 4px; }
 html[data-motion-paused="true"] .site-comments .site-comments-iframe { transition: none; }
 @media (prefers-reduced-motion: reduce) { .site-comments .site-comments-iframe { transition: none; } }
 .blank-anime-note { margin-top: 4px; color: var(--blank-ink); font-size: var(--blank-fs-xs, .75rem); line-height: 1.6; }

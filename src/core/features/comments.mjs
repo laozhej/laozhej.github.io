@@ -5,7 +5,8 @@
 // parameters and the same sign-in session (the `giscus` query parameter GitHub's sign-in returns with, kept in
 // localStorage under giscus's key), plus what the site needs around it: one message listener per page that is
 // removed when the router swaps the page, the theme following the site's colour mode, and a plain note with a link
-// to the discussion on GitHub when giscus is slow or fails.
+// to the discussion on GitHub when giscus is slow or fails. Once the article's discussion has a comment, a line under the
+// frame links to it on GitHub, where commenters edit or delete their own comments (giscus's frame has no menu for that).
 export const GISCUS_SESSION_KEY = "giscus-session";
 export const SLOW_AFTER_MS = 12000;
 
@@ -42,7 +43,7 @@ export function widgetUrl(data, { location, session, theme, description }) {
     session,
     theme,
     reactionsEnabled: data.reactions ?? "1",
-    emitMetadata: "0",
+    emitMetadata: "1",
     inputPosition: data.inputPosition ?? "top",
     repo: data.repo,
     repoId: data.repoId,
@@ -57,6 +58,22 @@ export function widgetUrl(data, { location, session, theme, description }) {
   return `${data.origin}/${data.lang}/widget?${new URLSearchParams(params)}`;
 }
 
+// The discussion's page on GitHub, from giscus's metadata message, or "" for anything else.
+export function discussionPage(repo, discussion) {
+  if (!discussion || typeof discussion.url !== "string") return "";
+  try {
+    const url = new URL(discussion.url);
+    const [owner, name, kind, number, ...rest] = url.pathname.split("/").filter(Boolean);
+    if (url.protocol !== "https:" || url.host !== "github.com" || `${owner}/${name}` !== repo || kind !== "discussions" || !/^\d+$/.test(number ?? "") || rest.length) return "";
+    return `https://github.com/${repo}/discussions/${number}`;
+  } catch {
+    return "";
+  }
+}
+
+// A discussion opens with the first reaction as well as the first comment; the line waits for a comment.
+export const hasComments = (discussion) => Number(discussion?.totalCommentCount) + Number(discussion?.totalReplyCount || 0) > 0;
+
 const BAD_SESSION = ["Bad credentials", "Invalid state value", "State has expired"];
 
 export function mountComments(doc, win) {
@@ -66,6 +83,8 @@ export function mountComments(doc, win) {
   const data = root.dataset;
   const status = root.querySelector("[data-site-comments-status]");
   const fallback = root.querySelector("[data-site-comments-fallback]");
+  const manage = root.querySelector("[data-site-comments-manage]");
+  const manageLink = manage?.querySelector("a");
   const loadingText = status?.textContent ?? "";
   let { session, returned } = takeSession(win);
   let frame = null;
@@ -127,6 +146,11 @@ export function mountComments(doc, win) {
         win.clearTimeout(slow);
         if (!failed) say("", false);
       }
+    }
+    if (giscus.discussion && manage && manageLink) {
+      const page = discussionPage(data.repo, giscus.discussion);
+      if (page) manageLink.href = page;
+      manage.hidden = !(page && hasComments(giscus.discussion));
     }
     if (giscus.signOut) {
       try { win.localStorage.removeItem(GISCUS_SESSION_KEY); } catch {}

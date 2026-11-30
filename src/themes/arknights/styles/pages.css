@@ -380,3 +380,4 @@ html[data-theme="arknights"]:not([data-color-mode="dark"]) .ak-viewfinder-shot.i
 .ak-page .ak-comments .site-comments-title::after { content:""; flex:1; height:1px; background:var(--ak-ink); }
 .ak-page .ak-comments .site-comments-note { color:var(--ak-ink-2); }
 .ak-page .ak-comments .site-comments-github { color:var(--ak-ink); font-weight:700; }
+.ak-page .ak-comments .site-comments-manage-link { color:var(--ak-ink); font-weight:700; }

@@ -10,6 +10,9 @@ export const commentsMessages = {
     "comments.failed": "评论区没能加载。可以到 GitHub 上查看和参与讨论。",
     "comments.noscript": "评论区需要 JavaScript。也可以到 GitHub 上查看和参与讨论。",
     "comments.github": "到 GitHub 上查看",
+    "comments.manage.before": "要修改或删除自己的评论，请到 ",
+    "comments.manage.link": "GitHub 上的讨论页",
+    "comments.manage.after": "，点评论右上角的「…」。",
     "comments.newTab": "，在新窗口打开",
   },
   "zh-TW": {
@@ -21,6 +24,9 @@ export const commentsMessages = {
     "comments.failed": "留言區無法載入。可以到 GitHub 上查看和參與討論。",
     "comments.noscript": "留言區需要 JavaScript。也可以到 GitHub 上查看和參與討論。",
     "comments.github": "到 GitHub 上查看",
+    "comments.manage.before": "要修改或刪除自己的留言，請到 ",
+    "comments.manage.link": "GitHub 上的討論頁",
+    "comments.manage.after": "，點留言右上角的「…」。",
     "comments.newTab": "，在新視窗開啟",
   },
   ja: {
@@ -32,6 +38,9 @@ export const commentsMessages = {
     "comments.failed": "コメント欄を読み込めませんでした。GitHub で閲覧・参加できます。",
     "comments.noscript": "コメント欄には JavaScript が必要です。GitHub でも閲覧・参加できます。",
     "comments.github": "GitHub で見る",
+    "comments.manage.before": "自分のコメントは、",
+    "comments.manage.link": "GitHub のディスカッション",
+    "comments.manage.after": "でコメント右上の「…」から編集・削除できます。",
     "comments.newTab": "、新しいタブで開きます",
   },
   en: {
@@ -43,6 +52,9 @@ export const commentsMessages = {
     "comments.failed": "The comments couldn’t load. You can read and join the discussion on GitHub.",
     "comments.noscript": "The comments need JavaScript. You can also read and join the discussion on GitHub.",
     "comments.github": "Open on GitHub",
+    "comments.manage.before": "To edit or delete your comment, open ",
+    "comments.manage.link": "the discussion on GitHub",
+    "comments.manage.after": " and use the “…” menu on the comment.",
     "comments.newTab": ", opens in a new tab",
   },
 } as const;

@@ -2,6 +2,7 @@
 // Article comments (Giscus, owner's choice 2026-11-29), rendered by every theme's article page after its closing lines.
 // The section carries what src/core/features/comments.mjs needs to build giscus's frame once the reader scrolls near
 // it; nothing is fetched from giscus before then. Without JavaScript it offers the discussion on GitHub instead.
+// Once the article's discussion has a comment, a line under the frame points to it on GitHub for editing or deleting.
 // Renders nothing until src/core/data/comments.ts has its category id (the owner's GitHub setup).
 import { Icon } from "astro-icon/components";
 import { comments, commentsEnabled, commentTerm, discussionsUrl } from "@/core/data/comments";
@@ -44,6 +45,7 @@ const github = discussionsUrl(slug);
       <p class="site-comments-note">{t("comments.note")}</p>
     </header>
     <div class="site-comments-frame" data-site-comments-frame></div>
+    <p class="site-comments-note site-comments-manage" data-site-comments-manage hidden>{t("comments.manage.before")}<a class="site-comments-manage-link" href={github} target="_blank" rel="noopener" aria-label={`${t("comments.manage.link")}${t("comments.newTab")}`}>{t("comments.manage.link")}</a>{t("comments.manage.after")}</p>
     <p class="site-comments-status" data-site-comments-status role="status" hidden>{t("comments.loading")}</p>
     <p class="site-comments-fallback" data-site-comments-fallback hidden>
       <a class="site-comments-github" href={github} target="_blank" rel="noopener" aria-label={`${t("comments.github")}${t("comments.newTab")}`}>

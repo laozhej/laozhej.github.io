@@ -266,3 +266,4 @@ html[data-theme="endfield"]:not([data-color-mode="dark"]) .ef-device-figure.is-d
 .ef-page .ef-comments .site-comments-title::after { content:""; flex:1; height:.8rem; background:var(--ef-hatch); border-left:.8rem solid var(--ef-ink); }
 .ef-page .ef-comments .site-comments-note { color:var(--ef-ink-2); }
 .ef-page .ef-comments .site-comments-github { color:var(--ef-ink); font-family:var(--ef-ui); font-weight:600; letter-spacing:.04em; }
+.ef-page .ef-comments .site-comments-manage-link { color:var(--ef-ink); font-weight:600; }

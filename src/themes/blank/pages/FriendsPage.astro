@@ -9,7 +9,7 @@ import { getThemedI18n as getI18n } from "@/core/themes/i18n";
 import { getFriendsPage } from "@/core/content/friends";
 import { displayAddress } from "@/core/content/select-friends.mjs";
 import { keepTails } from "@/core/i18n/wrap.mjs";
-import PageHead from "../components/PageHead.astro";
+import PageHead from "@/core/components/PageHead.astro";
 import FriendAvatar from "@/core/components/FriendAvatar.astro";
 const { layout: BlankLayout } = Astro.props;
 const { locale, t, href, unit } = getI18n(Astro.url.pathname);

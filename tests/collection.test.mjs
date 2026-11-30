@@ -211,7 +211,7 @@ test("between Collection pages the head and sidebar stay still and the shelf mov
 
 test("Blank, Endfield and Arknights share one Collection component with the shared hooks", () => {
   const page = read("src/themes/blank/pages/CollectionPage.astro");
-  const card = read("src/themes/blank/components/WorkCard.astro");
+  const card = read("src/core/components/WorkCard.astro");
   for (const hook of ["data-collection-head", "data-collection-side", "data-collection-shelf", "data-collection-marker", "data-site-collection", "data-site-filter-form", "data-site-entries", "data-site-group", "data-site-group-count", "data-site-query", "data-site-empty", "data-site-count"]) {
     assert.ok(page.includes(hook), hook);
   }
@@ -220,7 +220,7 @@ test("Blank, Endfield and Arknights share one Collection component with the shar
   assert.match(card, /\{keepTails\(entry\.name\)\}<\/span><span class="blank-sr-only">\{t\("collection\.linkSuffix"\)/);
   assert.doesNotMatch(card, /aria-label/, "the name comes from the visible title, word joiners included");
   assert.match(card, /target="_blank" rel="noopener noreferrer"/);
-  const css = read("src/themes/blank/styles/theme.css");
+  const css = read("src/core/styles/base.css");
   assert.match(css, /\.blank-work-link::after \{ content: ""; position: absolute; inset: 0; z-index: 1; \}/, "the whole card opens the work");
   assert.match(css, /\.blank-shelf-group\[hidden\], \.blank-work\[hidden\] \{ display: none; \}/);
   assert.match(css, /\.blank-collection-index a \{[^}]*min-height: 48px;/);

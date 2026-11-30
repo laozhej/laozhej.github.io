@@ -48,6 +48,7 @@ npm run preview
 | 全主题共用的搜索、筛选、排序、阅读进度 | `src/core/features/` |
 | 全主题共用的页面切换过渡与页面脚本生命周期 | `src/core/navigation/` |
 | 全主题共用的深浅色偏好与首屏初始化 | `src/core/preferences/` |
+| 全主题共用的基础样式和页面（正文排版、页头、搜索筛选、收藏卡片、致谢页、404 页） | `src/core/styles/base.css`、`src/core/components/` |
 | 文章 | `src/content/blog/*.md` |
 | 首页结构与开场文案 | `src/themes/blank/pages/HomePage.astro` |
 | 黑白主题、字体、间距、响应式 | `src/themes/blank/styles/theme.css` |

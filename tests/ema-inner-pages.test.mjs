@@ -14,7 +14,7 @@ test("Ema Journal, Article and Friends pages use Ema's own layouts and ArchiveHe
 
   assert.doesNotMatch(blog, /@\/themes\/blank\/pages\/BlogIndexPage/);
   assert.doesNotMatch(article, /@\/themes\/blank\/pages\/ArticlePage/);
-  assert.doesNotMatch(friends, /@\/themes\/blank\/components\/PageHead/);
+  assert.doesNotMatch(friends, /@\/core\/components\/PageHead/);
 
   assert.match(blog, /import ArchiveHeading from "\.\.\/components\/ArchiveHeading\.astro";/);
   assert.match(blog, /<PagePlate slot="art" motif="notebook" \/>/);
@@ -24,8 +24,8 @@ test("Ema Journal, Article and Friends pages use Ema's own layouts and ArchiveHe
   assert.match(friends, /import ArchiveHeading from "\.\.\/components\/ArchiveHeading\.astro";/);
   assert.match(friends, /<ArchiveHeading title="Friends"/);
 
-  assert.match(read("src/themes/ema/pages/CreditsPage.astro"), /@\/themes\/blank\/pages\/CreditsPage/);
-  assert.match(read("src/themes/ema/pages/NotFoundPage.astro"), /@\/themes\/blank\/pages\/NotFoundPage/);
+  assert.match(read("src/themes/ema/pages/CreditsPage.astro"), /@\/core\/components\/CreditsPage/);
+  assert.match(read("src/themes/ema/pages/NotFoundPage.astro"), /@\/core\/components\/NotFoundPage/);
 });
 
 test("Ema Journal and Article pages keep every shared search, filter, sort, RSS and reading hook", () => {
@@ -102,7 +102,7 @@ test("Ema Journal and Article stylesheets stay scoped, prevent filter CLS, keep 
   const layout = read("src/themes/ema/layouts/EmaLayout.astro");
   assert.match(
     layout,
-    /import "@\/themes\/blank\/styles\/theme\.css";[\s\S]*?import "\.\.\/styles\/theme\.css";\nimport "\.\.\/styles\/plate\.css";\nimport "\.\.\/styles\/article\.css";\nimport "\.\.\/styles\/works\.css";\nimport "\.\.\/styles\/journal\.css";\nimport "\.\.\/styles\/article-page\.css";/
+    /import "@\/core\/styles\/base\.css";[\s\S]*?import "\.\.\/styles\/theme\.css";\nimport "\.\.\/styles\/plate\.css";\nimport "\.\.\/styles\/article\.css";\nimport "\.\.\/styles\/works\.css";\nimport "\.\.\/styles\/journal\.css";\nimport "\.\.\/styles\/article-page\.css";/
   );
 });
 

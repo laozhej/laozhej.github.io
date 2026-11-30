@@ -4,7 +4,7 @@ Blank and Ema drew on [Yuimi-chaya’s site](https://yuimi-chaya.github.io/) and
 
 ## Licence
 
-- Code, styles, scripts, tests, configuration and technical docs: MIT, Copyright (c) 2026 Yuimi-chaya, only where Yuimi-chaya holds the rights. Our `LICENSE` and `public/licenses/yuimi-chaya-MIT.txt` already carry the notice. Files that adapt reference code say so in their header: `src/themes/ema/lib/stage.mjs`, `rail.mjs`, `tag-rain.mjs`, `src/themes/ema/styles/stage.css`, `src/themes/blank/pages/HomePage.astro`, `src/themes/blank/styles/journal.css`.
+- Code, styles, scripts, tests, configuration and technical docs: MIT, Copyright (c) 2026 Yuimi-chaya, only where Yuimi-chaya holds the rights. Our `LICENSE` and `public/licenses/yuimi-chaya-MIT.txt` already carry the notice. Files that adapt reference code say so in their header: `src/themes/ema/lib/stage.mjs`, `rail.mjs`, `tag-rain.mjs`, `src/themes/ema/styles/stage.css`, `src/themes/blank/pages/HomePage.astro`, `src/themes/blank/styles/journal.css`, `src/core/styles/base.css` (the shared base split out of Blank's stylesheet on 2026-11-30).
 - Excluded from the MIT grant and never used here: images, illustrations, manga panels, title lettering, stickers and chibis, the Live2D model and its third-party runtime, music, fonts, screenshots. Their articles are CC BY-NC-SA 4.0 and are not used either.
 
 ## Ema / 樱色档案 ← `fuyukawa-kagari`

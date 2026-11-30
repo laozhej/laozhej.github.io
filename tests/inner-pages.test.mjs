@@ -18,8 +18,8 @@ test("every Endfield and Arknights route renders the theme's own inner pages; cr
     for (const route of routes[theme]) {
       const source = read(route);
       for (const page of pages) assert.match(source, new RegExp(`import ${page} from "@/themes/${theme}/pages/${page}\\.astro";`), `${route} ${page}`);
-      assert.match(source, /import CreditsPage from "@\/themes\/blank\/pages\/CreditsPage\.astro";/, route);
-      assert.match(source, /import NotFoundPage from "@\/themes\/blank\/pages\/NotFoundPage\.astro";/, route);
+      assert.match(source, /import CreditsPage from "@\/core\/components\/CreditsPage\.astro";/, route);
+      assert.match(source, /import NotFoundPage from "@\/core\/components\/NotFoundPage\.astro";/, route);
     }
   }
   // Arknights is the default theme: its Simplified Chinese pages live at the root.

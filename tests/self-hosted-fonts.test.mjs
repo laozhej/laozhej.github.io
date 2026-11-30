@@ -108,7 +108,7 @@ test("every font the site serves has its licence file", () => {
   for (const file of ["noto-sans-cjk-OFL.txt", "noto-serif-cjk-OFL.txt", "zhuque-fangsong-OFL.txt", "lxgw-wenkai-OFL.txt", "lxgw-wenkai-tc-OFL.txt", "klee-one-OFL.txt", "jetbrains-mono-OFL.txt", "gloock-OFL.txt", "nunito-OFL.txt"]) {
     assert.match(read(`public/licenses/${file}`), /SIL Open Font License/, file);
   }
-  const credits = read("src/themes/blank/pages/CreditsPage.astro");
+  const credits = read("src/core/components/CreditsPage.astro");
   for (const name of ["Noto Sans SC / TC / JP", "Noto Serif SC / TC / JP", "Zhuque Fangsong", "LXGW WenKai / LXGW WenKai TC / Klee One", "Nunito", "JetBrains Mono"]) assert.ok(credits.includes(name), name);
 });
 
@@ -131,7 +131,7 @@ test("English pages on Blank, Endfield and Arknights set curly quotes in proport
     assert.ok(statSync(path).size > 500 && statSync(path).size < 10_000, `${file} should stay a tiny quotes subset`);
   }
   assert.match(read("public/licenses/noto-latin-OFL.txt"), /SIL Open Font License/);
-  assert.ok(read("src/themes/blank/pages/CreditsPage.astro").includes("/licenses/noto-latin-OFL.txt"));
+  assert.ok(read("src/core/components/CreditsPage.astro").includes("/licenses/noto-latin-OFL.txt"));
   for (const [theme, layout] of [["blank", "BlankLayout"], ["endfield", "EndfieldLayout"], ["arknights", "ArknightsLayout"]]) {
     assert.match(read(`src/themes/${theme}/layouts/${layout}.astro`), /import "@\/core\/fonts\/latin-quotes\.css";/, theme);
     assert.match(read(`src/themes/${theme}/styles/theme.css`), new RegExp(`html\\[data-theme="${theme}"\\]:lang\\(en\\)[\\s\\S]*?"Site Sans Quotes","Site Sans SC","Noto Sans SC Variable"`), theme);

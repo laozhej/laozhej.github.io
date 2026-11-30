@@ -89,7 +89,7 @@ test("sorting the collection leaves the entry list as it was", () => {
 });
 
 test("on narrow screens the journal's sort label is hidden only visually, so the select keeps its name", () => {
-  const css = read("themes/blank/styles/theme.css");
+  const css = read("core/styles/base.css");
   const narrow = css.slice(css.indexOf("@media (max-width: 760px) {"));
   assert.match(narrow, /\.blank-sort label \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); white-space: nowrap; \}/);
   assert.doesNotMatch(css, /\.blank-sort label \{[^}]*display: *none/, "a label with display:none names nothing");
@@ -97,7 +97,7 @@ test("on narrow screens the journal's sort label is hidden only visually, so the
 
 test("pre-paint JS marker prevents filter-bar CLS and collapses extra portraits before lazy fetch", () => {
   assert.match(read("core/preferences/ColorModePreference.astro"), /document\.documentElement\.dataset\.siteJs = "true";/);
-  const blankCss = read("themes/blank/styles/theme.css");
+  const blankCss = read("core/styles/base.css");
   assert.match(blankCss, /html\[data-site-js="true"\] \[data-site-filter-form\]\[hidden\] \{ display: block; \}/);
   assert.match(blankCss, /html\[data-site-js="true"\] \[data-site-disclosure\]:not\(\[data-disclosure-ready\]\) \[data-site-disclosure-item\]:nth-child\(n\+7\) \{ display: none; \}/);
   // The Games page became the Collection (2026-11-28); Ema's collection stylesheet keeps the same rule.
@@ -114,6 +114,6 @@ test("above-the-fold covers are not lazy-loaded and the first promotes LCP prior
   }
   const ema = read("themes/ema/pages/CollectionPage.astro");
   assert.match(ema, /loading=\{lead\(entry\) === undefined \? "lazy" : undefined\} fetchpriority=\{lead\(entry\) === 0 \? "high" : undefined\}/);
-  const card = read("themes/blank/components/WorkCard.astro");
+  const card = read("core/components/WorkCard.astro");
   assert.match(card, /loading=\{lead === undefined \? "lazy" : undefined\} fetchpriority=\{lead === 0 \? "high" : undefined\}/);
 });

@@ -48,6 +48,7 @@ Run `npm run images` and open the local URL to drag in images, compress and name
 | Shared search, filtering, sorting, and reading progress | `src/core/features/` |
 | Shared page transitions and page script lifecycle | `src/core/navigation/` |
 | Shared light/dark preferences and initial rendering | `src/core/preferences/` |
+| Shared base styles and pages (article text, page heads, search and filters, collection cards, Credits, 404) | `src/core/styles/base.css`, `src/core/components/` |
 | Articles | `src/content/blog/*.md` |
 | Blank homepage structure and opening copy | `src/themes/blank/pages/HomePage.astro` |
 | Monochrome theme, fonts, spacing, and responsive styles | `src/themes/blank/styles/theme.css` |

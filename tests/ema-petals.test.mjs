@@ -91,7 +91,7 @@ test("the layout renders the petals, keeps them falling across pages and Sakura.
   assert.doesNotMatch(read("package-lock.json"), /sakura-js/);
   assert.doesNotMatch(read("src/themes/ema/lib/runtime.mjs"), /sakura/i);
   assert.ok(!existsSync(new URL("../public/licenses/sakura-js-MIT.txt", import.meta.url)));
-  assert.doesNotMatch(read("src/themes/blank/pages/CreditsPage.astro"), /sakura/i);
+  assert.doesNotMatch(read("src/core/components/CreditsPage.astro"), /sakura/i);
   assert.doesNotMatch(read("src/core/data/friends.ts"), /sakura/i);
   assert.doesNotMatch(read("src/core/i18n/media-messages.ts") + read("src/core/i18n/friends-messages.ts"), /media\.sakura|special\.sakura/);
 });

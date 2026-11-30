@@ -159,22 +159,22 @@ body[data-ema-home] .ema-wordmark {text-shadow:0 1px 8px var(--blank-paper),0 0 
 @media(max-width:760px) {
   .ema-header {min-height:66px;padding:8px 12px;gap:8px;}
   .ema-wordmark {display:none;}
-  .ema-nav {grid-column:2;gap:2px;}
-  .ema-nav a {display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:44px;padding:4px 10px;}
-  .ema-nav-icon {width:20px;height:21px;}
-  /* Captions under the tab icons stay below the six text sizes, as tab-bar captions do; at 12px the English menu
-     ran under the settings button on 360px phones. */
-  .ema-nav-label {font-size:10px;letter-spacing:.02em;}
+  /* Phones show the five sections as icons only (owner's request, 2026-11-30): each is a 44px round button, the same
+     width in every language. The words stay in the link, hidden from sight, so screen readers and search still name them. */
+  .ema-nav {grid-column:2;gap:4px;}
+  .ema-nav a {display:grid;place-items:center;width:44px;min-width:0;min-height:44px;padding:0;}
+  .ema-nav-icon {width:22px;height:22px;}
+  .ema-nav-icon svg {width:21px;height:21px;}
+  .ema-nav-label {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
 }
 @media(max-width:480px) {
-  .ema-nav a {padding:4px 7px;}
   .ema-header .site-language-menu>summary {gap:5px;padding:0 8px;}
   .ema-content {width:calc(100% - 40px);}
 }
-/* The English menu in Noto Serif is a little wider than it was in the system serif; 1px apart each side keeps
-   it clear of the settings button on 360px phones. */
-@media(max-width:380px) { .ema-nav a {padding:4px 6px;} }
-@media(max-width:359px) { .ema-header {padding:8px 6px;} .ema-nav a {padding:4px 5px;} .ema-nav-label {font-size:9.5px;} }
+@media(max-width:379px) { .ema-nav {gap:2px;} }
+/* Below 340px five 44px buttons no longer stay centred clear of the settings button; they narrow to 40px. */
+@media(max-width:359px) { .ema-header {padding:8px 6px;} }
+@media(max-width:339px) { .ema-nav {gap:0;} .ema-nav a {width:40px;} }
 @media(prefers-reduced-motion:reduce) {html[data-theme="ema"] {scroll-behavior:auto;}}
 
 /* The same paper, ink and rose accents continue beyond the illustrated cover. */
@@ -680,13 +680,7 @@ html[data-theme="ema"] .ema-content .blank-tag-line a::after { content: ""; posi
   html[data-theme="ema"] .ema-content .blank-toc summary { min-height: 44px; }
   html[data-theme="ema"] .ema-content .blank-toc a { min-height: 44px; padding-block: 12.5px; }
 }
-@media (min-width: 340px) and (max-width: 760px) {
-  /* The five sections on phones stack an icon over a short label, 2px apart: with two-character labels they were about
-     34px wide (30px below 360px). Each is now at least 44px wide, its icon and label centred; longer labels (English)
-     were wider already and do not change. Below 340px five 44px sections no longer fit between the window's edges and
-     the settings button while staying centred, so there they keep their size. */
-  html[data-theme="ema"] .ema-nav a { min-width: 44px; align-items: center; }
-}
+/* The five sections on phones: 44px icon buttons since 2026-11-30, set in the header's 760px rules. */
 
 /* Light and dark: the new mode opens in a circle from the button (core/preferences/color-mode-reveal.mjs).
    Only the root is captured, so the header and the page change together. */

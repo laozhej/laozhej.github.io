@@ -8,8 +8,7 @@ import { readFileSync } from "node:fs";
 const css = readFileSync(new URL("../src/themes/ema/styles/theme.css", import.meta.url), "utf8");
 const block = css.slice(css.indexOf("/* ---------- Tap targets"));
 const rules = block.replace(/\/\*[\s\S]*?\*\//g, "");
-const wide = rules.slice(rules.indexOf("@media (min-width: 761px) {"), rules.indexOf("@media (min-width: 340px) and (max-width: 760px) {"));
-const phone = rules.slice(rules.indexOf("@media (min-width: 340px) and (max-width: 760px) {"));
+const wide = rules.slice(rules.indexOf("@media (min-width: 761px) {"));
 const has = (rule) => rules.includes(rule);
 
 test("Ema tap targets: every rule is scoped to Ema, whose stylesheet also reaches Blank and Endfield pages", () => {
@@ -66,7 +65,12 @@ test("Ema tap targets: the spacing that lets the closest controls reach 44px", (
   assert.ok(wide.includes('html[data-theme="ema"] .ema-content .blank-credits-body > a.blank-text-link + a.blank-text-link { margin-top: 8px; }'));
   assert.ok(wide.includes('html[data-theme="ema"] .ema-content .blank-toc summary { min-height: 44px; }'));
   assert.ok(wide.includes('html[data-theme="ema"] .ema-content .blank-toc a { min-height: 44px; padding-block: 12.5px; }'));
-  // Five 44px sections stay centred between the window's edges and the 40px settings button only from about 332px up.
-  assert.ok(phone.includes('html[data-theme="ema"] .ema-nav a { min-width: 44px; align-items: center; }'));
-  assert.doesNotMatch(rules, /\.ema-nav \{ gap/, "the sections keep their 2px gap; they grow instead, so longer labels do not push the nav into the settings button");
+});
+
+test("Ema phone menu: five icon-only 44px buttons whose words stay readable to screen readers (2026-11-30)", () => {
+  const header = css.slice(css.indexOf("@media(max-width:760px) {"), css.indexOf("@media(max-width:480px) {"));
+  assert.ok(header.includes(".ema-nav a {display:grid;place-items:center;width:44px;min-width:0;min-height:44px;padding:0;}"));
+  assert.ok(header.includes(".ema-nav-label {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}"), "hidden from sight, not display:none");
+  assert.ok(css.includes("@media(max-width:339px) { .ema-nav {gap:0;} .ema-nav a {width:40px;} }"), "narrower only below 340px");
+  assert.doesNotMatch(css, /\.ema-nav-label \{[^}]*display:\s*none/, "the label is the link's name");
 });

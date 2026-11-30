@@ -163,13 +163,13 @@ test("reading progress updates [data-site-reading-pct] alongside the progress ba
 });
 
 test("Direction A & B CSS and template contracts hold across themes", () => {
-  const blankTheme = read("src/themes/blank/styles/theme.css");
+  const blankTheme = read("src/core/styles/base.css");
   const blankMotion = read("src/themes/blank/styles/motion.css");
   const emaTheme = read("src/themes/ema/styles/theme.css");
   const animesSrc = read("src/core/data/animes.ts");
   const articleSrc = read("src/themes/blank/pages/ArticlePage.astro");
   const postRowSrc = read("src/themes/blank/components/PostRow.astro");
-  const creditsSrc = read("src/themes/blank/pages/CreditsPage.astro");
+  const creditsSrc = read("src/core/components/CreditsPage.astro");
   const messagesSrc = read("src/core/i18n/messages.ts");
 
   // Ema consolidated surface tokens exist.

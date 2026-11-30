@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("every link, button and disclosure dims while pressed, outside the frozen homepages", () => {
-  const css = read("src/themes/blank/styles/theme.css");
+  const css = read("src/core/styles/base.css");
   assert.ok(css.includes('body[data-blank] :where(a[href], button:not(:disabled), summary, [role="button"]):not(main:has(.ak-hero, .ef-hero) *):active { filter: opacity(var(--site-press)); }'));
   for (const rule of ['html { --site-press: .62; }', 'html[data-theme="ema"] { --site-press: .74; }', 'html:is([data-theme="endfield"], [data-theme="arknights"]) { --site-press: .7; }']) assert.ok(css.includes(rule), rule);
   for (const theme of ["blank", "ema", "endfield", "arknights"]) {

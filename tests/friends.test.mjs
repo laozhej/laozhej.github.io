@@ -43,7 +43,7 @@ test("no friend is invented: the list stays empty until the owner names a site",
 });
 
 test("special links are projects the Credits page already credits, each described in all four languages", () => {
-  const credits = read("src/themes/blank/pages/CreditsPage.astro") + read("src/core/i18n/messages.ts");
+  const credits = read("src/core/components/CreditsPage.astro") + read("src/core/i18n/messages.ts");
   for (const link of specialLinks) {
     assert.ok(credits.includes(link.name.replace(/\.js$/, "")) || credits.includes(link.url), link.name);
     for (const locale of locales) assert.ok(messages[locale][`friends.special.${link.key}`], `${locale}: ${link.key}`);

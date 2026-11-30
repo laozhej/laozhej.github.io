@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
 import ProjectJournalLinks from "@/core/components/ProjectJournalLinks.astro";
 import { Icon } from "astro-icon/components";
-import PageHead from "../components/PageHead.astro";
+import PageHead from "@/core/components/PageHead.astro";
 import { keepTails } from "@/core/i18n/wrap.mjs";
 const { layout: BlankLayout } = Astro.props;
 const { locale, t, unit } = getI18n(Astro.url.pathname);

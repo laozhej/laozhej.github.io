@@ -48,6 +48,7 @@ npm run preview
 | 共通の検索、絞り込み、並べ替え、読書進捗 | `src/core/features/` |
 | 共通のページ遷移とページスクリプトのライフサイクル | `src/core/navigation/` |
 | 共通のライト / ダーク設定と初期表示の処理 | `src/core/preferences/` |
+| 共通の基本スタイルとページ（本文の組版、ページ見出し、検索と絞り込み、コレクションのカード、クレジット、404） | `src/core/styles/base.css`、`src/core/components/` |
 | 記事 | `src/content/blog/*.md` |
 | Blank のホーム構成と冒頭の文章 | `src/themes/blank/pages/HomePage.astro` |
 | モノクロテーマ、フォント、余白、レスポンシブ設定 | `src/themes/blank/styles/theme.css` |

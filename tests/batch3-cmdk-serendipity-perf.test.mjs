@@ -162,7 +162,7 @@ test("Item 5c: production routes bypass PageLayout for per-theme CSS split and e
 });
 
 test("Item 5b: content-visibility: auto is scoped below the fold with contain-intrinsic-size, and collection VT caps large shelves", () => {
-  const blankCss = read("src/themes/blank/styles/theme.css");
+  const blankCss = read("src/core/styles/base.css");
   const emaColCss = read("src/themes/ema/styles/collection.css");
   assert.match(blankCss, /\.blank-work-grid\.is-tall:not\(\.is-preview\) > li:nth-child\(n \+ 13\) \{[^}]*content-visibility: auto;[^}]*contain-intrinsic-size: auto none auto 360px;/);
   assert.match(emaColCss, /\.collection-posters:not\(\.is-preview\)>li:nth-child\(n\+11\) \{[^}]*content-visibility:auto;[^}]*contain-intrinsic-size:auto none auto 390px;/);
@@ -215,7 +215,7 @@ test("Item 1: search-index.json stays out of sitemap and CommandPalette follows 
   assert.match(tpl, /<dialog class="site-cmdk" id="site-cmdk" closedby="any" aria-labelledby="site-cmdk-title"/);
   assert.doesNotMatch(tpl, /role="dialog"|aria-modal/);
 
-  const css = read("src/themes/blank/styles/theme.css");
+  const css = read("src/core/styles/base.css");
   assert.match(css, /dialog\.site-cmdk:modal \{\s*overscroll-behavior: contain;/);
   assert.match(css, /dialog\.site-cmdk::backdrop \{[^}]*overflow: hidden;\s*overscroll-behavior: contain;/);
   assert.doesNotMatch(css, /dialog\.site-cmdk\s*\{[^}]*\bdisplay:/);
@@ -440,7 +440,7 @@ test("Item 3: Git heatmap builds accurate 52-week static grid, handles empty rep
 });
 
 test("Item 4: long code blocks auto-collapse with 44px toggle while short blocks stay open and line numbers stay CSS-only", () => {
-  const css = read("src/themes/blank/styles/theme.css");
+  const css = read("src/core/styles/base.css");
   assert.match(css, /\.blank-prose pre\.astro-code > code \{[^}]*counter-reset: site-code-line;/);
   assert.match(css, /\.blank-prose pre\.astro-code \.line::before \{[^}]*user-select: none;/);
   assert.match(css, /\.site-code-fold \{[^}]*min-height: 44px;/);

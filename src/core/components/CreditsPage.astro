@@ -2,24 +2,24 @@
 import { Icon } from "astro-icon/components";
 import { site } from "@/lib/site";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
-import PageHead from "../components/PageHead.astro";
+import PageHead from "./PageHead.astro";
 import CommitHeatmap from "@/core/components/CommitHeatmap.astro";
-const { layout: BlankLayout } = Astro.props;
-import themeLicense from "../../../../public/licenses/yuimi-chaya-MIT.txt?raw";
-import iconLicense from "../../../../public/licenses/tabler-icons-MIT.txt?raw";
-import fontLicense from "../../../../public/licenses/gloock-OFL.txt?raw";
-import sairaLicense from "../../../../public/licenses/saira-OFL.txt?raw";
-import oswaldLicense from "../../../../public/licenses/oswald-OFL.txt?raw";
-import jetbrainsLicense from "../../../../public/licenses/jetbrains-mono-OFL.txt?raw";
-import notoSerifLicense from "../../../../public/licenses/noto-serif-cjk-OFL.txt?raw";
-import zhuqueLicense from "../../../../public/licenses/zhuque-fangsong-OFL.txt?raw";
-import notoSansLicense from "../../../../public/licenses/noto-sans-cjk-OFL.txt?raw";
-import wenkaiLicense from "../../../../public/licenses/lxgw-wenkai-OFL.txt?raw";
-import kleeLicense from "../../../../public/licenses/klee-one-OFL.txt?raw";
-import nunitoLicense from "../../../../public/licenses/nunito-OFL.txt?raw";
+const { layout: Layout } = Astro.props;
+import themeLicense from "../../../public/licenses/yuimi-chaya-MIT.txt?raw";
+import iconLicense from "../../../public/licenses/tabler-icons-MIT.txt?raw";
+import fontLicense from "../../../public/licenses/gloock-OFL.txt?raw";
+import sairaLicense from "../../../public/licenses/saira-OFL.txt?raw";
+import oswaldLicense from "../../../public/licenses/oswald-OFL.txt?raw";
+import jetbrainsLicense from "../../../public/licenses/jetbrains-mono-OFL.txt?raw";
+import notoSerifLicense from "../../../public/licenses/noto-serif-cjk-OFL.txt?raw";
+import zhuqueLicense from "../../../public/licenses/zhuque-fangsong-OFL.txt?raw";
+import notoSansLicense from "../../../public/licenses/noto-sans-cjk-OFL.txt?raw";
+import wenkaiLicense from "../../../public/licenses/lxgw-wenkai-OFL.txt?raw";
+import kleeLicense from "../../../public/licenses/klee-one-OFL.txt?raw";
+import nunitoLicense from "../../../public/licenses/nunito-OFL.txt?raw";
 const { locale, t, href } = getI18n(Astro.url.pathname);
 ---
-<BlankLayout title={`${t("credits.title")} | ${site.name}`} description={t("credits.description")}>
+<Layout title={`${t("credits.title")} | ${site.name}`} description={t("credits.description")}>
   <PageHead index="05" title="Credits" label={t("credits.title")} description={t("credits.intro")} />
   <section class="blank-section blank-about-section blank-credits-section">
     <div><p class="blank-kicker">01 / THEME</p><h2>{t("credits.themeHeading")}</h2></div>
@@ -188,4 +188,4 @@ const { locale, t, href } = getI18n(Astro.url.pathname);
       </ol>
     </div>
   </section>
-</BlankLayout>
+</Layout>

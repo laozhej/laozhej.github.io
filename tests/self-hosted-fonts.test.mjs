@@ -53,24 +53,55 @@ test("every layout loads the cut-down faces and links its own languages' fonts",
 
 test("Ema declares its locale's fallback stylesheets without waiting for load or JavaScript", () => {
   const layout = read("src/themes/ema/layouts/EmaLayout.astro");
-  assert.ok(layout.includes('getFontSources(["ema-text", "noto-serif"], locale)'));
+  assert.ok(layout.includes('getFontSources(["ema-text", "ema-serif", "noto-serif"], locale)'));
   const head = layout.slice(layout.indexOf("<head>"), layout.indexOf("</head>"));
   const afterMain = layout.slice(layout.indexOf("</main>"), layout.indexOf("</body>"));
   assert.match(head, /preloadFonts\.map\(\(name\) => <link rel="preload"/);
   assert.match(afterMain, /fonts\.pieces\.map\(\(href\) => <link rel="stylesheet" href=\{href\}/);
 });
 
-test("Ema sets its headings and navigation in self-hosted Zhuque Fangsong with Noto Serif fallback", () => {
+// 2026-11-30: titles added after the cut showed a few characters in Noto Serif (单、拟、牧 in the CLOUDHERD
+// post). Like the other faces, Zhuque Fangsong now has the whole face as unicode-range pieces behind the
+// cut-down file; Noto Serif is left only for the few characters Zhuque Fangsong lacks.
+test("Ema sets its headings and navigation in self-hosted Zhuque Fangsong, backed by the same face's pieces", () => {
   const path = new URL("../public/fonts/site/zhuque-fangsong.woff2", import.meta.url);
   assert.ok(existsSync(path), "zhuque-fangsong.woff2 exists");
   assert.ok(statSync(path).size > 50_000, "zhuque-fangsong.woff2 looks empty");
   const css = read("src/themes/ema/styles/theme.css");
   assert.match(css, /font-family:\s*"Site Zhuque"[\s\S]*?url\("\/fonts\/site\/zhuque-fangsong\.woff2"\)/);
-  assert.ok(css.includes('"Site Zhuque","Site Serif SC","Noto Serif SC Variable",serif'));
-  assert.ok(css.includes('"Site Zhuque","Site Serif TC","Noto Serif TC Variable",serif'));
-  assert.ok(css.includes('"Site Zhuque","Site Serif JP","Noto Serif JP Variable",serif'));
+  for (const lang of ["SC", "TC", "JP"]) assert.ok(css.includes(`"Site Zhuque","Zhuque Fangsong","Site Serif ${lang}","Noto Serif ${lang} Variable",serif`), lang);
   const layout = read("src/themes/ema/layouts/EmaLayout.astro");
-  assert.match(layout, /preloadFonts\s*=\s*\[\.\.\.fonts\.preload\.filter\(\(name\) => !name\.startsWith\("noto-serif-"\)\), "zhuque-fangsong"\]/);
+  assert.ok(layout.includes('preloadFonts = fonts.preload.filter((name) => !name.startsWith("noto-serif-"))'));
+  const sources = read("src/core/fonts/sources.ts");
+  assert.match(sources, /import zhuque from "\.\/zhuque\/zhuque-fangsong\.css\?url";/);
+  for (const locale of ["zh-CN", "zh-TW", "ja"]) assert.ok(sources.includes(`${locale.includes("-") ? `"${locale}"` : locale}: { preload: ["zhuque-fangsong"], pieces: [zhuque] }`), locale);
+});
+
+test("Zhuque Fangsong's pieces cover the whole face, each character in one piece", () => {
+  const dir = "src/core/fonts/zhuque";
+  const css = read(`${dir}/zhuque-fangsong.css`);
+  const faces = [...css.matchAll(/@font-face \{([^}]+)\}/g)].map((m) => m[1]);
+  assert.ok(faces.length >= 50, `${faces.length} pieces`);
+  const files = new Set();
+  const covered = new Set();
+  for (const face of faces) {
+    assert.match(face, /font-family: "Zhuque Fangsong";/);
+    assert.match(face, /font-display: swap;/);
+    const file = face.match(/url\(\.\/(zhuque-fangsong-\d+\.woff2)\)/)[1];
+    assert.ok(!files.has(file), `${file} listed twice`);
+    files.add(file);
+    assert.ok(statSync(new URL(`../${dir}/${file}`, import.meta.url)).size > 1_000, `${file} looks empty`);
+    for (const part of face.match(/unicode-range: ([^;]+);/)[1].split(",")) {
+      const [a, b = a] = part.trim().slice(2).split("-").map((hex) => parseInt(hex, 16));
+      for (let cp = a; cp <= b; cp++) {
+        assert.ok(!covered.has(cp), `U+${cp.toString(16)} is in two pieces`);
+        covered.add(cp);
+      }
+    }
+  }
+  // Zhuque Fangsong v0.212 maps 12,882 code points; the pieces list exactly those.
+  assert.equal(covered.size, 12_882);
+  for (const c of "单拟牧單擬七乾周雨雲") assert.ok(covered.has(c.codePointAt(0)), c);
 });
 
 test("every font the site serves has its licence file", () => {

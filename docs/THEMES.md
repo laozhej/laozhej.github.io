@@ -90,22 +90,24 @@ Ema 是例外：窗口宽度不足 1260px 时，页面两侧放不下浮动按�
 | 主题 | 正文与界面 | 标题与衬线 | 标签与编号 | 拉丁字母展示字 |
 | --- | --- | --- | --- | --- |
 | Blank | Noto Sans SC / TC / JP（思源黑体） | Noto Serif SC / TC / JP（思源宋体） | JetBrains Mono | 同正文 |
-| Ema | 霞鹜文楷（简中）、霞鹜文楷 TC（繁中）、Klee One（日文）、Nunito（英文，2026-11-28 起） | 朱雀仿宋（Zhuque Fangsong，2026-11-29 起），Noto Serif SC / TC / JP 兜底 | JetBrains Mono，中日文接正文字体 | Gloock |
+| Ema | 霞鹜文楷（简中）、霞鹜文楷 TC（繁中）、Klee One（日文）、Nunito（英文，2026-11-28 起） | 朱雀仿宋（Zhuque Fangsong，2026-11-29 起），朱雀仿宋没有的少数字符由 Noto Serif SC / TC / JP 兜底 | JetBrains Mono，中日文接正文字体 | Gloock |
 | 终末地 | Noto Sans SC / TC / JP | 同正文 | JetBrains Mono | Saira |
 | 明日方舟 | Noto Sans SC / TC / JP | 同正文 | JetBrains Mono | Oswald |
 
 - 每种语言用自己的字形：简中和英文用 SC，繁中用 TC（Ema 用台湾字形的霞鹜文楷 TC），日文用 JP（Ema 用日本 Fontworks 的 Klee One，霞鹜文楷就是由它衍生的）。
 - Ema 的英文页面（2026-11-28，站主从四款对照里选了 Nunito）：`html[data-theme="ema"]:lang(en)` 把正文字体栈换成 `"Nunito Variable","Site Kai SC","LXGW WenKai"`。Nunito 只有拉丁字母等西文字符，页面里的中文名字和术语照旧落到霞鹜文楷。Nunito 来自 Fontsource（`@fontsource-variable/nunito/wght.css`，和 Gloock 一样打进主题 CSS，五条 `@font-face` 约 1.5KB，没用到就不下载），不另做截字文件；`EmaLayout.astro` 只在英文页面预加载拉丁字母文件（约 39KB），有 ō、š 这类带变音符号字母的页面（英文首页、关于页）再取约 36KB 的扩展分片。没有加载斜体：Ema 英文正文里没有斜体文字。
 - Ema 的艺术衬线标题与导航（2026-11-29，站主从对照板选定 B 方案并要求推广到全站 Ema 标题）：`src/themes/ema/styles/theme.css` 声明 `"Site Zhuque"`（`public/fonts/site/zhuque-fangsong.woff2`，取自 `TrionesType/zhuque` v0.212 朱雀仿宋，SIL OFL 1.1），在 `html[data-theme="ema"]` 及 `:lang(zh-TW)`、`:lang(ja)` 的 `--blank-serif` 栈首插入 `"Site Zhuque"`，保留对应语言的 `"Site Serif SC/TC/JP","Noto Serif SC/TC/JP Variable",serif` 作为缺字兜底（不回退到系统字体）。`EmaLayout.astro` 改为预加载 `zhuque-fangsong.woff2`（不再预加载无用的 `noto-serif-*.woff2`），同时保留页尾的 Noto Serif 分片样式表。Blank、终末地、明日方舟不受影响。
+- 朱雀仿宋的第二层（2026-11-30）：截字文件只含截取时页面上的字，之后新加的文章标题会缺字。原来缺的字直接落到 Noto Serif，同一行标题里混进另一款宋体（站主在 CLOUDHERD 一文的标题里发现「单」「拟」「牧」，繁中和文中小标题也有）。现在朱雀仿宋和其他字体一样有两层：第一层仍是预加载的 `public/fonts/site/zhuque-fangsong.woff2`，第二层是整款字体按 unicode-range 切成的 100 个分片（`src/core/fonts/zhuque/`，共 12,882 个字符、约 5.2MB，样式表约 94KB、gzip 后约 31KB，和 Fontsource 的分片样式表相当），字体名 `"Zhuque Fangsong"`，排在字体栈的 `"Site Zhuque"` 之后、Noto Serif 之前。`sources.ts` 把它登记为 `ema-serif`，`EmaLayout.astro` 和其他分片样式表一起链接在页面内容之后。分片按 Noto Serif SC 在 Fontsource 里的切法（Google 按字频切）分组，SC 切法不含的字再按 TC、JP 的切法分组，剩下的按码位顺序分组，太小的组并到相邻组，所以新加的常用字多半落在少数几个分片里。朱雀仿宋本身没有的字仍落到 Noto Serif：目前页面上用到的有日文的「々」、片名里的「☆」、全角字母「ＣＬＡＮＮＡＤ」、语言和主题菜单里的「✓」。
+- 两层朱雀仿宋都由 `scripts/zhuque-fangsong.py` 从发布页的 `ZhuqueFangsong-v0.212.zip`（其中 `ZhuqueFangsong-Regular.ttf`，脚本核对 sha256）生成，需要带 Brotli 的 fontTools：`uvx --from 'fonttools[woff]' python -I scripts/zhuque-fangsong.py pieces <ttf>` 重做分片，`… subset <ttf> <字符文件>` 给第一层补字（保留文件原有的字，只加新字）。同样的输入生成同样的文件。字符文件是在构建好的樱色档案页面上，字体栈以 `"Site Zhuque"` 开头的元素（含隐藏元素、`::before`/`::after`、输入框提示）显示的所有字。2026-11-30 用 Chrome 158 扫了全部 80 个樱色档案页面，补进 67 个字，其中包括空格：原文件没有空格，标题里的空格一直借用 Noto Serif 的（字宽 0.259em，朱雀仿宋是 0.200em），所以这次之后朱雀仿宋标题里的词距略窄。
 - 加载分两层。第一层是 `src/core/fonts/subsets.css` 声明的“Site …”字体：`public/fonts/site/` 里的 12 个文件，每个只含全站用这款字体显示的字（约 300–950 个，另加 ASCII、常用标点和日期用字），每个 180–430KB，同一种语言的所有页面共用，访客只下载一次。各布局在 `<head>` 里预加载本页主题和语言用到的字体，文件清单在 `src/core/fonts/sources.ts`。第二层使用同款字体的 Fontsource 分片。樱色档案把当前语言的分片样式表直接链接在页面内容之后，让首屏先用预加载的字体绘制。遇到缺字或主字体请求失败时，浏览器可以立即匹配备用字形，即使禁用 JavaScript 也能生效。其余主题在页面加载完、浏览器空闲时请求这些样式表。
 - 樱色档案栏目大标题和计数使用的常规西文字形随主题 CSS 一起到达。`src/themes/ema/fonts/noto-serif-ascii-400.woff2` 取自已有的 `public/fonts/site/noto-serif-sc.woff2`，用 FontTools 保留 U+0020–007E 并将 `wght` 固定为 400。这些字符在本站 SC、TC、JP 三份宋体中的轮廓和字宽相同。
 - 实测（Chrome 158，本地服务器，冷缓存）：Blank 简中页面的字体共约 455KB，Ema 简中约 700KB，繁中约 950KB，日文约 1.1MB（Klee One 字形较复杂）；终末地、明日方舟约 400KB。不截字、只用分片版时，同样的页面要 0.9–3.3MB。
 - 全站逐页检查（Chrome 158）时，关于页和致谢页（Blank、终末地、明日方舟，各语言）还会多下载一两个分片（约 50–100KB）。在页面文字、属性和伪元素里都没找到截取文件缺的字，原因还没查清；字体显示不受影响。
 - 2026-11-28 重做三套关于页后，终末地和明日方舟的关于页多显示了角色名、作品名和动画名，补截了 `noto-sans-sc/tc/jp` 和 `noto-serif-jp` 四个文件（每个文件原有的字全部保留，只加新字，各大 0–10KB）。补截后这三页不再比改前多取中文分片；英文名里的 ō 仍会让 Saira 或 JetBrains Mono 取一个很小的拉丁扩展分片。
 - 字体样式表不放进打包的主题 CSS：共用的页面布局会把四套主题的样式都带到每一页，所有分片的 `@font-face` 加起来有 1.5MB。
-- 内容有较多新字时，重新截取第一层可以省下分片的下载：在构建好的页面上统计每款字体显示的字（包括 data 属性和 `::before`、`::after` 里的提示文字），再用 `subset-font` 从原始字体截取。原始字体来自 google/fonts 和 lxgw 的发布页，脚本在工作区 `outputs/self-hosted-fonts/`（`collect-all-slow.mjs`、`subset-all.mjs`），还没放进仓库。不重新截取也不会显示错字体，只是多下载几个分片。
+- 内容有较多新字时，重新截取第一层可以省下分片的下载：在构建好的页面上统计每款字体显示的字（包括 data 属性和 `::before`、`::after` 里的提示文字），再用 `subset-font` 从原始字体截取。原始字体来自 google/fonts 和 lxgw 的发布页，脚本在工作区 `outputs/self-hosted-fonts/`（`collect-all-slow.mjs`、`subset-all.mjs`），还没放进仓库。不重新截取也不会显示错字体，只是多下载几个分片。朱雀仿宋的截取方法见上面两条。
 - 等宽字体统一用 JetBrains Mono（明日方舟原本就自托管），中日文接本主题的正文字体。霞鹜文楷 Mono 的字母和汉字分在同一批分片里，单独取字母做不到，繁中页还会显示大陆字形，所以没有用。
-- 许可都是 SIL OFL 1.1，文件在 `public/licenses/`，致谢页四种语言都有条目。`tests/self-hosted-fonts.test.mjs` 守着这些约定：字体栈里没有系统字体名，每个“Site …”字体都有文件，后面都接着同一款字体的分片版，每个布局都加载这两层，每款字体都有许可文件。
+- 许可都是 SIL OFL 1.1，文件在 `public/licenses/`，致谢页四种语言都有条目。`tests/self-hosted-fonts.test.mjs` 守着这些约定：字体栈里没有系统字体名，每个“Site …”字体都有文件，后面都接着同一款字体的分片版，每个布局都加载这两层，每款字体都有许可文件；朱雀仿宋的分片正好覆盖整款字体的 12,882 个字符，每个字符只在一个分片里。
 
 ### 六档字号（Blank 和 Ema）
 

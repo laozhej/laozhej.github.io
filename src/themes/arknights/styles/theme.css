@@ -705,10 +705,13 @@ html[data-theme="arknights"][data-shelf-swap]::view-transition-group(ak-shelf-sc
 @media(hover:hover) and (pointer:fine) { .ak-log a:hover::after { opacity:1; translate:0 -50%; } }
 
 /* The header: in the dark, the section pointed at lights in the signal like the current one, as on the reference. On
-   paper the signal is only ever a fill, so there the bar alone answers. */
+   paper the signal itself is too faint to read (1.55:1), so there (2026-11-30, the owner asked for a colour change in
+   the light mode too) a section other than the current one turns a deep signal: the signal mixed 45% into the ink,
+   #156879, 5.31:1 on the paper. The current section stays in ink, marked by its bar. */
 .ak-nav-word,.ak-nav-label { transition:color .3s ease; }
 @media(hover:hover) and (pointer:fine) {
   html[data-theme="arknights"][data-color-mode="dark"] .ak-nav a:hover :is(.ak-nav-word,.ak-nav-label) { color:var(--ak-signal); }
+  html[data-theme="arknights"]:not([data-color-mode="dark"]) .ak-nav a:not([aria-current="page"]):hover :is(.ak-nav-word,.ak-nav-label) { color:color-mix(in srgb,var(--ak-signal) 45%,var(--ak-ink)); }
 }
 
 /* The links in the footer (2026-11-29, the owner asked for motion on the contact links, then on the section links beside

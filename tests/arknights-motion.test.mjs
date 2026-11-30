@@ -163,9 +163,20 @@ test("the page change is a scan across the window drawn by the runtime, only bet
   assert.match(runtime, /fallback = win\.setTimeout\(end, 2000\);/);
 });
 
-test("in the dark the section pointed at lights in the signal; on paper only the bar answers", () => {
+test("in the dark the section pointed at lights in the signal; on paper it turns a deep signal that can be read", () => {
   assert.match(css, /@media\(hover:hover\) and \(pointer:fine\) \{\s*html\[data-theme="arknights"\]\[data-color-mode="dark"\] \.ak-nav a:hover :is\(\.ak-nav-word,\.ak-nav-label\) \{ color:var\(--ak-signal\); \}/);
-  assert.doesNotMatch(css.replace(/html\[data-theme="arknights"\]\[data-color-mode="dark"\] \.ak-nav a:hover[^}]*\}/, ""), /\.ak-nav a:hover[^{]*\{[^}]*color:var\(--ak-signal\)/);
+  // 2026-11-30 (owner): the light mode changes colour too, never to the bare signal (1.55:1 on the paper).
+  assert.match(css, /html\[data-theme="arknights"\]:not\(\[data-color-mode="dark"\]\) \.ak-nav a:not\(\[aria-current="page"\]\):hover :is\(\.ak-nav-word,\.ak-nav-label\) \{ color:color-mix\(in srgb,var\(--ak-signal\) 45%,var\(--ak-ink\)\); \}/);
+  assert.doesNotMatch(css.replace(/html\[data-theme="arknights"\]\[data-color-mode="dark"\] \.ak-nav a:hover[^}]*\}/, ""), /\.ak-nav a[^{]*:hover[^{]*\{[^}]*color:var\(--ak-signal\)/);
+  // The deep signal on the light paper stays above WCAG AA for normal text.
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const lum = (rgb) => 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+  const light = css.slice(css.indexOf('html[data-theme="arknights"] {'));
+  const token = (name) => hex(light.match(new RegExp(`--ak-${name}:(#[0-9a-f]{6})`))[1]);
+  const deep = token("signal").map((v, i) => Math.round(v * 0.45 + token("ink")[i] * 0.55));
+  const [a, b] = [lum(deep), lum(token("field"))].sort((x, y) => y - x);
+  assert.ok((a + 0.05) / (b + 0.05) >= 4.5, `deep signal contrast ${((a + 0.05) / (b + 0.05)).toFixed(2)}`);
 });
 
 test("a footer contact label is decoded in its own script and ends as the real label", () => {

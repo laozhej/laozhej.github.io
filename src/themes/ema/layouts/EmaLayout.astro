@@ -33,8 +33,9 @@ import { pageTransition } from "@/core/navigation/animations.mjs";
 import { TRACKS } from "../lib/radio.mjs";
 import { emaPetals, petalStyle } from "../lib/petals.mjs";
 const { locale, t } = getI18n(Astro.url.pathname);
-const fonts = getFontSources(["ema-text", "noto-serif"], locale);
-const preloadFonts = [...fonts.preload.filter((name) => !name.startsWith("noto-serif-")), "zhuque-fangsong"];
+const fonts = getFontSources(["ema-text", "ema-serif", "noto-serif"], locale);
+// Noto Serif only stands in for the few characters Zhuque Fangsong lacks, so its cut-down file is not preloaded.
+const preloadFonts = fonts.preload.filter((name) => !name.startsWith("noto-serif-"));
 const trackNames = TRACKS.map(({ id }) => t(`ema.radio.${id}`));
 const href = (path: string) => getThemePath("ema", path, locale);
 const path = stripTheme(Astro.url.pathname);

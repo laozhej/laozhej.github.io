@@ -13,6 +13,7 @@ import wenkaiTc from "@fontsource/lxgw-wenkai-tc/400.css?url";
 import wenkaiTcBold from "@fontsource/lxgw-wenkai-tc/700.css?url";
 import kleeOne from "@fontsource/klee-one/400.css?url";
 import kleeOneBold from "@fontsource/klee-one/600.css?url";
+import zhuque from "./zhuque/zhuque-fangsong.css?url";
 
 const FONTS = {
   "noto-sans": {
@@ -30,6 +31,13 @@ const FONTS = {
     "zh-CN": { preload: ["lxgw-wenkai-regular"], pieces: [wenkai, wenkaiBold] },
     "zh-TW": { preload: ["lxgw-wenkai-tc-regular"], pieces: [wenkaiTc, wenkaiTcBold] },
     ja: { preload: ["klee-one-regular"], pieces: [kleeOne, kleeOneBold] },
+  },
+  // Ema's titles and navigation: Zhuque Fangsong, one face for every language. Its pieces are cut from the
+  // release by scripts/zhuque-fangsong.py, as Fontsource does for the others.
+  "ema-serif": {
+    "zh-CN": { preload: ["zhuque-fangsong"], pieces: [zhuque] },
+    "zh-TW": { preload: ["zhuque-fangsong"], pieces: [zhuque] },
+    ja: { preload: ["zhuque-fangsong"], pieces: [zhuque] },
   },
 };
 export type FontFamily = keyof typeof FONTS;

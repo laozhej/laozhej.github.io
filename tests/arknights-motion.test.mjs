@@ -207,3 +207,24 @@ test("the footer links light in the signal and decode on pointing or keyboard fo
   assert.match(runtime, /label\.node\.data = done >= 1 \? label\.final : decodeFrame\(label\.final, done, Math\.random, glyphs\);/);
   assert.match(read("src/core/components/SocialLinks.astro"), /aria-label=\{name\}/);
 });
+
+test("a header section other than the current one decodes its word on pointing or keyboard focus, in both colour modes", () => {
+  // 2026-11-30: on Windows and other devices (mostly in the light mode) the header's words did not answer the pointer;
+  // only the dark mode lights them. The decode does not depend on the colour mode.
+  const header = runtime.slice(runtime.indexOf('doc.querySelectorAll(".ak-nav a")'), runtime.indexOf("const restoreLabels"));
+  assert.ok(header.length > 0, "the header's sections are wired");
+  assert.doesNotMatch(header, /colorMode|color-mode/, "the decode is the same in both colour modes");
+  assert.match(header, /const word = link\.querySelector\("\.ak-nav-word"\);/);
+  assert.match(header, /if \(!link\.hasAttribute\("aria-current"\)\) decodeLabel\(word, true\);/, "the current section stays still");
+  assert.match(header, /if \(event\.pointerType === "touch" \|\| !fine\.matches\) return;/, "not for a finger");
+  assert.match(header, /keyboard = link\.matches\(":focus-visible"\)/);
+  // Named by its text while mounted, so nothing is announced mid-decode; the name goes when the runtime does.
+  assert.match(header, /link\.setAttribute\("aria-label", link\.textContent\.replace\(\/\\s\+\/g, " "\)\.trim\(\)\);\s*cleanups\.push\(\(\) => link\.removeAttribute\("aria-label"\)\);/);
+  assert.match(layout, /<span class="ak-nav-word"[^>]*>\{item\.word\}<\/span>/);
+  // The word keeps its resting width while it decodes (the row is centred), and gets it back when done or restored.
+  assert.match(runtime, /if \(label\.hold && !label\.frame\) label\.hold\.style\.width = `\$\{label\.hold\.getBoundingClientRect\(\)\.width\}px`;/);
+  assert.match(runtime, /if \(done >= 1 && label\.hold\) label\.hold\.style\.removeProperty\("width"\);/);
+  assert.match(runtime, /label\.node\.data = label\.final;\s*if \(label\.hold\) label\.hold\.style\.removeProperty\("width"\);/);
+  // Motion paused or reduced: decodeLabel returns before touching anything.
+  assert.match(runtime, /const decodeLabel = \(link, hold = false\) => \{\s*if \(!moving\(\)\) return;/);
+});

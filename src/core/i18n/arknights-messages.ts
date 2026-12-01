@@ -26,7 +26,7 @@ export const arknightsMessages = {
   ja: {
     "arknights.description": "アーカイブ端末風の個人サイト。記事、制作、好きなゲームを区画ごとに番号を振って記録しています。",
     "arknights.latest": "最新の記事",
-    "arknights.index": "索引",
+    "arknights.index": "一覧",
     "arknights.games": "本の好きなゲーム",
     "arknights.gamesOne": "本の好きなゲーム",
     "credits.oswaldText": "アークナイツテーマの英字のセクション名、見出し、大きな番号には、Vernon Adams がデザインした可変フォント Oswald を使用しています。Fontsource 経由でサイト内から配信し、必要なラテン文字のサブセットだけを読み込みます。ライセンスは SIL Open Font License 1.1 です。日本語と中国語は Noto Sans で表示します。",

@@ -529,6 +529,8 @@ a.ak-panel:focus-visible { outline-offset:4px; }
   .ak-actions { gap:4px; }
   .ak-header .site-language-menu>summary>:is(span:not(:first-child),svg:last-child) { display:none; }
   .ak-header .site-language-menu>summary::after { inset:-3px -4px; }
+  .ak-nav { display:flex; flex-wrap:wrap; flex-wrap:balance; }
+  .ak-nav a { flex:1 0 auto; min-inline-size:44px; padding:6px 6px; }
   .ak-nav-word { font-size:12.5px; letter-spacing:.01em; }
   .ak-nav-label { font-size:10.5px; }
   .ak-panels { grid-template-columns:1fr; gap:8px; }

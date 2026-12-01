@@ -245,7 +245,7 @@ export const movies: CollectionWork[] = [
   },
   {
     key: "gran-turismo-2023",
-    title: { "zh-CN": "GT跑车浪漫旅（Gran Turismo）", "zh-TW": "GT：跨界玩家", ja: "グランツーリスモ", en: "Gran Turismo" },
+    title: { "zh-CN": "GT赛车：极速狂飙", "zh-TW": "GT：跨界玩家", ja: "グランツーリスモ", en: "Gran Turismo" },
     year: 2023, genres: ["coming-of-age", "action"], cover: { file: "gran-turismo-2023.webp" },
   },
   {
@@ -360,7 +360,7 @@ export const movies: CollectionWork[] = [
   },
   {
     key: "captain-america-brave-new-world-2025",
-    title: { "zh-CN": "美国队长4：新世界", "zh-TW": "美國隊長：無畏新世界", ja: "キャプテン・アメリカ:ブレイブ・ニュー・ワールド", en: "Captain America: Brave New World" },
+    title: { "zh-CN": "美国队长4", "zh-TW": "美國隊長：無畏新世界", ja: "キャプテン・アメリカ:ブレイブ・ニュー・ワールド", en: "Captain America: Brave New World" },
     year: 2025, genres: ["action"], cover: { file: "captain-america-brave-new-world-2025.webp" },
   },
   {

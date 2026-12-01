@@ -679,7 +679,7 @@ const characters = [
     "key": "david-martinez",
     "title": {
       "zh-CN": "大卫·马丁内斯",
-      "zh-TW": "大衛・馬丁尼茲",
+      "zh-TW": "大衛·馬丁尼茲",
       "ja": "デイビッド・マルティネス",
       "en": "David Martinez"
     },
@@ -767,7 +767,7 @@ const characters = [
       "zh-CN": "游戏人生",
       "zh-TW": "NO GAME NO LIFE 遊戲人生",
       "ja": "ノーゲーム・ノーライフ",
-      "en": "No Game No Life"
+      "en": "No Game, No Life"
     },
     "path": "/characters/sora-ngnl.webp"
   },
@@ -783,7 +783,7 @@ const characters = [
       "zh-CN": "游戏人生",
       "zh-TW": "NO GAME NO LIFE 遊戲人生",
       "ja": "ノーゲーム・ノーライフ",
-      "en": "No Game No Life"
+      "en": "No Game, No Life"
     },
     "path": "/characters/shiro-ngnl.webp"
   },
@@ -967,7 +967,7 @@ const characters = [
     "key": "flandre-scarlet",
     "title": {
       "zh-CN": "芙兰朵露·斯卡雷特",
-      "zh-TW": "芙蘭朵露・斯卡蕾特",
+      "zh-TW": "芙蘭朵露·斯卡蕾特",
       "ja": "フランドール・スカーレット",
       "en": "Flandre Scarlet"
     },
@@ -983,7 +983,7 @@ const characters = [
     "key": "remilia-scarlet",
     "title": {
       "zh-CN": "蕾米莉亚·斯卡雷特",
-      "zh-TW": "蕾米莉亞・斯卡蕾特",
+      "zh-TW": "蕾米莉亞·斯卡蕾特",
       "ja": "レミリア・スカーレット",
       "en": "Remilia Scarlet"
     },
@@ -1031,7 +1031,7 @@ const characters = [
     "key": "reisen-udongein-inaba",
     "title": {
       "zh-CN": "铃仙·优昙华院·因幡",
-      "zh-TW": "鈴仙・優曇華院・因幡",
+      "zh-TW": "鈴仙·優曇華院·因幡",
       "ja": "鈴仙・優曇華院・イナバ",
       "en": "Reisen Udongein Inaba"
     },

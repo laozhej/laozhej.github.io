@@ -64,7 +64,12 @@
       <body>
         <div class="wrap">
           <p class="banner">
-            RSS 2.0 Feed · Copy this URL into your RSS reader:
+            <xsl:choose>
+              <xsl:when test="/rss/channel/language = 'zh-CN'">RSS 2.0 订阅源 · 复制此链接到你的 RSS 阅读器：</xsl:when>
+              <xsl:when test="/rss/channel/language = 'zh-TW'">RSS 2.0 訂閱源 · 複製此連結到你的 RSS 閱讀器：</xsl:when>
+              <xsl:when test="/rss/channel/language = 'ja'">RSS 2.0 フィード · この URL を RSS リーダーに登録してください：</xsl:when>
+              <xsl:otherwise>RSS 2.0 Feed · Copy this URL into your RSS reader:</xsl:otherwise>
+            </xsl:choose>
             <xsl:text> </xsl:text>
             <code><xsl:value-of select="/rss/channel/atom:link/@href" /></code>
           </p>
@@ -72,7 +77,14 @@
             <p class="kicker">// RSS FEED</p>
             <h1><xsl:value-of select="/rss/channel/title" /></h1>
             <p><xsl:value-of select="/rss/channel/description" /></p>
-            <a href="{/rss/channel/link}">Visit journal →</a>
+            <a href="{/rss/channel/link}">
+              <xsl:choose>
+                <xsl:when test="/rss/channel/language = 'zh-CN'">访问文字归档 →</xsl:when>
+                <xsl:when test="/rss/channel/language = 'zh-TW'">前往文字歸檔 →</xsl:when>
+                <xsl:when test="/rss/channel/language = 'ja'">記事一覧へ →</xsl:when>
+                <xsl:otherwise>Visit journal →</xsl:otherwise>
+              </xsl:choose>
+            </a>
           </header>
           <main>
             <ol>

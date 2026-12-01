@@ -139,8 +139,9 @@ test("every shared interface string is present in every language", () => {
       assert.doesNotMatch(value, /Arataki Asahi/, `${locale}: ${key} keeps owner name order as Asahi Arataki`);
     }
   }
+  const british = /\b(colour\w*|favourite\w*|behaviour\w*|centre\w*|centring|licence\w*|catalogue\w*|theatre\w*|organis\w*|optimis\w*|realis\w*|customis\w*|localis\w*|modelling|modelled)\b/i;
   for (const [key, value] of Object.entries(messages.en)) {
-    assert.doesNotMatch(value, /\bfavourite/i, `en: ${key} uses US spelling "favorite"`);
+    assert.doesNotMatch(value, british, `en: ${key} uses American English spelling`);
   }
 });
 

@@ -33,8 +33,8 @@ export async function buildSearchIndex(locale: Locale): Promise<SearchRecord[]> 
     ["/projects/", t("nav.projects"), t("projects.label"), "projects works 作品 制作 專案 项目"],
     ["/collection/", t("nav.collection"), t("collection.overview"), "collection shelves 收藏 コレクション 品鉴"],
     ["/about/", t("nav.about"), t("common.about"), "about profile 关于 關於 紹介"],
-    ["/credits/", t("credits.title"), "Credits & licenses", "credits licenses 致谢 致謝 クレジット 许可 演化 evolution git"],
-    ["/friends/", t("friends.title"), "Friend links", "friends links blogroll 友链 友情链接 友站連結 友情連結 相互リンク リンク"],
+    ["/credits/", t("credits.title"), t("credits.intro"), "credits licenses 致谢 致謝 クレジット 许可 演化 evolution git"],
+    ["/friends/", t("friends.title"), t("friends.intro"), "friends links blogroll 友链 友情链接 友站連結 友情連結 相互リンク リンク"],
   ];
   for (const [path, title, sub, extra] of sections) {
     records.push({ group: "pages", kind: "page", title, sub, path, q: clean(`${title} ${sub} ${extra}`) });

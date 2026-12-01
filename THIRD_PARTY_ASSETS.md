@@ -103,6 +103,10 @@
 
 2026-11-29 新增《CLOUDHERD · 牧云》（`public/projects/cloudherd/`，6 张，取自站主开源仓库 [`laozhej/cloudherd`](https://github.com/laozhej/cloudherd) `screenshots/`）与《FROSTBLOOM · 霜华》（`public/projects/frostbloom/`，6 张，取自站主开源仓库 [`laozhej/frostbloom`](https://github.com/laozhej/frostbloom) `screenshots/`）的实机截图，用于作品页与对应博客文章配图。两款游戏的所有 3D 模型、贴图、着色器与音频均由程序代码生成（内含 MIT 许可的 Three.js），截图均为无头 Chrome 运行实机渲染所得，仅按 1600 × 900 原尺寸转为 WebP（quality 88），未裁切、未调色、未使用生成式 AI。各图来源提交、原始与输出文件校验值见[作品素材清单](public/projects/ASSETS.json)。
 
+## 博客文章配图
+
+`public/blog/` 下的图片为站主提供给博客正文的个人实拍照片与截图，处理时移除 EXIF、定位与色彩配置文件并转为 WebP，均未使用生成式 AI。照片或截图中拍到的商业产品图案（例如 WALLHACK SP-005 初音未来联名款鼠标垫上的联名插画）及软件界面、游戏宣传图（例如 Steam 礼物邮件中的《极限竞速：地平线 6》宣传图）仍归各自权利方所有，不包含在仓库软件许可范围内。逐项来源、处理记录与校验值见[博客配图清单](public/blog/ASSETS.json)。
+
 ## 软件、图标及字体
 
 - Blank 的软件版权声明和 MIT 文本保存在 `LICENSE` 与 `public/licenses/yuimi-chaya-MIT.txt`。

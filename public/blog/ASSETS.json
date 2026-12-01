@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "path": "/blog/birthday-2026/steam-gift.webp",
+      "kind": "owner screenshot",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided screenshot of a Steam gift notification email for Forza Horizon 6 (2026-12-01)",
+      "capturedDate": "2026-12-01",
+      "processing": "Applied a 12px mosaic over the sender's Steam username (x 121-256, y 527-559); encoded to WebP (quality 88, 712x1024); EXIF and ICC metadata stripped.",
+      "license": "Owner personal screenshot (contains Steam notification UI by Valve and Forza Horizon 6 promotional artwork; third-party elements excluded from repository software license)",
+      "description": "Steam gift email notification for Forza Horizon 6 with the friend's Steam username obscured for privacy. Not AI-generated.",
+      "sourceSha256": "db673b3b41247034518b9881b18deae9543b615d96ba0d83de2934b03e46b658",
+      "sha256": "46b9be8a8edc17ef226c0ba2c3865749f632253f7ba5be1831820a5ebda87de2"
+    },
+    {
+      "path": "/blog/birthday-2026/miku-os-mousepad.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph of a WALLHACK SP-005 Miku OS (Hatsune Miku collaboration) mouse pad (2026-12-01)",
+      "capturedDate": "2026-12-01",
+      "processing": "Auto-oriented and encoded to WebP (quality 85, 1024x768); EXIF and ICC metadata stripped.",
+      "license": "Owner personal photograph (depicts WALLHACK SP-005 Miku OS product featuring Hatsune Miku collaboration illustration by najuco / Crypton Future Media; third-party artwork excluded from repository software license)",
+      "description": "Photograph of a WALLHACK SP-005 Hatsune Miku collaboration mouse pad (Miku OS) received as a birthday gift. Not AI-generated.",
+      "sourceSha256": "66f4c37f27f140186d7f15790f37540a3239c7c3e4bcf7e3936cf66010b02e6c",
+      "sha256": "8e219794aa95ba61c9f4cb4f9950b0479af853392ef63272fbd54999d62f802c"
+    },
+    {
+      "path": "/blog/birthday-2026/steak.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph of a birthday steak meal with fries and salad (2026-12-01; original file camera timestamp was inaccurate per owner)",
+      "capturedDate": "2026-12-01",
+      "processing": "Decoded from HEIC, resized from 6048x8064 to 1200x1600, encoded to WebP (quality 82); EXIF, GPS and ICC metadata stripped.",
+      "license": "Owner personal photograph",
+      "description": "Photograph of a birthday steak dish served with fries and greens salad. Not AI-generated.",
+      "sourceSha256": "370b05d29be7afad40de439429cbfbdc230c8a7b2e0853a8466160ad627713e9",
+      "sha256": "77b0a0c2f34f914ded6dfc15d22cfee6aeeb9b39ca824d524d831afa5c8105a5"
+    }
+  ]
+}

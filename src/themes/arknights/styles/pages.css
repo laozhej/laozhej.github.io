@@ -262,6 +262,7 @@ html[data-theme="arknights"]:not([data-color-mode="dark"]) .ak-viewfinder-shot.i
 @media(hover:hover) and (pointer:fine) { .ak-card-tags a:hover { color:var(--ak-ink); text-decoration:underline; text-decoration-color:var(--ak-signal); } }
 .ak-page .ak-article-sector.ak-sector { padding:clamp(36px,4vw,52px) var(--ak-pad) clamp(72px,9vw,120px); }
 .ak-page .ak-article-shell { padding-top:0; }
+.ak-page .ak-article-shell:not(:has(> .blank-toc)) { max-width:1200px; }
 .ak-page .ak-article-shell .blank-prose :where(img,video,iframe,canvas) { filter:none; }
 /* The end: a mark, the related records, the colophon and the way back. */
 .ak-page .ak-article-end { margin-top:72px; }

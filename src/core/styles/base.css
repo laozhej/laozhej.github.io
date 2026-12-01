@@ -119,8 +119,9 @@ html[data-site-js="true"] [data-site-disclosure]:not([data-disclosure-ready]) [d
 
 .blank-main--article { max-width: 1180px; }
 .blank-article-shell { display: grid; grid-template-columns: fit-content(200px) minmax(0, 760px); justify-content: start; gap: 96px; padding-top: 40px; }
-.blank-article-shell:not(:has(> .blank-toc)) { column-gap: 0; }
+.blank-article-shell:not(:has(> .blank-toc)) { grid-template-columns: minmax(0, 760px); justify-content: center; column-gap: 0; }
 .blank-article-body { min-width: 0; grid-column: 2; }
+.blank-article-shell:not(:has(> .blank-toc)) > .blank-article-body { grid-column: 1; }
 .blank-toc { position: sticky; top: 112px; align-self: start; min-width: 0; max-height: calc(100dvh - 136px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--blank-scrollbar) var(--blank-paper); padding-right: 12px; }
 .blank-toc summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0 16px; font: var(--blank-fs-xs, .625rem)/1.6 var(--blank-mono); }
 .site-toc-tail { display: inline-flex; align-items: center; gap: 10px; }

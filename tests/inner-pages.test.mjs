@@ -87,3 +87,10 @@ test("the new pages add no wording of their own: every string comes from the sha
     }
   }
 });
+
+test("articles without a table of contents centre the reading column across Blank, Endfield and Arknights", () => {
+  const base = read("src/core/styles/base.css");
+  assert.match(base, /\.blank-article-shell:not\(:has\(> \.blank-toc\)\)\s*\{\s*grid-template-columns:\s*minmax\(0,\s*760px\);\s*justify-content:\s*center;\s*column-gap:\s*0;\s*\}/);
+  assert.match(base, /\.blank-article-shell:not\(:has\(> \.blank-toc\)\)\s*>\s*\.blank-article-body\s*\{\s*grid-column:\s*1;\s*\}/);
+  assert.match(read("src/themes/arknights/styles/pages.css"), /\.ak-page \.ak-article-shell:not\(:has\(> \.blank-toc\)\)\s*\{\s*max-width:\s*1200px;\s*\}/);
+});

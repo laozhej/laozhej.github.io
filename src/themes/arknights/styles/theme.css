@@ -891,3 +891,52 @@ html .ak-footer .ak-footer-links .site-handle-button.blank-text-link:is(:hover,:
   html:not([data-motion-paused="true"]) [data-arknights] .site-handle[data-state="copied"] .site-handle-tip::before { animation:ak-handle-rescan .5s var(--ak-cut) both; }
 }
 @media(forced-colors:active) { .ak-footer-links .site-handle-button:is(:hover,:focus-visible,:active) { text-decoration:underline; } }
+
+/* About dropdown in the header (2026-12-02): clicking About opens /about/; desktop fine-pointer layouts show a chevron
+   and hover-preview the submenu (About + Friend links). Phones hide the toggle and keep the 5-column bar untouched. */
+.ak-nav-group { position:relative; display:inline-flex; align-items:stretch; }
+.ak-nav-group::after { content:""; position:absolute; left:14px; right:14px; bottom:-1px; height:3px; background:var(--ak-signal); transform:scaleX(0); transform-origin:left; transition:transform .24s var(--ak-cut); pointer-events:none; }
+.ak-nav-group>a::after { display:none; }
+.ak-nav-group>a { padding:0 4px 0 14px; }
+.ak-nav-toggle { min-height:var(--ak-head); padding:0 12px 0 4px; color:var(--ak-ink-2); transition:color .2s ease; }
+.ak-nav-group[data-ak-group-active="true"]>a .ak-nav-word,.ak-nav-group[data-ak-group-active="true"]>a .ak-nav-label,.ak-nav-group[data-ak-group-active="true"] .ak-nav-toggle { color:var(--ak-number); }
+.ak-nav-group[data-ak-group-active="true"]::after,.ak-nav-group[data-nav-open="true"]::after,.ak-nav-group:focus-within::after { transform:none; }
+@media(hover:hover) and (pointer:fine) {
+  .ak-nav-group:hover::after { transform:none; }
+  .ak-nav-toggle:hover { color:var(--ak-ink); }
+}
+@media(hover:none) {
+  .ak-nav-group>a { padding:0 14px; }
+}
+@media(max-width:1199px) {
+  .ak-nav-group::after { left:10px; right:10px; }
+  .ak-nav-group>a { padding:0 3px 0 10px; }
+  .ak-nav-toggle { padding:0 8px 0 3px; }
+}
+@media(max-width:1023px) {
+  .ak-nav-toggle { display:none; }
+  .ak-nav-group { display:flex; justify-content:center; }
+  .ak-nav-group>a { width:100%; padding:6px 4px; }
+  .ak-nav-group::after { left:8px; right:8px; }
+}
+@media(max-width:480px) {
+  .ak-nav-group { flex:1 0 auto; min-inline-size:44px; }
+  .ak-nav-group>a { padding:6px 6px; }
+}
+.ak-nav-panel .site-nav-surface { background:var(--ak-panel); color:var(--ak-ink); border:1px solid var(--ak-ink); border-top:3px solid var(--ak-signal); font-family:var(--ak-text); }
+.ak-nav-panel .site-nav-head { display:flex; justify-content:space-between; align-items:center; padding:7px 12px; border-bottom:1px solid var(--ak-rule); font:500 10px/1 var(--ak-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ak-ink-2); }
+.ak-nav-panel .site-nav-list li+li { border-top:1px solid var(--ak-rule); }
+.ak-nav .ak-nav-panel a { display:flex; flex-direction:row; justify-content:flex-start; align-items:center; min-height:48px; padding:10px 12px; line-height:1.35; white-space:normal; transition:background-color .14s ease,color .14s ease; }
+.ak-nav .ak-nav-panel a::after { display:none; }
+.ak-nav-panel .site-nav-no { min-width:18px; font:500 11px/1 var(--ak-mono); color:var(--ak-ink-2); }
+.ak-nav-panel .site-nav-desc { color:var(--ak-ink-2); }
+.ak-nav-panel .site-nav-arrow { color:var(--ak-ink-2); transition:transform .16s var(--ak-out); }
+.ak-nav .ak-nav-panel a[aria-current="page"],.ak-nav .ak-nav-panel a:focus-visible { background:var(--ak-signal); color:var(--ak-on-signal); }
+.ak-nav .ak-nav-panel a[aria-current="page"] :is(.site-nav-no,.site-nav-desc,.site-nav-arrow),.ak-nav .ak-nav-panel a:focus-visible :is(.site-nav-no,.site-nav-desc,.site-nav-arrow) { color:var(--ak-on-signal); }
+@media(hover:hover) and (pointer:fine) {
+  .ak-nav .ak-nav-panel a:hover { background:var(--ak-signal); color:var(--ak-on-signal); }
+  .ak-nav .ak-nav-panel a:hover :is(.site-nav-no,.site-nav-desc,.site-nav-arrow) { color:var(--ak-on-signal); }
+  .ak-nav .ak-nav-panel a:hover .site-nav-arrow { transform:translateX(3px); }
+}
+html[data-motion-paused="true"] :is(.ak-nav-group::after,.ak-nav-panel .site-nav-arrow) { transition:none; }
+@media(prefers-reduced-motion:reduce) { :is(.ak-nav-group::after,.ak-nav-panel .site-nav-arrow) { transition:none; } }

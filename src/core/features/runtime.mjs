@@ -8,6 +8,7 @@ import { mountSerendipity } from "./serendipity.mjs";
 import { mountFriends } from "./friends.mjs";
 import { mountComments } from "./comments.mjs";
 import { mountHandle } from "./handle.mjs";
+import { mountNavDropdown } from "./nav-dropdown.mjs";
 import { mountColorMode } from "../preferences/color-mode.mjs";
 
 const mountedDocuments = new WeakMap();
@@ -30,6 +31,7 @@ export function mountSiteFeatures(doc, win) {
     ...[...doc.querySelectorAll("[data-site-serendipity]")].map((root) => mountSerendipity(root, win)),
     ...[...doc.querySelectorAll("[data-site-friends]")].map((root) => mountFriends(root, win)),
     ...[...doc.querySelectorAll("[data-site-handle]")].map((root) => mountHandle(root, win)),
+    ...[...doc.querySelectorAll("[data-site-nav-group]")].map((root) => mountNavDropdown(root, win)),
     mountReading(doc, win),
     mountBackToTop(doc, win),
     mountProse(doc, win),

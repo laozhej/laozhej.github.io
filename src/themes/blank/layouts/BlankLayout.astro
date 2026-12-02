@@ -23,6 +23,7 @@ import SiteAttribution from "@/core/components/SiteAttribution.astro";
 import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
 import FontLinks from "@/core/fonts/FontLinks.astro";
 import CommandPalette from "@/core/components/CommandPalette.astro";
+import AboutNavPanel from "@/core/components/AboutNavPanel.astro";
 import { pageTransition } from "@/core/navigation/animations.mjs";
 const { locale, t } = getI18n(Astro.url.pathname);
 const href = (target: string) => getThemePath("blank", target, locale);
@@ -43,6 +44,9 @@ const navItems = site.nav.map((item, index) => ({
   number: String(index + 1).padStart(2, "0"),
   active: item.href === "/" ? path === "/" : path.startsWith(item.href),
 }));
+const isAbout = path.startsWith("/about");
+const isFriends = path.startsWith("/friends");
+const isAboutGroup = isAbout || isFriends;
 ---
 <!doctype html>
 <html lang={locale} data-theme="blank" transition:animate="none">
@@ -77,7 +81,15 @@ const navItems = site.nav.map((item, index) => ({
           <strong>{site.wordmark}<span aria-hidden="true">.</span></strong> <span class="blank-edition">{edition}</span>
         </a>
         <nav class="blank-nav" aria-label={t("a11y.navigation")}>
-          {navItems.map((item) => <a href={item.href} aria-current={item.active ? "page" : undefined}><span class="blank-nav-number" aria-hidden="true">{item.number}</span>{item.label}</a>)}
+          {navItems.map((item) => item.key === "about" ? (
+            <div class="blank-nav-group site-nav-group" data-site-nav-group data-blank-group-active={isAboutGroup ? "true" : undefined}>
+              <a href={item.href} aria-current={isAbout ? "page" : undefined}><span class="blank-nav-number" aria-hidden="true">{item.number}</span>{item.label}</a>
+              <button class="blank-nav-toggle site-nav-toggle" type="button" popovertarget="blank-about-menu" aria-expanded="false" aria-controls="blank-about-menu" aria-label={t("a11y.aboutMenu")} data-site-nav-toggle><Icon name="tabler:chevron-down" size={12} aria-hidden="true" /></button>
+              <AboutNavPanel id="blank-about-menu" panelClass="blank-nav-panel" headerCode="05 / ABOUT" arrowIcon="tabler:arrow-right" aboutHref={href("/about/")} friendsHref={href("/friends/")} isAbout={isAbout} isFriends={isFriends} />
+            </div>
+          ) : (
+            <a href={item.href} aria-current={item.active ? "page" : undefined}><span class="blank-nav-number" aria-hidden="true">{item.number}</span>{item.label}</a>
+          ))}
         </nav>
         <div class="blank-header-actions">
           {/* Site search (2026-11-29): one button, the same square as the others at every size, that opens the search

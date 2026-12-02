@@ -1,0 +1,77 @@
+---
+// Shared popover submenu for the header's About group (About this space + Friend links).
+// Semantic site navigation (no role="menu" or aria-haspopup="menu"): links stay in standard Tab order.
+// Placed immediately after the popovertarget toggle button so browsers add no implicit aria-details.
+import { Icon } from "astro-icon/components";
+import { getI18n } from "@/core/i18n";
+
+interface Props {
+  id: string;
+  panelClass: string;
+  headerCode?: string;
+  aboutHref: string;
+  friendsHref: string;
+  isAbout: boolean;
+  isFriends: boolean;
+  showIcons?: boolean;
+  arrowIcon?: string;
+}
+
+const {
+  id,
+  panelClass,
+  headerCode,
+  aboutHref,
+  friendsHref,
+  isAbout,
+  isFriends,
+  showIcons = false,
+  arrowIcon = "tabler:chevron-right",
+} = Astro.props;
+
+const { t } = getI18n(Astro.url.pathname);
+const items = [
+  {
+    no: "01",
+    href: aboutHref,
+    title: t("footer.about"),
+    desc: t("about.intro"),
+    icon: "tabler:user-heart",
+    active: isAbout,
+  },
+  {
+    no: "02",
+    href: friendsHref,
+    title: t("footer.friends"),
+    desc: t("friends.intro"),
+    icon: "tabler:link",
+    active: isFriends,
+  },
+];
+---
+<div id={id} class:list={["site-nav-panel", panelClass]} popover="auto" data-site-nav-menu>
+  <div class="site-nav-surface">
+    {headerCode && (
+      <div class="site-nav-head" aria-hidden="true">
+        <span>{headerCode}</span>
+        <span>02</span>
+      </div>
+    )}
+    <ul class="site-nav-list">
+      {items.map((item) => (
+        <li>
+          <a href={item.href} class="site-nav-entry" aria-current={item.active ? "page" : undefined}>
+            {showIcons
+              ? <span class="site-nav-icon" aria-hidden="true"><Icon name={item.icon} size={16} /></span>
+              : <span class="site-nav-no" aria-hidden="true">{item.no}</span>}
+            <span class="site-nav-copy">
+              <span class="site-nav-title">{item.title}</span>
+              <span class="site-nav-desc">{item.desc}</span>
+            </span>
+            <span class="site-nav-arrow" aria-hidden="true"><Icon name={arrowIcon} size={14} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

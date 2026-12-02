@@ -501,6 +501,8 @@ test("the ring sits in the top layer and comes back above a dialog that opens la
   const dialog = el("dialog", { open: true });
   p.observers[0].callback([{ target: dialog }]);
   assert.deepEqual([host.hiddenTimes, host.shownTimes], [1, 2], "re-shown above the dialog");
+  p.doc.dispatchEvent(Object.assign(new Event("toggle"), { newState: "open" }));
+  assert.deepEqual([host.hiddenTimes, host.shownTimes], [2, 3], "re-shown above a popover that opens later");
   p.cleanup();
 });
 

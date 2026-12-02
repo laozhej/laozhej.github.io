@@ -211,6 +211,20 @@ URL 参数 `q`、`category`、`sort` 由公共核心读写，保留当前语言�
 - **正文复制与图片灯箱**（`src/core/features/prose.mjs`）：由 `mountSiteFeatures` 挂载，为代码块添加 Invoker Commands 复制按钮、为 `h2[id]` / `h3[id]` 添加 `#` 锚点复制链接（按钮外部 `role="status"` 气泡与 44×44px 触控区），并为正文与作品截图提供原生 `<dialog closedby="any">` 图片灯箱；四套主题在各自样式表中提供主题色适配。
 - **文末双栏信息卡**（`.site-colophon`）：位于 `<footer class="blank-article-end">` 内，左栏列出作者、日期与篇幅，右栏给出与 `CONTENT_LICENSE.md` 一致的版权说明与致谢页链接，在四套主题中各自适配风格。
 
+### 文章链接预览
+
+在博客 Markdown 正文里把 Steam 游戏、YouTube 视频或公开 X 帖子的链接独立放成一段，前后留空行。例如：
+
+```markdown
+https://store.steampowered.com/app/620/Portal_2/
+
+https://www.youtube.com/watch?v=M7lc1UVf-VE
+
+https://x.com/Interior/status/507185938620219395
+```
+
+Steam 卡片显示平台提供的价格及折扣。YouTube 支持常用的分享链接及起播时间，读者可在文章里播放。X 也接受 `twitter.com` 的帖子链接。预览下方保留原页面链接。想用普通链接时，写成 `[链接文字](URL)`。
+
 ### 文章评论（2026-11-29）
 
 站主选了 Giscus：评论存在本仓库的 GitHub Discussions 里，读者用 GitHub 账号登录后留言和点表情，不登录也能看。只有文章页有评论区。

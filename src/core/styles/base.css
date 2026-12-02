@@ -211,6 +211,28 @@ html:not([data-site-js="true"]) .site-toc-progress { display: none; }
 }
 
 .blank-prose :where(img, video, iframe, canvas) { filter: grayscale(1); }
+.blog-preview {
+  margin-block: 1.75em;
+  min-inline-size: 0;
+}
+.blog-preview > iframe {
+  display: block;
+  inline-size: 100%;
+  border: 0;
+}
+.blog-preview--steam { max-inline-size: 646px; }
+.blog-preview--youtube > iframe {
+  block-size: auto;
+  min-block-size: 200px;
+  aspect-ratio: 16 / 9;
+}
+.blog-preview--x { max-inline-size: 550px; }
+.blog-preview--x iframe { max-inline-size: 100%; }
+.blog-preview > .blog-preview-source {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
 .blank-prose :where(img, video) { display: block; max-width: 100%; height: auto; margin: 28px auto; border: 1px solid var(--blank-line); }
 .blank-prose figcaption { color: var(--blank-muted); font-size: var(--blank-fs-sm, .8125rem); }
 .blank-prose .article-side-illustration { display: grid; grid-template-columns: minmax(0, 1fr) 180px; align-items: start; gap: 24px; margin: 2em 0; }

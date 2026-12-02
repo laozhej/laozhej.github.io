@@ -3,6 +3,7 @@ import { getSiteContent } from "@/core/i18n/content";
 import { site } from "@/lib/site";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
 import ProjectJournalLinks from "@/core/components/ProjectJournalLinks.astro";
+import GitHubHeatmap from "@/core/components/GitHubHeatmap.astro";
 import { Icon } from "astro-icon/components";
 import PageHead from "@/core/components/PageHead.astro";
 import { keepTails } from "@/core/i18n/wrap.mjs";
@@ -51,5 +52,8 @@ const filterable = projectEntries.length > 1 && projectTechLines.length > 1;
   <section class="blank-section">
     <div class="blank-section-heading"><div><p class="blank-kicker">{t("projects.categoryKicker")}</p><h2>{t("projects.directions")}</h2></div></div>
     <dl class="blank-toolkit">{projectTechLines.map((line) => <div><dt>{line.label}</dt><dd>{line.note}</dd></div>)}</dl>
+  </section>
+  <section class="blank-section site-heatmap-section" aria-labelledby="github-heatmap-heading">
+    <GitHubHeatmap locale={locale} t={t} headingLevel="h2" />
   </section>
 </BlankLayout>

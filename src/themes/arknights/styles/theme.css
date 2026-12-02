@@ -809,6 +809,10 @@ html[data-theme="arknights"] .site-serendipity-card { border-color:var(--ak-rule
 html[data-theme="arknights"] .site-serendipity-action.is-primary { border-color:var(--ak-signal); background:var(--ak-signal); color:var(--ak-on-signal); }
 html[data-theme="arknights"] .site-serendipity-action:hover { border-color:var(--ak-signal); background:var(--ak-signal); color:var(--ak-on-signal); }
 html[data-theme="arknights"] .site-heatmap { border-color:var(--ak-rule); background:var(--ak-panel); }
+html[data-theme="arknights"] .ak-sector.site-heatmap-section { margin-top:0; }
+html[data-theme="arknights"] .site-heatmap-profile { border-color:var(--ak-rule); background:var(--ak-panel); color:var(--ak-ink); font-family:var(--ak-mono); letter-spacing:.04em; }
+html[data-theme="arknights"] .site-heatmap-profile:hover,
+html[data-theme="arknights"] .site-heatmap-profile:focus-visible { background:var(--ak-signal); border-color:var(--ak-signal); color:var(--ak-on-signal); }
 html[data-theme="arknights"] .site-code-fold { border-color:var(--ak-rule); background:var(--ak-panel); color:var(--ak-ink); }
 html[data-theme="arknights"] .site-code-fold:hover { background:var(--ak-signal); border-color:var(--ak-signal); color:var(--ak-on-signal); }
 

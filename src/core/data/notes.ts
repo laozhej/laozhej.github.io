@@ -25,7 +25,7 @@ export const notes: SakuraNote[] = [
   },
   {
     date: "2026-10-30",
-    "zh-CN": "好困啊\n是时候该喝点咖啡了",
+    "zh-CN": "好困啊\n是时候喝点咖啡了",
     "zh-TW": "好睏啊\n該喝點咖啡了",
     ja: "すごく眠いなあ\nそろそろコーヒーでも飲もうかな",
     en: "So sleepy\nTime for some coffee",

@@ -1,6 +1,6 @@
 ---
 title: "Letting Claude Run Free: CLOUDHERD, a Single-File Weather Sim"
-description: "Right after writing my note on studying CS in the AI era, I handed Claude a blank brief to design and build a Three.js simulation game—and the result made AI's pace feel very real."
+description: "Right after writing my note on studying CS in the AI era, I handed Claude an open-ended prompt to design and build a Three.js simulation game—and the result made AI's pace feel very real."
 pubDate: 2026-11-19
 category: creative
 tags: [Three.js, Claude, AI, Simulation]
@@ -26,7 +26,7 @@ Like the shooter before it, there are zero external assets. The sea, island, lig
 
 I expected a tiny "drag clouds over plants" toy. Instead it laid out a full seven-day week that introduces a new twist each day: Monday teaches flying and gathering; Tuesday opens four fields with wheat, sunflowers, pumpkins, and lavender drinking at different rates; Wednesday sparks wildfires in Whisperwood blowing toward the village; Thursday brings a village fair and laundry lines you have to keep dry; Friday flips the script and asks you to park thunderheads over lightning rods to power the lighthouse; Saturday has cannery smog you must blow apart before it turns rain acidic; and Sunday's Rain Festival fills the square's rain barrel to trigger The Great Rain across the whole island, alongside a sandbox Free Sky mode.
 
-The next day's pass focused on making controls snappy—the wind tracks the cursor tightly and gathered clouds stay latched—and added levels 1–20, dewdrop currency, golden clouds, and the Weather Shop (four tools: Cloud Whistle, Cloud Peg, Weather Vane, and Rain Bell; six passive knacks; plus a little Breezling helper). That evening also fixed a real readability snag: Friday's three lightning rods were so thin they looked like lamp posts from above, so we added glowing bolt markers and in-reach hints above each rod.
+The next day's pass focused on making controls snappy—the wind tracks the cursor tightly and gathered clouds stay latched—and added levels 1–20, dewdrop currency, golden clouds, and the Weather Shop (four tools: Cloud Whistle, Cloud Peg, Weather Vane, and Rain Bell; six passive knacks; plus a little Breezling helper). That evening also fixed a real readability snag: Friday's three lightning rods were so thin they looked like lampposts from above, so we added glowing bolt markers and in-reach hints above each rod.
 
 ![CLOUDHERD Friday stage: holding a thunderhead over a marked lightning rod to charge the lighthouse](/projects/cloudherd/07-thunderhead.webp)
 

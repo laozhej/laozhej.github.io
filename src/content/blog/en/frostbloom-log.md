@@ -26,7 +26,7 @@ Survival revolves around suit heat. The colder you get, the thicker the frost cr
 
 At the end of day one, with six surges and a boss in place, it was still just a straight wave shooter. On day two I built out the roguelike loop: each night opens with a three-choice draft from four E-key skill modules (Ember Sentry, Stasis Pulse, Thermal Charge, Overdrive), upgradable to Mk III later, and supply pods between surges now draw from a 54-card deck (up from 14) with rerolls.
 
-Cards come in Common, Rare, Legendary, and my favorite tier, Pacts—strong effects with clear drawbacks, like Glass Cannon trading −30 max heat for +50% weapon damage. Adding gold Prime elites and eight per-surge anomalies—such as dense Whiteout fog where you rely on radar, Swarm waves, or double-drop Ember Storms—gave every run much more variety.
+Cards come in Common, Rare, Legendary, and my favorite tier, Pacts—strong effects with clear drawbacks, like Glass Cannon trading 30 max heat for +50% weapon damage. Adding gold Prime elites and eight per-surge anomalies—such as dense Whiteout fog where you rely on radar, Swarm waves, or double-drop Ember Storms—gave every run much more variety.
 
 ![FROSTBLOOM supply pod card selection showing Rare, Legendary, and Pact cards](/projects/frostbloom/07-upgrade-hover.webp)
 

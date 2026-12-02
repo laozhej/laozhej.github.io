@@ -1,6 +1,6 @@
 ---
 title: "Happy Birthday—This One Is for Me"
-description: "After wishing ChatGPT a happy birthday first on my own birthday, I sat down to write a short post about a garden faucet, this new blog, birthday gifts and steak, and keeping things casual in the year ahead."
+description: "After wishing ChatGPT a happy birthday first on my own birthday, I sat down to write a short post about an outdoor faucet, this new blog, birthday gifts and steak, and keeping things casual in the year ahead."
 pubDate: 2026-12-01
 category: life
 tags: [Birthday, Essay, Everyday]
@@ -14,7 +14,7 @@ Right after hitting send, I couldn't help laughing at myself. It's my own birthd
 
 Looking back at the past year, there is one number I somehow still remember clearly: the faucet in my yard takes eighty-one seconds to fill a seven-liter bucket.
 
-I had been trying to set up an automatic watering system for the yard and needed to know how fast the water actually flowed. So I carried a bucket outside, turned the tap on, and timed it. Later I measured the width of the flower beds and worked out how to lay the tubing in the vegetable patch so I could move it out of the way whenever I turn the soil. Before that, walking past the yard just meant seeing a few garden beds. Afterward, every time I walked by, a line would pop into my head: that one is fifty-something centimeters, that one is barely thirty-something. A perfectly normal yard, and somehow I ended up seeing dimension lines all over it.
+I had been trying to set up an automatic watering system for the yard and needed to know how fast the water actually flowed. So I carried a bucket outside, turned the faucet on, and timed it. Later I measured the width of the flower beds and worked out how to lay the tubing in the vegetable garden so I could move it out of the way whenever I turn the soil. Before that, walking past the yard just meant seeing a few garden beds. Afterward, every time I walked by, a line would pop into my head: that one is fifty-something centimeters, that one is barely thirty-something. A perfectly normal yard, and somehow I ended up seeing dimension lines all over it.
 
 The other thing is the blog you're reading right now. When I was setting up the custom domain, one line on the page told me the DNS check had passed, while the checkbox right underneath to enable HTTPS refused to be clicked. Looking back and forth between those two lines, I started thinking they really ought to talk things out in private before reporting back to me.
 

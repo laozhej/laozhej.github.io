@@ -344,8 +344,8 @@ html[data-color-mode="dark"] .blank-home-sheet .is-portrait img { filter: bright
 }
 
 @media (max-width: 480px) {
-  .blank-nav { gap: 8px; }
-  .blank-nav a { flex: 1 0 auto; min-width: 44px; justify-content: center; white-space: nowrap; }
+  .blank-nav { flex-wrap: wrap; flex-wrap: balance; gap: 0 8px; }
+  .blank-nav a { flex: 1 0 auto; min-inline-size: 44px; justify-content: center; white-space: nowrap; }
   .blank-nav-number { display: none; }
   .blank-archive-tools { flex-wrap: wrap; gap: 8px; }
   .blank-game-row { grid-template-columns: 104px minmax(0, 1fr); }

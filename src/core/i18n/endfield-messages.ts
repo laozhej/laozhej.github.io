@@ -21,7 +21,7 @@ export const endfieldMessages = {
   ja: {
     "endfield.description": "産業マニュアル調の個人サイト。記事、プロジェクト、好きなゲームを番号順にまとめています。",
     "endfield.latest": "最新の記事",
-    "endfield.index": "索引",
+    "endfield.index": "一覧",
     "endfield.games": "本の好きなゲーム",
     "endfield.gamesOne": "本の好きなゲーム",
     "credits.sairaText": "エンドフィールド・インダストリアルテーマの英字ラベル、番号、見出しには、Omnibus-Type がデザインした可変フォント Saira を使用しています。Fontsource 経由でサイト内から配信し、SIL Open Font License 1.1 で提供されています。日本語と中国語は Noto Sans で表示します。",

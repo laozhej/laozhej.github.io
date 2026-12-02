@@ -28,19 +28,19 @@ To make this direction clear, I looked for reference sites. It's much easier to 
 
 ## The first prototype didn't live up to expectations
 
-The first prototype laid out sections for the home page, projects, articles, and collections, and it also tried out theme switching and search. But when I saw the overall result, my feedback was blunt: this still isn't what I want.
+The first prototype laid out sections for the homepage, projects, articles, and collections, and it also tried out theme switching and search. But when I saw the overall result, my feedback was blunt: this still isn't what I want.
 
 Even with all those sections in place, the overall feel of the pages was still some distance from what I'd hoped for. That's also something I want to keep in this first entry: my first attempt started from a prototype that still needed more work.
 
-Next, I want to break "it doesn't feel right" down into more specific problems. First, what stands out most on the home page, and whether the self-introduction and the way into the articles are in the right places; then the colors, fonts, the share of space given to images, and how dense the content is.
+Next, I want to break "it doesn't feel right" down into more specific problems. First, what stands out most on the homepage, and whether the self-introduction and the way into the articles are in the right places; then the colors, fonts, the share of space given to images, and how dense the content is.
 
-I also plan to narrow the scope when making changes: settle the home page first, then the article pages, and after that check reading and interaction on phones. Focusing each change on one clear problem makes it easier to judge the result.
+I also plan to narrow the scope when making changes: settle the homepage first, then the article pages, and after that check reading and interaction on phones. Focusing each change on one clear problem makes it easier to judge the result.
 
 ## AI helped shape the prototype and the plan
 
 In this attempt, AI helped put together the prototype and the plan, turning my initial ideas into something I could actually look at and discuss.
 
-When I use AI to help with development from now on, I want to be more specific about what I ask for. For example: what should the home page show first, what would make the article pages more comfortable to read, and which exact problem should a given change solve. All of this needs me to think it through first, then judge it against the actual pages.
+When I use AI to help with development from now on, I want to be more specific about what I ask for. For example: what should the homepage show first, what would make the article pages more comfortable to read, and which exact problem should a given change solve. All of this needs me to think it through first, then judge it against the actual pages.
 
 At the same time, I hope to gradually understand the code involved: where a piece of content is maintained, what controls the styles, and what steps it takes to add a new article. Being able to keep maintaining this site myself is also one of the things I want to learn through this project.
 

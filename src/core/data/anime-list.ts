@@ -23,7 +23,7 @@ export const animeList: AnimeEntry[] = [
   },
   {
     key: "cosmic-princess-kaguya",
-    title: { "zh-CN": "超时空辉夜姬", "zh-TW": "超時空輝耀姬！", ja: "超かぐや姫！", en: "Cosmic Princess Kaguya!" },
+    title: { "zh-CN": "超时空辉夜姬！", "zh-TW": "超時空輝耀姬！", ja: "超かぐや姫！", en: "Cosmic Princess Kaguya!" },
     year: 2026, genres: ["music", "fantasy"],
     url: "https://www.cho-kaguyahime.com", cover: "/animes/cosmic-princess-kaguya.webp",
   },
@@ -35,7 +35,7 @@ export const animeList: AnimeEntry[] = [
   },
   {
     key: "clannad",
-    title: { "zh-CN": "CLANNAD", "zh-TW": "CLANNAD", ja: "ＣＬＡＮＮＡＤ -クラナド-", en: "Clannad" },
+    title: { "zh-CN": "CLANNAD", "zh-TW": "CLANNAD", ja: "CLANNAD -クラナド-", en: "Clannad" },
     year: 2007, genres: ["coming-of-age", "romance"],
     url: "https://www.tbs.co.jp/clannad/clannad1/index-j.html", cover: "/animes/clannad.webp",
     representativeCover: true,
@@ -154,7 +154,7 @@ export const animeList: AnimeEntry[] = [
   },
   {
     key: "lycoris-recoil",
-    title: { "zh-CN": "莉可丽丝", "zh-TW": "莉可麗絲", ja: "リコリス・リコイル", en: "Lycoris Recoil" },
+    title: { "zh-CN": "莉可丽丝", "zh-TW": "Lycoris Recoil 莉可麗絲", ja: "リコリス・リコイル", en: "Lycoris Recoil" },
     year: 2022, genres: ["action", "romance"],
     url: "https://lycoris-recoil.com/", cover: "/animes/lycoris-recoil.webp",
   },
@@ -166,7 +166,7 @@ export const animeList: AnimeEntry[] = [
   },
   {
     key: "the-angel-next-door-spoils-me-rotten",
-    title: { "zh-CN": "邻家的天使大人", "zh-TW": "關於我在無意間被隔壁的天使變成廢柴這件事", ja: "お隣の天使様にいつの間にか駄目人間にされていた件", en: "The Angel Next Door Spoils Me Rotten" },
+    title: { "zh-CN": "关于我在无意间被隔壁的天使变成废柴这件事", "zh-TW": "關於我在無意間被隔壁的天使變成廢柴這件事", ja: "お隣の天使様にいつの間にか駄目人間にされていた件", en: "The Angel Next Door Spoils Me Rotten" },
     year: 2023, genres: ["coming-of-age", "romance"],
     url: "https://otonarino-tenshisama.jp/", cover: "/animes/the-angel-next-door-spoils-me-rotten.webp",
     representativeCover: true,
@@ -254,7 +254,7 @@ export const animeList: AnimeEntry[] = [
   },
   {
     key: "your-lie-in-april",
-    title: { "zh-CN": "四月是你的谎言", "zh-TW": "四月是你的謊言", ja: "四月は君の嘘", en: "Your lie in April" },
+    title: { "zh-CN": "四月是你的谎言", "zh-TW": "四月是你的謊言", ja: "四月は君の嘘", en: "Your Lie in April" },
     year: 2014, genres: ["coming-of-age", "music", "romance"],
     url: "https://www.kimiuso.jp/", cover: "/animes/your-lie-in-april.webp",
   },
@@ -280,7 +280,7 @@ export const animeList: AnimeEntry[] = [
   },
   {
     key: "though-i-am-an-inept-villainess",
-    title: { "zh-CN": "我是不才恶女", "zh-TW": "我是不才惡女～雛宮蝶鼠互換傳～", ja: "ふつつかな悪女ではございますが ~雛宮蝶鼠とりかえ伝~", en: "Though I Am an Inept Villainess" },
+    title: { "zh-CN": "我是不才恶女", "zh-TW": "我是不才惡女～雛宮蝶鼠互換傳～", ja: "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～", en: "Though I Am an Inept Villainess" },
     year: 2026, genres: ["coming-of-age", "fantasy"],
     url: "https://futsutsuka.net/", cover: "/animes/though-i-am-an-inept-villainess.webp",
   },
@@ -332,7 +332,7 @@ export const animeList: AnimeEntry[] = [
   },
   {
     key: "no-game-no-life",
-    title: { "zh-CN": "游戏人生", "zh-TW": "遊戲人生", ja: "ノーゲーム・ノーライフ", en: "No Game, No Life" },
+    title: { "zh-CN": "游戏人生", "zh-TW": "NO GAME NO LIFE 遊戲人生", ja: "ノーゲーム・ノーライフ", en: "No Game, No Life" },
     year: 2014, genres: ["fantasy", "mystery"],
     url: "https://ngnl.jp/tv/", cover: "/animes/no-game-no-life.webp",
   },

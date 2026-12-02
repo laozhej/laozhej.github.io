@@ -23,6 +23,8 @@
 
 ## 1. 现状
 
+- **博客链接预览**（2026-12-03，分支 `codex/blog-link-previews`）。站主确认预览只用于文章正文。Steam 游戏、YouTube 视频和公开 X 帖子的链接独立成段时会展开，四套主题和四种语言均可使用。用法见 [THEMES.md 的文章链接预览](THEMES.md#文章链接预览)。
+
 - **已完成**（2026-11-30，PR #128，分支 `claude/agents-shared-base`）：PR #127 之后，AGENTS.md「Shared data and architecture」里“终末地、明日方舟的内页和几个樱色档案页面用 Blank 的页面组件，改 Blank 要检查这三套”这句已经不对。站主同意现在改（频道 #409）：改成四套主题共用的底层在 `src/core`（`styles/base.css` 和 `components/` 里的致谢、404、页头、收藏卡片），改它们要检查四套主题；Blank 目录以外只有 Blank 自己的路由和 `PageLayout.astro` 引用它，由 `tests/blank-removable.test.mjs` 守着。只改了这一句，网站构建产物不变。
 - **已完成**（2026-11-30，PR #127，分支 `claude/blank-shared-split`）：站主决定把 Blank 换成一套全新的主题，并选了“现在先拆共用部分”（第 8 节第 26 问）。另外三套主题原来借用的 Blank 部分移到了 `src/core`，Blank 本身照常上线，主题列表不变：
   - **样式**：Blank 的 `theme.css` 一分为二。凡是可能落到樱色档案、终末地、明日方舟页面上的规则（585 个选择器）移到 `src/core/styles/base.css`，四个布局都先加载它；只会落在 Blank 页面上的（352 个）留在 Blank。判断依据是 400 个构建页面里实际出现的类名，加上 Blank 目录以外源码里出现的类名。规则的写法和先后顺序不变，两份合起来和原来一条不差。Blank 页面上规则的相对顺序有变化的地方逐对查过：在 80 个 Blank 页面上只有一对会落到同一个元素，两边的值都是 44px，结果不变。

@@ -843,7 +843,21 @@ html[data-site-js="true"] [data-site-serendipity][hidden] { display: block; }
   border: 1px solid var(--blank-line); background: var(--blank-soft);
 }
 .site-heatmap-head { margin-bottom: 14px; }
+.site-heatmap-head--split {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px;
+}
+.site-heatmap-head h2,
 .site-heatmap-head h3 { margin: 0 0 4px; font: 600 var(--blank-fs-md, 1rem)/1.4 var(--blank-serif); }
+.site-heatmap-profile {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px;
+  border: 1px solid var(--blank-line); color: var(--blank-ink); text-decoration: none;
+  font: 500 var(--blank-fs-xs, .78rem)/1 var(--blank-mono); white-space: nowrap;
+  transition: border-color .16s ease, opacity .16s ease;
+}
+.site-heatmap-profile:hover,
+.site-heatmap-profile:focus-visible { border-color: var(--blank-ink); }
+.site-heatmap-section { margin-top: 40px; }
+.site-heatmap-section .site-heatmap { margin-bottom: 0; }
 .site-heatmap-summary { margin: 0; color: var(--blank-muted); font-size: var(--blank-fs-xs, .8rem); line-height: 1.65; }
 .site-heatmap-scroll { display: flex; flex-direction: row-reverse; overflow-x: auto; max-width: 100%; padding-bottom: 4px; scrollbar-width: thin; }
 .site-heatmap-svg { display: block; flex: 0 0 auto; width: 100%; min-width: 540px; height: auto; }

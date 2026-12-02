@@ -6,6 +6,7 @@
 // are those of the other Works pages and appear under the same condition. The journal rows keep the two-way links between a
 // work and its entries (core/data/projects.ts projectJournals).
 import { Icon } from "astro-icon/components";
+import GitHubHeatmap from "@/core/components/GitHubHeatmap.astro";
 import { getSiteContent } from "@/core/i18n/content";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
 import { getPublishedPosts } from "@/core/content/blog";
@@ -131,6 +132,9 @@ const files = projectEntries.map((project, index) => {
         ))}
       </div>
       {filterable && <div class="ak-noresult" data-site-empty hidden><p>{t("projects.empty")}</p><button class="ak-button" type="button" data-site-reset><span>{t("projects.reset")}</span><Icon name="tabler:arrow-right" size={18} aria-hidden="true" /></button></div>}
+    </section>
+    <section class="ak-sector ak-pagebody site-heatmap-section" aria-labelledby="github-heatmap-heading">
+      <GitHubHeatmap locale={locale} t={t} headingLevel="h2" />
     </section>
   </div>
 </PageLayout>

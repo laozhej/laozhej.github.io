@@ -898,3 +898,80 @@ html { --site-press: .62; }
 html[data-theme="ema"] { --site-press: .74; }
 html:is([data-theme="endfield"], [data-theme="arknights"]) { --site-press: .7; }
 body[data-blank] :where(a[href], button:not(:disabled), summary, [role="button"]):not(main:has(.ak-hero, .ef-hero) *):active { filter: opacity(var(--site-press)); }
+
+/* Header About dropdown (2026-12-02, owner's choice): clicking About always opens /about/; on desktop fine-pointer
+   layouts a native popover submenu offers About this space and Friend links. Phones hide the toggle so the 5-item
+   touch header stays untouched. */
+.site-nav-group { position: relative; display: inline-flex; align-items: stretch; anchor-name: --site-nav-about; }
+.site-nav-toggle { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.site-nav-toggle svg { transition: transform 180ms ease; }
+.site-nav-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+html[data-motion-paused="true"] .site-nav-toggle svg { transition: none; }
+@media (prefers-reduced-motion: reduce) { .site-nav-toggle svg { transition: none; } }
+@media (hover: none) { .site-nav-toggle { display: none; } }
+
+@supports not selector(:popover-open) {
+  .site-nav-panel[popover]:not(.\:popover-open) { display: none; }
+}
+.site-nav-panel[popover] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  inline-size: min(17.5rem, calc(100dvw - 1.5rem));
+  block-size: auto;
+  opacity: 0;
+  translate: 0 -6px;
+}
+@supports (position-area: block-end) {
+  .site-nav-panel[popover] {
+    position: fixed;
+    position-anchor: --site-nav-about;
+    inset: auto;
+    margin: 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    margin-block-start: 8px;
+  }
+}
+@supports not (position-area: block-end) {
+  .site-nav-panel[popover] {
+    position: fixed;
+    margin: 0;
+  }
+}
+/* Bridge the vertical gap above the panel so moving from the About link into the submenu never closes the hover preview. */
+.site-nav-panel[popover]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 12px;
+}
+.site-nav-panel[popover]:not(:is(:popover-open, .\:popover-open)) { display: none; }
+.site-nav-panel[popover]:is(:popover-open, .\:popover-open) { display: block; opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused="true"]) .site-nav-panel[popover] {
+    transition: opacity 170ms cubic-bezier(.16, 1, .3, 1), translate 190ms cubic-bezier(.16, 1, .3, 1), display 190ms, overlay 190ms;
+    transition-behavior: allow-discrete;
+  }
+  @starting-style {
+    html:not([data-motion-paused="true"]) .site-nav-panel[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+.site-nav-list { list-style: none; margin: 0; padding: 0; }
+.site-nav-entry { display: flex; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px; text-decoration: none; color: inherit; }
+.site-nav-copy { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; flex: 1; text-align: start; }
+.site-nav-title { font-weight: 700; font-size: var(--blank-fs-sm, .875rem); line-height: 1.3; }
+.site-nav-desc { font-size: var(--blank-fs-xs, .75rem); line-height: 1.45; }
+.site-nav-no { flex: none; font-variant-numeric: tabular-nums; }
+.site-nav-arrow { flex: none; display: inline-flex; align-items: center; }
+@media (forced-colors: active) {
+  .site-nav-surface { border: 1px solid CanvasText; }
+  .site-nav-entry[aria-current="page"] { outline: 2px solid Highlight; }
+}

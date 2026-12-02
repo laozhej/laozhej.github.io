@@ -637,6 +637,84 @@ html[data-theme="ema"] .site-handle-burst i:nth-child(5) { --dx: 39px; --dy: -15
   html:not([data-motion-paused="true"])[data-theme="ema"] .site-handle[data-state="copied"] .site-handle-burst i { animation: ema-handle-blossom 900ms cubic-bezier(.2, .7, .3, 1) both; }
 }
 
+/* About dropdown in the header (2026-12-02): clicking About opens /about/; desktop fine-pointer layouts show a chevron
+   and hover-preview the frosted sakura submenu (About + Friend links). Phones hide the toggle and keep the 5 round icons. */
+html[data-theme="ema"] .ema-nav-group { align-items:center; border-radius:999px; transition:color 180ms ease,background-color 180ms ease,box-shadow 180ms ease; }
+html[data-theme="ema"] .ema-nav-group > a { padding:7px 4px 7px 13px; background:transparent; box-shadow:none; }
+html[data-theme="ema"] .ema-nav-toggle { min-height:46px; padding:0 11px 0 3px; border-radius:0 999px 999px 0; color:var(--blank-muted); transition:color 180ms ease; }
+html[data-theme="ema"] .ema-nav-group[data-ema-group-active="true"] { color:var(--ema-pink); background:color-mix(in srgb,var(--ema-blush) 80%,transparent); box-shadow:inset 0 -2px 0 var(--ema-pink-soft); }
+html[data-theme="ema"] .ema-nav-group[data-ema-group-active="true"] > a,
+html[data-theme="ema"] .ema-nav-group[data-ema-group-active="true"] .ema-nav-toggle { color:var(--ema-pink); background:transparent; box-shadow:none; }
+html[data-theme="ema"] .ema-nav-group[data-ema-group-active="true"] .ema-nav-hint { opacity:1; }
+html[data-theme="ema"] .ema-nav-group[data-nav-open="true"],
+html[data-theme="ema"] .ema-nav-group:focus-within { background:var(--ema-blush); }
+@media (hover:hover) and (pointer:fine) {
+  html[data-theme="ema"] .ema-nav-group:hover { background:var(--ema-blush); }
+  html[data-theme="ema"] .ema-nav-group > a:hover { background:transparent; }
+  html[data-theme="ema"] .ema-nav-toggle:hover { color:var(--ema-pink); }
+}
+@media (hover:none) {
+  html[data-theme="ema"] .ema-nav-group > a { padding:7px 13px; }
+}
+@media (max-width:1260px) {
+  html[data-theme="ema"] .ema-nav-group > a { padding:7px 3px 7px 10px; }
+  html[data-theme="ema"] .ema-nav-toggle { padding:0 8px 0 2px; }
+}
+@media (max-width:760px) {
+  html[data-theme="ema"] .ema-nav-toggle { display:none; }
+  html[data-theme="ema"] .ema-nav-group,
+  html[data-theme="ema"] .ema-nav-group[data-ema-group-active="true"],
+  html[data-theme="ema"] .ema-nav-group:focus-within { background:transparent; box-shadow:none; }
+  html[data-theme="ema"] .ema-nav-group > a { width:44px; padding:0; }
+  html[data-theme="ema"] .ema-nav-group[data-ema-group-active="true"] > a { color:var(--ema-pink); background:color-mix(in srgb,var(--ema-blush) 72%,transparent); box-shadow:none; }
+  html[data-theme="ema"][data-color-mode="dark"] .ema-nav-group[data-ema-group-active="true"] > a { background:color-mix(in srgb,var(--ema-pink) 22%,transparent); box-shadow:none; }
+}
+@media (max-width:339px) {
+  html[data-theme="ema"] .ema-nav-group > a { width:40px; }
+}
+html[data-theme="ema"] .ema-nav-panel .site-nav-surface {
+  background:color-mix(in srgb,var(--ema-card) 92%,transparent);
+  color:var(--blank-ink);
+  border:1px solid var(--ema-line-strong);
+  border-radius:var(--ema-r-md);
+  padding:6px;
+  box-shadow:var(--ema-shadow-panel);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  backdrop-filter:blur(20px) saturate(1.6);
+  font-family:var(--blank-serif);
+}
+html[data-theme="ema"][data-color-mode="dark"] .ema-nav-panel .site-nav-surface {
+  background:color-mix(in srgb,var(--ema-card) 90%,transparent);
+  border-color:rgba(255,255,255,.12);
+}
+html[data-theme="ema"] .ema-nav-panel .site-nav-list { display:grid; gap:3px; }
+html[data-theme="ema"] .ema-nav .ema-nav-panel a {
+  display:flex; grid-template-columns:none; align-items:center; gap:10px;
+  width:100%; min-height:48px; padding:9px 11px; border-radius:10px;
+  color:var(--blank-ink); background:transparent; box-shadow:none;
+  white-space:normal; letter-spacing:0;
+  transition:background-color 160ms ease,color 160ms ease;
+}
+html[data-theme="ema"] .ema-nav-panel .site-nav-icon {
+  display:grid; place-items:center; flex:none;
+  width:30px; height:30px; border-radius:50%;
+  background:var(--ema-blush); color:var(--ema-pink);
+}
+html[data-theme="ema"] .ema-nav-panel .site-nav-title { font-family:var(--blank-serif); font-weight:600; }
+html[data-theme="ema"] .ema-nav-panel .site-nav-desc { color:var(--blank-muted); font-family:var(--blank-sans); }
+html[data-theme="ema"] .ema-nav-panel .site-nav-arrow { color:var(--blank-muted); }
+html[data-theme="ema"] .ema-nav .ema-nav-panel a[aria-current="page"],
+html[data-theme="ema"] .ema-nav .ema-nav-panel a:focus-visible { background:var(--ema-blush); color:var(--ema-pink); box-shadow:none; }
+html[data-theme="ema"] .ema-nav .ema-nav-panel a[aria-current="page"] .site-nav-arrow { color:var(--ema-pink); }
+@media (hover:hover) and (pointer:fine) {
+  html[data-theme="ema"] .ema-nav .ema-nav-panel a:hover { background:var(--ema-blush); color:var(--ema-pink); }
+  html[data-theme="ema"] .ema-nav .ema-nav-panel a:hover .site-nav-arrow { color:var(--ema-pink); }
+}
+html[data-motion-paused="true"][data-theme="ema"] :is(.ema-nav-group,.ema-nav-toggle,.ema-nav-panel a) { transition:none; }
+@media (prefers-reduced-motion:reduce) {
+  html[data-theme="ema"] :is(.ema-nav-group,.ema-nav-toggle,.ema-nav-panel a) { transition:none; }
+}
+
 /* ---------- Tap targets (2026-11-26, at the owner's request, as on Endfield and Blank) ----------
    Whatever can be pressed answers over at least 44px. Where the layout leaves room this is an empty ::before or ::after
    around the control and nothing looks different; where controls sat too close together they were spaced out: the

@@ -159,7 +159,7 @@ export function mountEndfield(doc, win) {
 
   // 4. Changing page: the accent block in the header travels from the section just left to the current one.
   const nav = doc.querySelector(".ef-nav");
-  const currentItem = () => nav?.querySelector('a[aria-current="page"]');
+  const currentItem = () => nav?.querySelector(':scope > a[aria-current="page"], :scope > .ef-nav-group[data-ef-group-active="true"]');
   const slide = () => {
     const from = leftNav;
     leftNav = null;

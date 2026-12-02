@@ -123,7 +123,7 @@ function installPaging(doc, win, moving) {
       return;
     }
     const nav = doc.querySelector(".ak-nav");
-    const item = nav?.querySelector('a[aria-current="page"]');
+    const item = nav?.querySelector(':scope > a[aria-current="page"], :scope > .ak-nav-group[data-ak-group-active="true"]');
     Object.assign(paging, { at: win.performance.now(), transition: event.viewTransition, nav: nav && item ? navBox(item, nav) : null });
   });
 }
@@ -316,7 +316,7 @@ export function mountArknights(doc, win) {
   paging = null;
   const nav = doc.querySelector(".ak-nav");
   if (from?.transition && moving() && win.performance.now() - from.at < 2000) {
-    const item = nav?.querySelector('a[aria-current="page"]');
+    const item = nav?.querySelector(':scope > a[aria-current="page"], :scope > .ak-nav-group[data-ak-group-active="true"]');
     if (item) {
       const to = navBox(item, nav);
       const shift = from.nav ? navShift(from.nav, to) : [0, 0, 0];

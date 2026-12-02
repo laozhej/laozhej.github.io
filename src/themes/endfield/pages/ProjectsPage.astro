@@ -7,6 +7,7 @@
 // from the shared project data (dates are read from each capture's recorded caption); the filter hooks are those of the
 // other Works pages and appear under the same condition.
 import { Icon } from "astro-icon/components";
+import GitHubHeatmap from "@/core/components/GitHubHeatmap.astro";
 import { getSiteContent } from "@/core/i18n/content";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
 import { getPublishedPosts } from "@/core/content/blog";
@@ -140,6 +141,9 @@ const cards = projectEntries.map((project, index) => {
         ))}
       </div>
       {filterable && <div class="ef-noresult" data-site-empty hidden><p>{t("projects.empty")}</p><button class="ef-button ef-button--quiet" type="button" data-site-reset>{t("projects.reset")}<Icon name="tabler:arrow-right" size={17} aria-hidden="true" /></button></div>}
+    </section>
+    <section class="ef-page-body site-heatmap-section" aria-labelledby="github-heatmap-heading">
+      <GitHubHeatmap locale={locale} t={t} headingLevel="h2" />
     </section>
   </div>
 </PageLayout>

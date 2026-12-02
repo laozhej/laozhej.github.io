@@ -578,6 +578,9 @@ html[data-theme="ema"] .site-serendipity-action { border-radius:var(--ema-r-pill
 html[data-theme="ema"] .site-serendipity-action.is-primary { border-color:var(--ema-pink); background:var(--ema-pink); color:var(--ema-on-pink); }
 html[data-theme="ema"] .site-serendipity-action:hover { border-color:var(--ema-pink); background:var(--ema-pink); color:var(--ema-on-pink); }
 html[data-theme="ema"] .site-heatmap { border:1px solid var(--blank-line); border-radius:var(--ema-r-md); background:var(--ema-card); box-shadow:var(--ema-shadow-flat); }
+html[data-theme="ema"] .site-heatmap-profile { border-radius:var(--ema-r-pill); border-color:var(--ema-pink-soft); background:var(--ema-card); color:var(--blank-ink); }
+html[data-theme="ema"] .site-heatmap-profile:hover,
+html[data-theme="ema"] .site-heatmap-profile:focus-visible { border-color:var(--ema-pink); background:var(--ema-pink); color:var(--ema-on-pink); }
 html[data-theme="ema"] .site-code-fold { border-color:var(--blank-line); border-radius:0 0 var(--ema-r-sm) var(--ema-r-sm); background:var(--ema-card); color:var(--ema-pink); }
 html[data-theme="ema"] .site-code-fold:hover { background:var(--ema-pink); border-color:var(--ema-pink); color:var(--ema-on-pink); }
 

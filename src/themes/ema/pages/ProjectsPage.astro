@@ -6,6 +6,7 @@
 // and meta (mode, size, capture date) and the numbers follow the gallery's order. Everything comes from the
 // shared project data; the filter hooks are those of Blank's Works page and appear under the same condition.
 import ProjectJournalLinks from "@/core/components/ProjectJournalLinks.astro";
+import GitHubHeatmap from "@/core/components/GitHubHeatmap.astro";
 import { Icon } from "astro-icon/components";
 import { getSiteContent } from "@/core/i18n/content";
 import { getThemedI18n as getI18n } from "@/core/themes/i18n";
@@ -97,5 +98,8 @@ const sheets = projectEntries.map((project, index) => {
       ))}
     </div>
     {filterable && <div class="blank-empty-results" data-site-empty hidden><p>{t("projects.empty")}</p><button class="blank-text-link" type="button" data-site-reset>{t("projects.reset")} <Icon name="tabler:arrow-right" size={17} /></button></div>}
+  </section>
+  <section class="site-heatmap-section" aria-labelledby="github-heatmap-heading">
+    <GitHubHeatmap locale={locale} t={t} headingLevel="h2" />
   </section>
 </PageLayout>

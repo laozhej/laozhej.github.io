@@ -7,14 +7,15 @@ interface Props {
   description: string;
   count?: string;
   unit?: string;
+  syncHead?: string;
 }
-const { index, title, label, description, count, unit } = Astro.props;
+const { index, title, label, description, count, unit, syncHead } = Astro.props;
 ---
 <header class:list={["blank-page-head", Astro.props.class]}>
   <p class="blank-kicker"><span>{index}</span> / {label}</p>
   <div class="blank-page-heading">
     <h1>{title}<span aria-hidden="true">.</span></h1>
-    {count && <p class="blank-page-count"><strong>{count}</strong><span>{unit}</span></p>}
+    {count && <p class="blank-page-count"><strong data-site-head-count={syncHead} data-site-head-pad={syncHead ? "2" : undefined}>{count}</strong><span data-site-head-unit={syncHead}>{unit}</span></p>}
     <slot name="art" />
   </div>
   <p class="blank-page-description">{description}</p>

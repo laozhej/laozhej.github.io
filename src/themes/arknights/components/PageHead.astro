@@ -4,7 +4,7 @@
 // section's fixed English word set large, with the page's own name on the signal plate; the count is shown on a dot-matrix
 // board like the homepage's latest record, but in ink, so the signal stays the one large field of colour on each page.
 // Everything shown is a real field: the section number and word, the page's name and description, and the count.
-import { dotMatrix } from "../lib/matrix.mjs";
+import { dotMatrix, glyphs } from "../lib/matrix.mjs";
 
 interface Props {
   index: string;
@@ -17,8 +17,10 @@ interface Props {
   ghost: string;
   // Extra annotation fields after the section word (real values only).
   notes?: string[];
+  // Optional filter scope name (e.g. "works") to keep the tally synced with active filters.
+  syncHead?: string;
 }
-const { index, word, label, description, count, unit, ghost, notes = [] } = Astro.props;
+const { index, word, label, description, count, unit, ghost, notes = [], syncHead } = Astro.props;
 const host = Astro.site?.host ?? "";
 const digits = String(count).padStart(2, "0");
 const board = dotMatrix(digits);
@@ -33,7 +35,7 @@ const board = dotMatrix(digits);
   </div>
   <p class="ak-tally">
     <span class="ak-tally-head" aria-hidden="true"><span>Index</span><span>// {index}</span></span>
-    <svg class="ak-tally-board" viewBox={`-0.5 -0.5 ${board.width + 1} ${board.height + 1}`} aria-hidden="true" focusable="false">
+    <svg class="ak-tally-board" viewBox={`-0.5 -0.5 ${board.width + 1} ${board.height + 1}`} aria-hidden="true" focusable="false" data-ak-tally-board={syncHead} data-ak-glyphs={syncHead ? JSON.stringify(glyphs) : undefined}>
       {board.rows.map((row) => (
         <g style={`--r:${row.y}`}>
           {row.off.map((x) => <rect class="ak-tally-off" x={x + 0.12} y={row.y + 0.12} width="0.76" height="0.76" />)}
@@ -41,6 +43,6 @@ const board = dotMatrix(digits);
         </g>
       ))}
     </svg>
-    <span class="ak-tally-foot"><b>{digits}</b> {unit}</span>
+    <span class="ak-tally-foot"><b data-site-head-count={syncHead} data-site-head-pad={syncHead ? "2" : undefined}>{digits}</b> <span data-site-head-unit={syncHead}>{unit}</span></span>
   </p>
 </section>

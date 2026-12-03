@@ -14,7 +14,7 @@
   --k-tint-gold: #f1e7d4;
   --k-tint-mint: #e2eee8;
   --k-terminal-bg: rgba(255, 253, 249, .96);
-  --k-terminal-ink: #7d5f73;
+  --k-terminal-ink: #533b4c;
   --k-accent: #a64c77;
   --k-shadow: 0 14px 34px rgba(120, 72, 96, .12);
   --k-cue-bg: rgba(255, 253, 249, .96);
@@ -53,7 +53,7 @@ html[data-color-mode="dark"] #ema-stage {
   --k-tint-gold: #38322a;
   --k-tint-mint: #2a3632;
   --k-terminal-bg: rgba(42, 40, 51, .82);
-  --k-terminal-ink: #e2c6d6;
+  --k-terminal-ink: #ead5e2;
   --k-accent: #f2aec8;
   --k-shadow: 0 14px 34px rgba(0, 0, 0, .35);
   --k-cue-bg: rgba(42, 40, 51, .82);
@@ -381,7 +381,8 @@ html[data-color-mode="dark"] #ema-stage .k-avatar { background: radial-gradient(
   color: var(--ema-pink);
 }
 
-/* Stage mode (wide fine pointers with motion on): the reference's pull-and-dock reveal. */
+/* Stage mode (wide fine pointers with motion on): unified avatar + card pull-and-dock layer so the avatar
+   stays strictly in the left lane beside the card on every scroll frame and never crosses Ema's torso/skirt. */
 #ema-stage[data-mode="stage"] .k-stage { height: 100svh; min-height: 600px; }
 #ema-stage[data-mode="stage"] .k-hero { position: sticky; top: 0; height: 100%; }
 #ema-stage[data-mode="stage"] .k-profile {
@@ -389,25 +390,19 @@ html[data-color-mode="dark"] #ema-stage .k-avatar { background: radial-gradient(
   width: min(680px, calc(100% - 32px)); max-width: none; gap: 0;
   opacity: var(--profile-opacity, 0);
   transform: translate(-50%, calc(-50% + var(--avatar-y, 56vh))) scale(var(--avatar-scale, .78));
+  transform-origin: 0% 50%;
   pointer-events: none;
-  transition: opacity 240ms ease, transform 520ms cubic-bezier(.2, 1.25, .32, 1);
+  transition: opacity 240ms ease, transform 520ms cubic-bezier(.22, 1, .36, 1);
   will-change: transform, opacity;
 }
-#ema-stage[data-mode="stage"] .k-stage.is-docked .k-profile { transition: opacity 220ms ease, transform 680ms cubic-bezier(.18, 1.08, .25, 1); }
-#ema-stage[data-mode="stage"] .k-avatar { pointer-events: auto; }
-#ema-stage[data-mode="stage"] .k-stage.is-docked .k-avatar { transform: translateX(-10px); }
+#ema-stage[data-mode="stage"] .k-stage.is-docked .k-profile { transition: opacity 220ms ease, transform 620ms cubic-bezier(.22, 1, .36, 1); }
+#ema-stage[data-mode="stage"] .k-avatar { pointer-events: auto; transform: translateX(-10px); }
 #ema-stage[data-mode="stage"] .k-card {
-  width: 0; max-width: 0; min-height: 0; margin-left: 0; padding: 0; border-width: 0; overflow: hidden;
-  opacity: 0; transform: translateX(-28px) scaleX(.72); transform-origin: left center;
-  transition: width 760ms cubic-bezier(.18, 1.08, .25, 1), max-width 760ms cubic-bezier(.18, 1.08, .25, 1),
-    min-height 760ms cubic-bezier(.18, 1.08, .25, 1), margin-left 760ms cubic-bezier(.18, 1.08, .25, 1),
-    padding 420ms ease 90ms, border-width 260ms ease 90ms, opacity 240ms ease 120ms,
-    transform 760ms cubic-bezier(.18, 1.08, .25, 1);
-}
-#ema-stage[data-mode="stage"] .k-stage.is-docked .k-card {
   width: min(400px, calc(100vw - 210px)); max-width: 400px; min-height: 156px; margin-left: 16px;
-  padding: 16px 18px 15px; border-width: 2px; opacity: 1; pointer-events: auto; transform: none;
+  padding: 16px 18px 15px; border-width: 2px; overflow: hidden;
+  opacity: 1; transform: none; pointer-events: none;
 }
+#ema-stage[data-mode="stage"] .k-stage.is-docked .k-card { pointer-events: auto; }
 #ema-stage[data-mode="stage"] .k-stage.is-docked .k-slate { opacity: 0; }
 html.is-ema-stage-locked, html.is-ema-cover-locked { overflow-y: hidden; scroll-behavior: auto; }
 .k-cover { position: fixed; z-index: 48; inset: 0; background: var(--blank-paper); pointer-events: none; }
@@ -416,21 +411,48 @@ html.is-ema-stage-locked, html.is-ema-cover-locked { overflow-y: hidden; scroll-
 /* ---------- Chapter rail ---------- */
 #ema-stage .k-rail {
   --leaf-w: clamp(340px, 40vw, 680px); --rail-gutter: clamp(28px, 4vw, 72px);
+  --k-rail-bg: color-mix(in srgb, var(--k-card) 72%, var(--blank-paper));
   position: relative; padding: 32px 0 40px; overflow: clip;
-  background: color-mix(in srgb, var(--k-card) 72%, var(--blank-paper));
+  background: var(--k-rail-bg);
   border-top: 1px solid var(--blank-line);
 }
 #ema-stage .k-rail-stage { width: 100%; overflow: clip; }
 #ema-stage .k-rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 var(--rail-gutter) 20px; }
 #ema-stage .k-rail-head h2 { margin: 8px 0 0; font: 400 var(--blank-fs-2xl, 28px)/1.45 var(--blank-serif); letter-spacing: .04em; color: var(--blank-ink); }
+#ema-stage .k-rail-controls { display: flex; align-items: flex-end; gap: 16px; flex: none; }
 #ema-stage .k-rail-status { position: relative; flex: none; min-width: 96px; padding-bottom: 12px; text-align: right; font: var(--blank-fs-xs, 12px)/1.4 var(--blank-mono); color: var(--blank-muted); }
 #ema-stage .k-rail-status::before,
 #ema-stage .k-rail-progress { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--blank-line); }
 #ema-stage .k-rail-progress { background: var(--ema-pink); transform: scaleX(0); transform-origin: left; }
+#ema-stage .k-rail-arrows { display: inline-flex; gap: 8px; }
+#ema-stage .k-rail-arrows button {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--ema-line-strong); border-radius: 50%;
+  background: var(--k-card); color: var(--blank-ink); cursor: pointer;
+  box-shadow: 2px 3px 0 var(--k-tint-pink);
+  transition: border-color 180ms ease, background-color 180ms ease, opacity 180ms ease, transform 160ms var(--blank-ease);
+}
+#ema-stage .k-rail-arrows button:disabled { opacity: .38; cursor: not-allowed; box-shadow: none; }
+#ema-stage .k-rail-arrows button:focus-visible { outline: 2px solid var(--ema-pink); outline-offset: 3px; }
+#ema-stage .k-rail-viewport { position: relative; width: 100%; overflow: clip; }
+#ema-stage .k-rail-viewport::before,
+#ema-stage .k-rail-viewport::after {
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: 3; width: clamp(44px, 5.5vw, 96px);
+  pointer-events: none; opacity: 0; transition: opacity 220ms ease;
+}
+#ema-stage .k-rail-viewport::before { left: 0; background: linear-gradient(90deg, var(--k-rail-bg) 0%, transparent 100%); }
+#ema-stage .k-rail-viewport::after { right: 0; background: linear-gradient(270deg, var(--k-rail-bg) 0%, transparent 100%); }
+#ema-stage .k-rail[data-can-prev="true"] .k-rail-viewport::before { opacity: 1; }
+#ema-stage .k-rail[data-can-next="true"] .k-rail-viewport::after { opacity: 1; }
 #ema-stage .k-track {
   position: relative; display: flex; gap: 28px; width: 100%; padding: 12px var(--rail-gutter) 18px;
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-gutter);
   scrollbar-width: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  #ema-stage .k-track { cursor: grab; }
+  #ema-stage .k-rail.is-dragging .k-track,
+  #ema-stage .k-rail.is-dragging .k-leaf { cursor: grabbing; user-select: none; }
 }
 #ema-stage .k-track::-webkit-scrollbar { display: none; }
 #ema-stage .k-track:focus-visible { outline: 2px solid var(--ema-pink); outline-offset: -4px; }
@@ -458,6 +480,15 @@ html.is-ema-stage-locked, html.is-ema-cover-locked { overflow-y: hidden; scroll-
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 20%;
 }
+@keyframes k-plate-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+#ema-stage .k-plate-art:not([data-img-loaded="true"]) {
+  background: linear-gradient(110deg, color-mix(in srgb, var(--ema-pink-soft) 34%, var(--ema-blush)) 30%, color-mix(in srgb, var(--ema-pink-soft) 68%, var(--k-card)) 50%, color-mix(in srgb, var(--ema-pink-soft) 34%, var(--ema-blush)) 70%) 50% 0 / 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused="true"]) #ema-stage .k-plate-art:not([data-img-loaded="true"]) {
+    animation: k-plate-shimmer 1.6s ease-in-out infinite;
+  }
+}
 #ema-stage .k-leaf[data-plate="journal"] .k-plate-art { object-position: 50% 18%; }
 #ema-stage .k-leaf[data-plate="works"] .k-plate-art { object-position: 50% 10%; }
 #ema-stage .k-leaf[data-plate="games"] .k-plate-art { object-position: 50% 42%; }
@@ -478,6 +509,7 @@ html[data-color-mode="dark"] #ema-stage .k-plate-art { filter: brightness(.92) c
 #ema-stage .k-leaf-arrow { position: absolute; right: 22px; bottom: 22px; color: var(--ema-pink); }
 #ema-stage .k-rail[data-mode="scroll"] { height: var(--rail-runway); padding: 0; }
 #ema-stage .k-rail[data-mode="scroll"] .k-rail-stage { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding: clamp(86px, 10svh, 118px) 0 clamp(22px, 4svh, 44px); }
+#ema-stage .k-rail[data-mode="scroll"] .k-rail-viewport { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 #ema-stage .k-rail[data-mode="scroll"] .k-track { flex: 1 1 0; min-height: 0; width: max-content; overflow: visible; padding-block: 12px; scroll-snap-type: none; }
 #ema-stage .k-rail[data-mode="scroll"] .k-leaf { height: 100%; min-height: 0; }
 #ema-stage .k-rail[data-mode="scroll"] .k-plate { min-height: 0; }
@@ -668,7 +700,7 @@ html:has(#ema-stage .ema-notice[open]) { overflow: hidden; }
 @keyframes k-terminal-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
 
 @media (hover: hover) and (pointer: fine) {
-  #ema-stage :is(.k-theatre-buttons button, .x):hover { border-color: var(--ema-pink); background: var(--ema-blush); }
+  #ema-stage :is(.k-theatre-buttons button, .k-rail-arrows button:not(:disabled), .x):hover { border-color: var(--ema-pink); background: var(--ema-blush); }
   #ema-stage .k-note-open:hover { transform: translateY(-2px) rotate(1deg); box-shadow: 5px 6px 0 var(--k-tint-pink); }
   #ema-stage .k-leaf:hover .k-leaf-arrow { color: var(--ema-lav); }
   #ema-stage .k-card-links .social-circle:hover { background: var(--ema-pink); border-color: var(--ema-pink); color: var(--ema-on-pink); }
@@ -812,7 +844,8 @@ html:has(#ema-stage .ema-notice[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   #ema-stage .k-frame, #ema-stage .k-plate, #ema-stage .k-stamp, #ema-stage .k-copy,
-  #ema-stage .k-rain-again, #ema-stage .k-rain-again svg { transition: none; }
+  #ema-stage .k-rain-again, #ema-stage .k-rain-again svg,
+  #ema-stage .k-rail-arrows button, #ema-stage .k-rail-viewport::before, #ema-stage .k-rail-viewport::after { transition: none; }
   #ema-stage .k-rain-again:active { transform: none; }
   #ema-stage { --k-theatre-nudge: 0px; }
   #ema-stage .k-leaf[data-active] .k-plate, #ema-stage .k-leaf[data-active] .k-stamp { transform: rotate(-12deg); }
@@ -820,7 +853,7 @@ html:has(#ema-stage .ema-notice[open]) { overflow: hidden; }
   #ema-stage .k-caret, #ema-stage .k-cue-arrows i { animation: none; }
 }
 html[data-motion-paused="true"] #ema-stage :is(.k-caret, .k-cue-arrows i) { animation: none; }
-html[data-motion-paused="true"] #ema-stage :is(.k-rain-again, .k-rain-again svg) { transition: none; }
+html[data-motion-paused="true"] #ema-stage :is(.k-rain-again, .k-rain-again svg, .k-rail-arrows button, .k-rail-viewport::before, .k-rail-viewport::after) { transition: none; }
 html[data-motion-paused="true"] #ema-stage .k-rain-again:active { transform: none; }
 
 /* Motion (2026-11-27, owner's request to add and refine motion).

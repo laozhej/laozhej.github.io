@@ -305,12 +305,21 @@ html[data-theme="endfield"]:not([data-color-mode="dark"]) .ef-project-shot .is-d
 }
 @media(prefers-reduced-motion:reduce) { [data-endfield] .site-theme-dock>summary::before { transition:none; } }
 
-/* Entrance: short and mechanical, one sequence under a second. Content stays visible without it. */
+/* Theme-matched cover skeleton shimmer: industrial surface sweep while covers load; clears once loaded. */
+@keyframes ef-shimmer { from { background-position:100% 0; } to { background-position:0% 0; } }
+:is(.ef-project-shot img,.ef-coll img.blank-work-cover,.ef-device-figure img,.ef-revision-frame img,.ef-window-art img,.ef-reel-poster,.ef-roster-face img):not([data-img-loaded="true"]) { background:linear-gradient(110deg,color-mix(in srgb,var(--ef-ink) 6%,var(--ef-chip)) 30%,color-mix(in srgb,var(--ef-ink) 17%,var(--ef-chip)) 50%,color-mix(in srgb,var(--ef-ink) 6%,var(--ef-chip)) 70%) 50% 0/300% 100%; }
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion-paused="true"]) :is(.ef-project-shot img,.ef-coll img.blank-work-cover,.ef-device-figure img,.ef-revision-frame img,.ef-window-art img,.ef-reel-poster,.ef-roster-face img):not([data-img-loaded="true"]) { animation:ef-shimmer 1.5s ease-in-out infinite; }
+}
+
+/* Entrance: short and mechanical, one sequence under a second. Titles paint complete on frame 0 without clipping. */
 @keyframes ef-drive { from { clip-path:inset(-.2em 100% -.2em 0); } to { clip-path:inset(-.2em -5% -.2em 0); } }
+@keyframes ef-title-settle { from { opacity:.88; transform:translateY(8px); } to { opacity:1; transform:none; } }
 @keyframes ef-come { from { opacity:0; transform:translateY(14px); } }
-html:not([data-motion-paused="true"]) [data-ef-enter] :is(.ef-fields,.ef-wordmark-hero>span,.ef-marker) { animation:ef-drive .52s var(--ef-mech) backwards; }
-html:not([data-motion-paused="true"]) [data-ef-enter] .ef-wordmark-hero .ef-plate { animation-delay:140ms; }
-html:not([data-motion-paused="true"]) [data-ef-enter] .ef-marker { animation-delay:280ms; }
+html:not([data-motion-paused="true"]) [data-ef-enter] :is(.ef-fields,.ef-statement .ef-marker) { animation:ef-drive .52s var(--ef-mech) backwards; }
+html:not([data-motion-paused="true"]) [data-ef-enter] .ef-wordmark-hero>span { animation:ef-title-settle .42s var(--ef-snap) backwards; }
+html:not([data-motion-paused="true"]) [data-ef-enter] .ef-wordmark-hero .ef-plate { animation-delay:80ms; }
+html:not([data-motion-paused="true"]) [data-ef-enter] .ef-statement .ef-marker { animation-delay:280ms; }
 html:not([data-motion-paused="true"]) [data-ef-enter] :is(.ef-intro,.ef-hero-actions,.ef-frame) { animation:ef-come .4s var(--ef-snap) backwards; }
 html:not([data-motion-paused="true"]) [data-ef-enter] .ef-intro { animation-delay:320ms; }
 html:not([data-motion-paused="true"]) [data-ef-enter] .ef-hero-actions { animation-delay:365ms; }
@@ -407,9 +416,9 @@ html[data-color-mode="dark"] .ef-nav[data-ef-sliding="go"] a[aria-current="page"
 @media(prefers-reduced-motion:no-preference) {
   html:not([data-motion-paused="true"]) .ef-button:hover::after { animation:ef-edge .3s var(--ef-mech); }
 
-  /* Opening an inner page: the title drives in and its signal block switches on; the count, the note and the first rows follow.
+  /* Opening an inner page: the title settles without horizontal clipping and its signal block follows; the count, note and first rows follow.
      The whole sequence stays under a second. Rows lower down are simply there. */
-  html:not([data-motion-paused="true"]) .ef-content .blank-page-heading h1 { animation:ef-drive .52s var(--ef-mech) backwards; }
+  html:not([data-motion-paused="true"]) .ef-content .blank-page-heading h1 { animation:ef-title-settle .42s var(--ef-snap) backwards; }
   html:not([data-motion-paused="true"]) .ef-content .blank-page-heading h1>span { animation:ef-on 1ms linear .6s backwards; }
   html:not([data-motion-paused="true"]) .ef-content :is(.blank-page-head>.blank-kicker,.blank-page-count,.blank-page-description) { animation:ef-come .4s var(--ef-snap) backwards; }
   html:not([data-motion-paused="true"]) .ef-content .blank-page-count { animation-delay:120ms; }
@@ -624,6 +633,7 @@ html[data-theme="endfield"].ef-moding::view-transition-old(root),html[data-theme
 .ef-coll .blank-shelf-preview-head h2 .blank-row-number::before { content:"// "; }
 .ef-coll .blank-shelf-preview-count { font:600 13px/1.6 var(--ef-ui); font-stretch:112%; color:var(--ef-ink-2); }
 .ef-coll .blank-shelf-preview-count strong { font:700 20px/1 var(--ef-ui); font-stretch:100%; color:var(--ef-ink); }
+.ef-coll .blank-shelf-preview-order { padding:2px 8px; border:0; background:var(--ef-chip); color:var(--ef-ink-2); font:600 11.5px/1.5 var(--ef-ui); font-stretch:112%; letter-spacing:.06em; }
 .ef-coll .blank-collection-note { font:600 13px/1.7 var(--ef-text); color:var(--ef-ink-2); }
 .ef-coll .blank-collection-note::before { content:"// " / ""; font-family:var(--ef-ui); }
 @media(hover:hover) and (pointer:fine) {

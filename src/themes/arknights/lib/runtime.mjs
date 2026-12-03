@@ -512,6 +512,41 @@ export function mountArknights(doc, win) {
   const restoreLabels = () => [...labels.keys()].forEach(restore);
   cleanups.push(restoreLabels);
 
+  // Keep an opt-in PageHead dot-matrix tally board (e.g. Works filter) synced with the active filtered count.
+  on(doc, "site:collection-count", (event) => {
+    const scope = event.detail?.scope;
+    const digits = event.detail?.padded;
+    if (!scope || !digits) return;
+    const svg = doc.querySelector(`svg[data-ak-tally-board="${scope}"]`);
+    if (!svg?.dataset?.akGlyphs) return;
+    let map;
+    try { map = JSON.parse(svg.dataset.akGlyphs); } catch { return; }
+    const figures = [...String(digits)].filter((ch) => map[ch]);
+    if (!figures.length) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const width = figures.length * 5 + (figures.length - 1);
+    svg.setAttribute("viewBox", `-0.5 -0.5 ${width + 1} 8`);
+    const frag = doc.createDocumentFragment();
+    for (let y = 0; y < 7; y++) {
+      const g = doc.createElementNS(NS, "g");
+      g.setAttribute("style", `--r:${y}`);
+      figures.forEach((ch, idx) => {
+        const left = idx * 6;
+        [...map[ch][y]].forEach((cell, x) => {
+          const rect = doc.createElementNS(NS, "rect");
+          rect.setAttribute("class", cell === "#" ? "ak-tally-on" : "ak-tally-off");
+          rect.setAttribute("x", String(left + x + 0.12));
+          rect.setAttribute("y", String(y + 0.12));
+          rect.setAttribute("width", "0.76");
+          rect.setAttribute("height", "0.76");
+          g.append(rect);
+        });
+      });
+      frag.append(g);
+    }
+    svg.replaceChildren(frag);
+  });
+
   // 7. Motion paused: whatever is running shows its final state at once, sectors not yet reached are simply there, and
   // the board's cells go back to their places.
   on(doc, "site:motion-change", () => {

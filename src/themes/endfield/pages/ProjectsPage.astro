@@ -53,8 +53,8 @@ const cards = projectEntries.map((project, index) => {
 ---
 <PageLayout title={`${t("nav.projects")} | ${site.name}`} description={t("projects.description")} bleed>
   <div class="ef-page ef-works">
-    <PageHead index="02" word="Works" label={t("projects.label")} description={t("projects.intro")} count={projectEntries.length} unit={unit("common.projects", projectEntries.length)} />
-    <section class="ef-page-body" data-site-collection data-site-lightbox
+    <PageHead index="02" word="Works" label={t("projects.label")} description={t("projects.intro")} count={projectEntries.length} unit={unit("common.projects", projectEntries.length)} syncHead="works" />
+    <section class="ef-page-body" data-site-collection data-site-sync-head="works" data-site-lightbox
       data-lightbox-open={t("article.lightboxOpen")}
       data-lightbox-label={t("article.lightboxLabel")}
       data-lightbox-close={t("article.lightboxClose")}
@@ -70,7 +70,7 @@ const cards = projectEntries.map((project, index) => {
         </form>
       )}
       <div class="ef-devices" data-site-entries>
-        {cards.map(({ project, number, leads, revisions, journal, params, serial }) => (
+        {cards.map(({ project, number, leads, revisions, journal, params, serial }, cardIndex) => (
           <article id={project.id} class="ef-device" data-site-entry data-category={project.line} aria-labelledby={`${project.id}-title`}>
             <div class="ef-device-frame"><div class="ef-device-card">
               <div class="ef-device-head">
@@ -85,7 +85,7 @@ const cards = projectEntries.map((project, index) => {
                 <div class="ef-device-shot">
                   {leads.map((shot, at) => (
                     <figure class:list={["ef-device-figure", leads.length > 1 && (at === 0 ? "is-light" : "is-dark")]}>
-                      <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={at === 0 ? "eager" : "lazy"} fetchpriority={at === 0 ? "high" : undefined} decoding="async" />
+                      <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={cardIndex === 0 || at === 0 ? "eager" : "lazy"} fetchpriority={cardIndex === 0 && at === 0 ? "high" : undefined} decoding="async" />
                       {shot.meta && <figcaption><span class="ef-tag">{shot.number}</span><span>{caption(shot.label)}</span><small>{caption(shot.meta)}</small></figcaption>}
                     </figure>
                   ))}

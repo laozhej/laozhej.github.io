@@ -37,8 +37,8 @@ const sheets = projectEntries.map((project, index) => {
 });
 ---
 <PageLayout title={`${t("nav.projects")} | ${site.name}`} description={t("projects.description")}>
-  <PageHead title="Works" label={t("projects.label")} description={t("projects.intro")} count={pad(projectEntries.length)} unit={unit("common.projects", projectEntries.length)} />
-  <section class="ema-works" data-site-collection data-site-lightbox
+  <PageHead title="Works" label={t("projects.label")} description={t("projects.intro")} count={pad(projectEntries.length)} unit={unit("common.projects", projectEntries.length)} syncHead="works" />
+  <section class="ema-works" data-site-collection data-site-sync-head="works" data-site-lightbox
     data-lightbox-open={t("article.lightboxOpen")}
     data-lightbox-label={t("article.lightboxLabel")}
     data-lightbox-close={t("article.lightboxClose")}
@@ -54,7 +54,7 @@ const sheets = projectEntries.map((project, index) => {
     )}
     {filterable && <div class="blank-list-heading"><span class="blank-kicker">PROJECT INDEX</span><output data-site-count aria-live="polite" aria-atomic="true">{projectEntries.length} {unit("common.projects", projectEntries.length)}</output></div>}
     <div class="ema-works-list" data-site-entries>
-      {sheets.map(({ project, number, leads, contacts, direction }) => (
+      {sheets.map(({ project, number, leads, contacts, direction }, sheetIndex) => (
         <article id={project.id} class:list={["ema-works-entry", { "has-plate": leads.length > 0 }]} data-site-entry data-category={project.line}>
           <span class="ema-works-no blank-row-number" aria-hidden="true">{number}</span>
           <header class="ema-works-head">
@@ -66,7 +66,7 @@ const sheets = projectEntries.map((project, index) => {
             <div class="ema-works-plate">
               {leads.map((shot, at) => (
                 <figure class:list={["ema-works-lead", leads.length > 1 && (at === 0 ? "is-light" : "is-dark")]}>
-                  <div class="ema-works-mat"><img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={at === 0 ? "eager" : "lazy"} decoding="async" /></div>
+                  <div class="ema-works-mat"><img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={sheetIndex === 0 || at === 0 ? "eager" : "lazy"} decoding="async" /></div>
                   {shot.meta && <figcaption><b>{shot.number}</b><span>{caption(shot.label)}</span><small>{caption(shot.meta)}</small></figcaption>}
                 </figure>
               ))}

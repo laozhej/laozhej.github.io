@@ -48,8 +48,8 @@ const files = projectEntries.map((project, index) => {
 ---
 <PageLayout title={`${t("nav.projects")} | ${site.name}`} description={t("projects.description")} bleed>
   <div class="ak-page ak-works">
-    <PageHead index="02" word="Works" ghost="Practice" label={t("projects.label")} description={t("projects.intro")} count={projectEntries.length} unit={unit("common.projects", projectEntries.length)} />
-    <section class="ak-sector ak-pagebody" data-site-collection data-site-lightbox
+    <PageHead index="02" word="Works" ghost="Practice" label={t("projects.label")} description={t("projects.intro")} count={projectEntries.length} unit={unit("common.projects", projectEntries.length)} syncHead="works" />
+    <section class="ak-sector ak-pagebody" data-site-collection data-site-sync-head="works" data-site-lightbox
       data-lightbox-open={t("article.lightboxOpen")}
       data-lightbox-label={t("article.lightboxLabel")}
       data-lightbox-close={t("article.lightboxClose")}
@@ -65,7 +65,7 @@ const files = projectEntries.map((project, index) => {
         </form>
       )}
       <div class="ak-work-list" data-site-entries>
-        {files.map(({ project, number, leads, contacts, journal, specs }) => (
+        {files.map(({ project, number, leads, contacts, journal, specs }, projectIndex) => (
           <article id={project.id} class="ak-work" data-site-entry data-category={project.line} aria-labelledby={`${project.id}-title`}>
             <p class="ak-work-bar" aria-hidden="true"><span>File // {number}</span><span>{project.id}</span></p>
             <div class="ak-work-sheet">
@@ -73,7 +73,7 @@ const files = projectEntries.map((project, index) => {
                 <div class="ak-viewfinder">
                   {leads.map((shot, at) => (
                     <figure class:list={["ak-viewfinder-shot", leads.length > 1 && (at === 0 ? "is-light" : "is-dark")]}>
-                      <span class="ak-viewfinder-frame"><img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={at === 0 ? "eager" : "lazy"} fetchpriority={at === 0 ? "high" : undefined} decoding="async" /></span>
+                      <span class="ak-viewfinder-frame"><img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={projectIndex === 0 || at === 0 ? "eager" : "lazy"} fetchpriority={projectIndex === 0 && at === 0 ? "high" : undefined} decoding="async" /></span>
                       {shot.meta && <figcaption><b>{shot.number}</b><span>{caption(shot.label)}</span><small>{caption(shot.meta)}</small></figcaption>}
                     </figure>
                   ))}

@@ -215,11 +215,12 @@ html[data-theme="endfield"]:not([data-color-mode="dark"]) .ef-device-figure.is-d
 /* Collection: the shared structure (theme.css "Collection") under the theme's head. */
 .ef-page.ef-coll .ef-page-body .blank-collection { padding-top:0; }
 
-/* Opening: the head drives in and its number settles (lib/runtime.mjs); the band runs out after it. */
+/* Opening: the head settles without clipping the title and its number settles (lib/runtime.mjs); the band runs out after it. */
 @keyframes ef-band { from { clip-path:inset(0 100% 0 0); } }
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-motion-paused="true"]) .ef-pagehead[data-ef-enter] :is(.ef-fields,.ef-pagehead-word,.ef-pagehead-label) { animation:ef-drive .52s var(--ef-mech) backwards; }
-  html:not([data-motion-paused="true"]) .ef-pagehead[data-ef-enter] .ef-pagehead-label { animation-delay:140ms; }
+  html:not([data-motion-paused="true"]) .ef-pagehead[data-ef-enter] .ef-fields { animation:ef-drive .52s var(--ef-mech) backwards; }
+  html:not([data-motion-paused="true"]) .ef-pagehead[data-ef-enter] :is(.ef-pagehead-word,.ef-pagehead-label) { animation:ef-title-settle .42s var(--ef-snap) backwards; }
+  html:not([data-motion-paused="true"]) .ef-pagehead[data-ef-enter] .ef-pagehead-label { animation-delay:80ms; }
   html:not([data-motion-paused="true"]) .ef-pagehead[data-ef-enter] :is(.ef-pagehead-intro,.ef-pagehead-count) { animation:ef-come .4s var(--ef-snap) backwards; }
   html:not([data-motion-paused="true"]) .ef-pagehead[data-ef-enter] .ef-pagehead-intro { animation-delay:240ms; }
   html:not([data-motion-paused="true"]) .ef-pagehead[data-ef-enter] .ef-pagehead-count { animation-delay:120ms; }

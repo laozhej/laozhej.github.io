@@ -558,6 +558,7 @@ html[data-yuimi-visibility="hidden"] body[data-blank] *::after { animation-play-
 .blank-shelf-preview-head h2 { display: flex; align-items: baseline; gap: 12px; font: 400 var(--blank-fs-2xl, 1.875rem)/1.3 var(--blank-serif); }
 .blank-shelf-preview-count { color: var(--blank-muted); font-size: var(--blank-fs-sm, .8125rem); }
 .blank-shelf-preview-count strong { margin-right: 4px; color: var(--blank-ink); font: 400 var(--blank-fs-lg, 1.25rem)/1 var(--blank-serif); }
+.blank-shelf-preview-order { padding: 2px 8px; border: 1px solid var(--blank-line); color: var(--blank-muted); font: var(--blank-fs-xs, .72rem)/1.4 var(--blank-mono); }
 .blank-shelf-preview-head .blank-text-link { margin-left: auto; }
 .blank-collection-note { color: var(--blank-muted); font-size: var(--blank-fs-sm, .875rem); line-height: 1.8; }
 
@@ -578,6 +579,18 @@ html[data-yuimi-visibility="hidden"] body[data-blank] *::after { animation-play-
 .blank-work-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .blank-work-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 10px; object-fit: cover; background: var(--blank-soft); }
 .blank-work.is-tall .blank-work-cover { aspect-ratio: 2 / 3; }
+/* Cover skeleton shimmer: prevents solid white/black blank boxes while images load; clears once loaded. */
+@keyframes site-skel-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+:is(img.blank-work-cover, img.blank-project-thumb):not([data-img-loaded="true"]) {
+  --site-skel-a: color-mix(in srgb, var(--blank-ink) 7%, var(--blank-soft));
+  --site-skel-b: color-mix(in srgb, var(--blank-ink) 16%, var(--blank-soft));
+  background: linear-gradient(110deg, var(--site-skel-a) 30%, var(--site-skel-b) 50%, var(--site-skel-a) 70%) 50% 0 / 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused="true"]) :is(img.blank-work-cover, img.blank-project-thumb):not([data-img-loaded="true"]) {
+    animation: site-skel-shimmer 1.6s ease-in-out infinite;
+  }
+}
 .blank-work-meta { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--blank-muted); font: var(--blank-fs-xs, .6875rem)/1.7 var(--blank-mono); }
 .blank-work-title { margin: 0; font: 400 var(--blank-fs-lg, 1.125rem)/1.45 var(--blank-serif); }
 .blank-work-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }

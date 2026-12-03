@@ -189,6 +189,7 @@ body[data-arknights] ::selection { background:var(--ak-signal); color:var(--ak-o
 .ak-head-no { font:600 clamp(3.6rem,7vw,5.6rem)/.78 var(--ak-display); font-variant-numeric:tabular-nums; color:var(--ak-number); }
 .ak-head h2 { margin:0; font-size:clamp(1.55rem,3vw,2.25rem); font-weight:800; line-height:1.25; }
 .ak-head .ak-eyebrow::before { content:""; display:inline-block; width:7px; height:7px; margin-right:8px; background:var(--ak-signal); vertical-align:.1em; }
+.ak-head .ak-eyebrow-note { display:inline-block; margin-left:10px; padding-left:10px; border-left:1px solid var(--ak-rule); color:var(--ak-ink-2); letter-spacing:.06em; text-transform:none; }
 .ak-lede { margin:0 0 18px; color:var(--ak-ink-2); }
 .ak-empty { margin:0; padding:22px; border:1px dashed var(--ak-rule); color:var(--ak-ink-2); }
 
@@ -399,16 +400,26 @@ a.ak-panel:focus-visible { outline-offset:4px; }
   }
 }
 
-/* Entrance: short and hard-edged, one sequence under a second. Without it everything is simply there. */
+/* Theme-matched cover skeleton shimmer: replaces empty white/black frames while covers load; clears once loaded. */
+@keyframes ak-shimmer { from { background-position:100% 0; } to { background-position:0% 0; } }
+:is(.ak-project-shot img,.ak-coll img.blank-work-cover,.ak-viewfinder-frame img,.ak-contact-frame img,.ak-file-art img,.ak-reel-art img,.ak-roster-face img):not([data-img-loaded="true"]) { background:linear-gradient(110deg,color-mix(in srgb,var(--ak-ink) 8%,var(--ak-panel)) 30%,color-mix(in srgb,var(--ak-trace) 20%,var(--ak-panel)) 50%,color-mix(in srgb,var(--ak-ink) 8%,var(--ak-panel)) 70%) 50% 0/300% 100%; }
+.ak-panel-art img:not([data-img-loaded="true"]) { background:linear-gradient(110deg,#14181e 30%,#26343f 50%,#14181e 70%) 50% 0/300% 100%; }
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion-paused="true"]) :is(.ak-project-shot img,.ak-panel-art img,.ak-coll img.blank-work-cover,.ak-viewfinder-frame img,.ak-contact-frame img,.ak-file-art img,.ak-reel-art img,.ak-roster-face img):not([data-img-loaded="true"]) { animation:ak-shimmer 1.5s ease-in-out infinite; }
+}
+
+/* Entrance: short and hard-edged, one sequence under a second. Titles paint complete on frame 0 without clipping. */
 @keyframes ak-wipe { from { clip-path:inset(-.25em 100% -.25em 0); } to { clip-path:inset(-.25em -4% -.25em 0); } }
+@keyframes ak-title-settle { from { opacity:.88; transform:translateY(8px); } to { opacity:1; transform:none; } }
 @keyframes ak-rise { from { opacity:0; transform:translateY(12px); } }
 @keyframes ak-board { from { clip-path:inset(0 0 100% 0); } to { clip-path:inset(-12px); } }
 @keyframes ak-gather { from { opacity:0; transform:translate(calc(var(--sx,0) * 1px),calc(var(--sy,0) * 1px)); } 30% { opacity:1; } }
 @keyframes ak-focus { from { opacity:0; scale:1.08; } }
 @keyframes ak-ghost-in { from { opacity:0; translate:8% 0; } }
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-motion-paused="true"]) [data-ak-enter] :is(.ak-annot,.ak-title>span) { animation:ak-wipe .5s var(--ak-cut) backwards; }
-  html:not([data-motion-paused="true"]) [data-ak-enter] .ak-title-plate { animation-delay:120ms; }
+  html:not([data-motion-paused="true"]) [data-ak-enter] .ak-annot { animation:ak-wipe .5s var(--ak-cut) backwards; }
+  html:not([data-motion-paused="true"]) [data-ak-enter] .ak-title>span { animation:ak-title-settle .42s var(--ak-out) backwards; }
+  html:not([data-motion-paused="true"]) [data-ak-enter] .ak-title-plate { animation-delay:80ms; }
   html:not([data-motion-paused="true"]) [data-ak-enter] :is(.ak-statement,.ak-intro,.ak-cta,.ak-index) { animation:ak-rise .42s var(--ak-out) backwards; }
   html:not([data-motion-paused="true"]) [data-ak-enter] .ak-statement { animation-delay:220ms; }
   html:not([data-motion-paused="true"]) [data-ak-enter] .ak-intro { animation-delay:280ms; }
@@ -421,8 +432,8 @@ a.ak-panel:focus-visible { outline-offset:4px; }
   html:not([data-motion-paused="true"]) [data-ak-enter] .ak-dot { animation:ak-gather .74s var(--ak-out) backwards; animation-delay:calc(360ms + var(--r) * 45ms + var(--sd,0ms)); }
   html:not([data-motion-paused="true"]) [data-ak-enter]>.ak-lattice { animation:ak-focus 1.6s var(--ak-out) backwards; }
   html:not([data-motion-paused="true"]) [data-ak-enter]>.ak-ghost--hero::before { animation:ak-ghost-in 1.2s var(--ak-out) .1s backwards; }
-  /* Inner pages: the title is wiped in and its bar follows. */
-  html:not([data-motion-paused="true"]) .ak-content .blank-page-heading h1 { animation:ak-wipe .5s var(--ak-cut) backwards; }
+  /* Inner pages: the title settles without horizontal clipping and its bar follows. */
+  html:not([data-motion-paused="true"]) .ak-content .blank-page-heading h1 { animation:ak-title-settle .42s var(--ak-out) backwards; }
   html:not([data-motion-paused="true"]) .ak-content .blank-page-heading h1::after { transform-origin:left; animation:ak-bar .42s var(--ak-cut) .3s backwards; }
   html:not([data-motion-paused="true"]) .ak-content :is(.blank-page-head>.blank-kicker,.blank-page-count,.blank-page-description) { animation:ak-rise .4s var(--ak-out) backwards; }
   html:not([data-motion-paused="true"]) .ak-content .blank-page-count { animation-delay:120ms; }
@@ -635,6 +646,7 @@ html[data-theme="arknights"][data-color-mode="dark"] .ak-coll .blank-work-cover 
 .ak-coll .blank-shelf-preview-head h2 .blank-row-number { color:var(--ak-number); }
 .ak-coll .blank-shelf-preview-count { font:500 12px/1.6 var(--ak-mono); letter-spacing:.06em; color:var(--ak-ink-2); }
 .ak-coll .blank-shelf-preview-count strong { font:500 22px/1 var(--ak-display); color:var(--ak-number); }
+.ak-coll .blank-shelf-preview-order { padding:2px 8px; border:1px solid var(--ak-rule); color:var(--ak-ink-2); font:500 11.5px/1.5 var(--ak-mono); letter-spacing:.06em; }
 .ak-coll .blank-collection-note { font:500 12px/1.8 var(--ak-mono); letter-spacing:.04em; color:var(--ak-ink-2); }
 .ak-coll .blank-collection-note::before { content:"// " / ""; }
 .ak-shelf-scan { position:absolute; left:0; top:0; z-index:5; width:100%; height:2px; background:#19cff2; box-shadow:0 0 16px 3px #19cff259; view-transition-name:ak-shelf-scan; pointer-events:none; }

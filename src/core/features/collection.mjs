@@ -95,7 +95,28 @@ export function mountCollection(root, win) {
     for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.siteCategory === state.category));
     if (input && input.value !== state.query) input.value = state.query;
     if (clear) clear.hidden = !state.query;
-    if (count) count.textContent = `${visible} ${visible === 1 ? (root.dataset.unitOne ?? root.dataset.unit) : root.dataset.unit}`;
+    const unitText = visible === 1 ? (root.dataset.unitOne ?? root.dataset.unit) : root.dataset.unit;
+    if (count) count.textContent = `${visible} ${unitText}`;
+    // Opt-in header count sync (e.g. Works page): keeps the page head tally matched with active category filters.
+    const headScope = root.dataset.siteSyncHead;
+    if (headScope && doc?.querySelectorAll) {
+      for (const el of doc.querySelectorAll(`[data-site-head-count="${headScope}"]`)) {
+        const padWidth = Number(el.dataset.siteHeadPad) || 0;
+        el.textContent = String(visible).padStart(padWidth, "0");
+      }
+      for (const el of doc.querySelectorAll(`[data-site-head-unit="${headScope}"]`)) {
+        el.textContent = unitText;
+      }
+      for (const el of doc.querySelectorAll(`[data-site-head-combined="${headScope}"]`)) {
+        el.textContent = `${visible} ${unitText}`;
+      }
+      if (typeof CustomEvent === "function") {
+        root.dispatchEvent?.(new CustomEvent("site:collection-count", {
+          bubbles: true,
+          detail: { scope: headScope, count: visible, padded: String(visible).padStart(2, "0"), total: entries.length },
+        }));
+      }
+    }
     // "No matches" is for filtered-out entries; an empty collection shows its own message.
     if (empty) empty.hidden = visible > 0 || entries.length === 0;
     if (writeUrl) {

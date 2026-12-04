@@ -23,6 +23,8 @@
 
 ## 1. 现状
 
+- 博客「游戏评价」收录了站主的《魔法使之夜》短评（2026-08-18）。四种语言的文章都在文末附有 Steam 商店卡片和直达链接。
+
 - **博客链接预览**（2026-12-03，分支 `codex/blog-link-previews`）。站主确认预览只用于文章正文。Steam 游戏、YouTube 视频和公开 X 帖子的链接独立成段时会展开，四套主题和四种语言均可使用。用法见 [THEMES.md 的文章链接预览](THEMES.md#文章链接预览)。
 
 - **已完成**（2026-11-30，PR #128，分支 `claude/agents-shared-base`）：PR #127 之后，AGENTS.md「Shared data and architecture」里“终末地、明日方舟的内页和几个樱色档案页面用 Blank 的页面组件，改 Blank 要检查这三套”这句已经不对。站主同意现在改（频道 #409）：改成四套主题共用的底层在 `src/core`（`styles/base.css` 和 `components/` 里的致谢、404、页头、收藏卡片），改它们要检查四套主题；Blank 目录以外只有 Blank 自己的路由和 `PageLayout.astro` 引用它，由 `tests/blank-removable.test.mjs` 守着。只改了这一句，网站构建产物不变。

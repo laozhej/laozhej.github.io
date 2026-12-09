@@ -26,6 +26,10 @@ PADORU の場面は、実はゲーム本編には入っていない。台湾の�
 
 https://www.youtube.com/watch?v=efdN69QscAg
 
+bilibili で見るなら、2019 年に転載されたものがこちら。
+
+https://www.bilibili.com/video/BV18J411t7tA/
+
 2011 年 12 月 11 日、YouTube ユーザーの ugroundz1 がこの切り抜きを投稿した。タイトルは「Merry Christmas」、長さは 12 秒、説明文は「Because it can't be helped.」（しょうがないよね）の一文だけ。これを書いている時点で、再生回数は約 241 万回だ。
 
 12 秒しかない。それでも、のちに作られた 10 時間ループや、リミックスや、別のキャラクターに歌わせた版の多くは、この 12 秒から切り出されている。

@@ -221,7 +221,7 @@ html:not([data-site-js="true"]) .site-toc-progress { display: none; }
   border: 0;
 }
 .blog-preview--steam { max-inline-size: 646px; }
-.blog-preview--youtube > iframe {
+:is(.blog-preview--youtube, .blog-preview--bilibili) > iframe {
   block-size: auto;
   min-block-size: 200px;
   aspect-ratio: 16 / 9;

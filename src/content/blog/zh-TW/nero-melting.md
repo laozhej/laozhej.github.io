@@ -26,6 +26,10 @@ PADORU 那一段其實不在遊戲本篇裡。根據聯合新聞網遊戲頻道 
 
 https://www.youtube.com/watch?v=efdN69QscAg
 
+想在 B 站看的話，這裡有一份 2019 年的轉載：
+
+https://www.bilibili.com/video/BV18J411t7tA/
+
 2011 年 12 月 11 日，YouTube 使用者 ugroundz1 上傳了這段剪輯。標題就叫「Merry Christmas」，全長 12 秒，說明欄只有一句「Because it can't be helped.」（沒辦法嘛）。到我寫這篇的時候，觀看次數大約 241 萬。
 
 12 秒很短。後來那些循環十小時的、重新混音的、換成別的角色來唱的版本，素材大多是從這一段剪出來的。

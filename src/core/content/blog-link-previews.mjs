@@ -2,6 +2,7 @@ import { blogPreviewMessages } from "../i18n/blog-preview-messages.mjs";
 
 const steamLanguages = { "zh-CN": "schinese", "zh-TW": "tchinese", ja: "japanese", en: "english" };
 const youtubeOrigins = new Set(["https://youtube.com", "https://www.youtube.com", "https://m.youtube.com"]);
+const bilibiliOrigins = new Set(["https://bilibili.com", "https://www.bilibili.com", "https://m.bilibili.com"]);
 const xOrigins = new Set(["https://x.com", "https://www.x.com", "https://twitter.com", "https://www.twitter.com", "https://mobile.twitter.com"]);
 
 function startSeconds(value) {
@@ -36,6 +37,20 @@ function getPreview(href, locale) {
     return { provider: "youtube", src: src.href };
   }
 
+  if (bilibiliOrigins.has(origin)) {
+    const bvid = /^\/video\/(BV[1-9A-HJ-NP-Za-km-z]{10})\/?$/.exec(pathname)?.[1];
+    if (bvid) {
+      const src = new URL("https://player.bilibili.com/player.html");
+      src.searchParams.set("bvid", bvid);
+      const page = Number(searchParams.get("p"));
+      src.searchParams.set("p", String(Number.isSafeInteger(page) && page > 0 ? page : 1));
+      src.searchParams.set("autoplay", "0");
+      const start = startSeconds(searchParams.get("t") ?? "");
+      if (Number.isSafeInteger(start) && start > 0) src.searchParams.set("t", String(start));
+      return { provider: "bilibili", src: src.href };
+    }
+  }
+
   if (xOrigins.has(origin)) {
     const post = /^\/(?:[\w]+\/status|i\/web\/status)\/(\d+)(?:\/(?:photo|video)\/\d+)?\/?$/.exec(pathname);
     if (post) return { provider: "x", id: post[1] };
@@ -52,7 +67,7 @@ function renderPreview(preview, href, locale) {
     ? element("div", { "data-site-x-post": id, "data-site-x-title": title })
     : element("iframe", {
         src, title, loading: "lazy", referrerPolicy: "strict-origin-when-cross-origin",
-        ...(provider === "youtube"
+        ...(provider === "youtube" || provider === "bilibili"
           ? { width: 640, height: 360, allow: "fullscreen; picture-in-picture", allowFullScreen: true }
           : { width: 646, height: 190 }),
       });

@@ -25,7 +25,10 @@
 
 - 博客「游戏评价」收录了站主的《魔法使之夜》短评（2026-08-18）。四种语言的文章都在文末附有 Steam 商店卡片和直达链接。
 
-- **博客链接预览**（2026-12-03，分支 `codex/blog-link-previews`）。站主确认预览只用于文章正文。Steam 游戏、YouTube 视频和公开 X 帖子的链接独立成段时会展开，四套主题和四种语言均可使用。用法见 [THEMES.md 的文章链接预览](THEMES.md#文章链接预览)。
+- **已完成**（2026-12-09，PR #138，分支 `content/nero-melting`）：站主要求写一篇「尼禄要融化的」文章，结合每年圣诞前「玛丽亚·凯莉解冻」的梗。文章《每年圣诞节前，尼禄都要融化一次》放在「兴趣收藏」，四种语言都有，附 PADORU 原视频（YouTube，ugroundz1，2011-12-11）。事实依据 YouTube 页面、联合新闻网游戏频道 2019-12-03 的文章和几篇娱乐媒体报道；文中第一人称的看法和结尾「这个站的主人也叫 Nero」由 Claude Code 起草，站主看过后自己合并（`e4bb5b4`）。线上四种语言页面已核对。
+- **哔哩哔哩链接预览**（2026-12-09，分支 `claude/bilibili-preview`）：站主让在这篇文章的 YouTube 链接下面补上 B 站链接（BV18J411t7tA，香風ラテ 2019-12-19 的转载），并问 B 站链接能不能像 YouTube 一样展开。文章链接预览加了哔哩哔哩：`bilibili.com/video/BV…` 独立成段时展开成播放器，不自动播放，追踪参数不带进播放器（细节见 THEMES.md「文章链接预览」）。
+
+- **博客链接预览**（2026-12-03，分支 `codex/blog-link-previews`）。站主确认预览只用于文章正文。Steam 游戏、YouTube 视频、哔哩哔哩视频（2026-12-09 加入）和公开 X 帖子的链接独立成段时会展开，四套主题和四种语言均可使用。用法见 [THEMES.md 的文章链接预览](THEMES.md#文章链接预览)。
 
 - **已完成**（2026-11-30，PR #128，分支 `claude/agents-shared-base`）：PR #127 之后，AGENTS.md「Shared data and architecture」里“终末地、明日方舟的内页和几个樱色档案页面用 Blank 的页面组件，改 Blank 要检查这三套”这句已经不对。站主同意现在改（频道 #409）：改成四套主题共用的底层在 `src/core`（`styles/base.css` 和 `components/` 里的致谢、404、页头、收藏卡片），改它们要检查四套主题；Blank 目录以外只有 Blank 自己的路由和 `PageLayout.astro` 引用它，由 `tests/blank-removable.test.mjs` 守着。只改了这一句，网站构建产物不变。
 - **已完成**（2026-11-30，PR #127，分支 `claude/blank-shared-split`）：站主决定把 Blank 换成一套全新的主题，并选了“现在先拆共用部分”（第 8 节第 26 问）。另外三套主题原来借用的 Blank 部分移到了 `src/core`，Blank 本身照常上线，主题列表不变：

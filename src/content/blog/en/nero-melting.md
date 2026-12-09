@@ -26,6 +26,10 @@ Most of the yearly thawing goes back to this clip.
 
 https://www.youtube.com/watch?v=efdN69QscAg
 
+If you'd rather watch on Bilibili, here is a 2019 repost.
+
+https://www.bilibili.com/video/BV18J411t7tA/
+
 YouTube user ugroundz1 uploaded it on December 11, 2011. It's called "Merry Christmas," it runs 12 seconds, and the description is one line: "Because it can't be helped." As I write this, it has about 2.41 million views.
 
 Twelve seconds isn't much. Still, most of what came later, the ten-hour loops, the remixes, the versions sung by other characters, was cut from those twelve seconds.

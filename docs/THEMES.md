@@ -213,17 +213,19 @@ URL 参数 `q`、`category`、`sort` 由公共核心读写，保留当前语言�
 
 ### 文章链接预览
 
-在博客 Markdown 正文里把 Steam 游戏、YouTube 视频或公开 X 帖子的链接独立放成一段，前后留空行。例如：
+在博客 Markdown 正文里把 Steam 游戏、YouTube 视频、哔哩哔哩视频或公开 X 帖子的链接独立放成一段，前后留空行。例如：
 
 ```markdown
 https://store.steampowered.com/app/620/Portal_2/
 
 https://www.youtube.com/watch?v=M7lc1UVf-VE
 
+https://www.bilibili.com/video/BV18J411t7tA/
+
 https://x.com/Interior/status/507185938620219395
 ```
 
-Steam 卡片显示平台提供的价格及折扣。YouTube 支持常用的分享链接及起播时间，读者可在文章里播放。X 也接受 `twitter.com` 的帖子链接。预览下方保留原页面链接。想用普通链接时，写成 `[链接文字](URL)`。
+Steam 卡片显示平台提供的价格及折扣。YouTube 支持常用的分享链接及起播时间，读者可在文章里播放。哔哩哔哩只认 `bilibili.com/video/BV…` 形式的链接（`b23.tv` 短链和 av 号不展开），保留分 P（`p`）和起播秒数（`t`），其余参数（如 `vd_source`）不带进播放器；播放器不自动播放（`autoplay=0`），界面只有中文。X 也接受 `twitter.com` 的帖子链接。预览下方保留原页面链接。想用普通链接时，写成 `[链接文字](URL)`。
 
 ### 文章评论（2026-11-29）
 

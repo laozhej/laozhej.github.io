@@ -332,3 +332,49 @@ test("typing leaves the rows where they are, so a theme's row entrance does not 
   assert.deepEqual(c.nodes.entries.children.map((node) => node.id), ["first", "third", "second"]);
   cleanup();
 });
+
+test("Works opt-in head count syncs with category filters (padded, unit, combined, and count event)", () => {
+  const c = collection("arknights", false);
+  const b = browser("https://example.com/projects/");
+  c.root.dataset.unit = "projects";
+  c.root.dataset.unitOne = "project";
+  c.root.dataset.siteSyncHead = "works";
+  const headNum = element({ dataset: { siteHeadPad: "2" }, textContent: "03" });
+  const headUnit = element({ textContent: "projects" });
+  const headCombined = element({ textContent: "3 projects" });
+  const seen = [];
+  c.root.addEventListener("site:collection-count", (e) => seen.push(e.detail));
+  c.root.ownerDocument = {
+    documentElement: { dataset: {} },
+    querySelectorAll(sel) {
+      if (sel === '[data-site-head-count="works"]') return [headNum];
+      if (sel === '[data-site-head-unit="works"]') return [headUnit];
+      if (sel === '[data-site-head-combined="works"]') return [headCombined];
+      return [];
+    },
+  };
+  const cleanup = mountCollection(c.root, b.win);
+  assert.equal(headNum.textContent, "03");
+  assert.equal(headUnit.textContent, "projects");
+  assert.equal(headCombined.textContent, "3 projects");
+
+  // Filter to "notes" (2 entries)
+  c.buttons[1].dispatchEvent(new Event("click"));
+  assert.equal(headNum.textContent, "02");
+  assert.equal(headUnit.textContent, "projects");
+  assert.equal(headCombined.textContent, "2 projects");
+  assert.equal(seen.at(-1).padded, "02");
+
+  // Filter to "code" (1 entry -> singular unit)
+  c.buttons[2].dispatchEvent(new Event("click"));
+  assert.equal(headNum.textContent, "01");
+  assert.equal(headUnit.textContent, "project");
+  assert.equal(headCombined.textContent, "1 project");
+
+  // Back to "all" (3 entries)
+  c.buttons[0].dispatchEvent(new Event("click"));
+  assert.equal(headNum.textContent, "03");
+  assert.equal(headUnit.textContent, "projects");
+  assert.equal(headCombined.textContent, "3 projects");
+  cleanup();
+});

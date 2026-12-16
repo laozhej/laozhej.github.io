@@ -20,13 +20,31 @@ export function mountRail(root, win, { paused = () => false } = {}) {
   const items = rail ? [...rail.querySelectorAll('[data-k-leaf]')] : [];
   const position = rail?.querySelector('[data-k-rail-position]');
   const progress = rail?.querySelector('[data-k-rail-progress]');
+  const prevBtn = rail?.querySelector('[data-k-rail-prev]');
+  const nextBtn = rail?.querySelector('[data-k-rail-next]');
   const idle = { refresh() {}, cleanup() {} };
   if (!rail || !stage || !track || !items.length) return idle;
   const fine = win.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
   let frame = 0, scrollMode = false, travel = 0, active = -1;
+  let dragging = false, moved = false, dragPointer = null, dragStartX = 0, dragStartPos = 0, suppressClick = false;
   const offsets = () => items.map((item, index) => (index === 0 ? 0 : index === items.length - 1 ? travel
     : clamp(item.offsetLeft + item.offsetWidth / 2 - stage.clientWidth / 2, 0, travel)));
   const top = () => rail.getBoundingClientRect().top + win.scrollY;
+  const syncControls = (left) => {
+    const canPrev = travel > 2 && left > 2;
+    const canNext = travel > 2 && left < travel - 2;
+    rail.dataset.canPrev = String(canPrev);
+    rail.dataset.canNext = String(canNext);
+    const activeEl = rail.ownerDocument?.activeElement;
+    if (prevBtn) {
+      prevBtn.disabled = !canPrev;
+      if (!canPrev && activeEl === prevBtn && nextBtn && !nextBtn.disabled) nextBtn.focus();
+    }
+    if (nextBtn) {
+      nextBtn.disabled = !canNext;
+      if (!canNext && activeEl === nextBtn && prevBtn && !prevBtn.disabled) prevBtn.focus();
+    }
+  };
   const select = (index) => {
     if (active === index) return;
     active = index;
@@ -39,8 +57,19 @@ export function mountRail(root, win, { paused = () => false } = {}) {
     if (scrollMode) track.style.transform = `translate3d(${(-left).toFixed(1)}px, 0, 0)`;
     if (progress) progress.style.transform = `scaleX(${travel ? left / travel : 0})`;
     select(left <= 1 ? 0 : left >= travel - 1 ? items.length - 1 : nearestIndex(offsets(), left));
+    syncControls(left);
   };
   const schedule = () => { if (!frame) frame = win.requestAnimationFrame(update); };
+  const goTo = (index) => {
+    const target = clamp(index, 0, items.length - 1);
+    const dest = clamp(offsets()[target], 0, travel);
+    const behavior = paused() ? 'instant' : 'smooth';
+    if (scrollMode) win.scrollTo({ top: top() + dest, behavior });
+    else track.scrollTo({ left: dest, behavior });
+    schedule();
+  };
+  const onPrev = () => { goTo((active < 0 ? 0 : active) - 1); };
+  const onNext = () => { goTo((active < 0 ? 0 : active) + 1); };
   const measure = () => {
     const enabled = fine.matches && !paused() && items.length > 1;
     rail.dataset.mode = enabled ? 'scroll' : 'native';
@@ -66,8 +95,55 @@ export function mountRail(root, win, { paused = () => false } = {}) {
     schedule();
   };
   const onScroll = () => { if (scrollMode) schedule(); };
+  const onPointerDown = (event) => {
+    if (event.button !== 0 || event.pointerType === 'touch' || travel <= 2) return;
+    dragging = true;
+    moved = false;
+    suppressClick = false;
+    dragPointer = event.pointerId;
+    dragStartX = event.clientX;
+    dragStartPos = clamp(scrollMode ? win.scrollY - top() : track.scrollLeft, 0, travel);
+  };
+  const onPointerMove = (event) => {
+    if (!dragging || event.pointerId !== dragPointer) return;
+    const dx = event.clientX - dragStartX;
+    if (!moved && Math.abs(dx) < 6) return;
+    if (!moved) {
+      moved = true;
+      rail.classList.add('is-dragging');
+    }
+    const nextPos = clamp(dragStartPos - dx, 0, travel);
+    if (scrollMode) win.scrollTo({ top: top() + nextPos, behavior: 'instant' });
+    else track.scrollLeft = nextPos;
+    schedule();
+  };
+  const endDrag = (event) => {
+    if (!dragging || (event && event.pointerId !== undefined && event.pointerId !== dragPointer)) return;
+    dragging = false;
+    dragPointer = null;
+    rail.classList.remove('is-dragging');
+    if (moved) {
+      suppressClick = true;
+      win.setTimeout(() => { suppressClick = false; }, 0);
+    }
+  };
+  const onDragStart = (event) => { event.preventDefault(); };
+  const onTrackClick = (event) => {
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClick = false;
+  };
+  prevBtn?.addEventListener('click', onPrev);
+  nextBtn?.addEventListener('click', onNext);
   track.addEventListener('focusin', focusIn);
   track.addEventListener('scroll', schedule, { passive: true });
+  track.addEventListener('pointerdown', onPointerDown);
+  track.addEventListener('dragstart', onDragStart);
+  track.addEventListener('click', onTrackClick, true);
+  win.addEventListener('pointermove', onPointerMove, { passive: true });
+  win.addEventListener('pointerup', endDrag);
+  win.addEventListener('pointercancel', endDrag);
   win.addEventListener('scroll', onScroll, { passive: true });
   win.addEventListener('resize', measure, { passive: true });
   fine.addEventListener('change', measure);
@@ -77,12 +153,23 @@ export function mountRail(root, win, { paused = () => false } = {}) {
     cleanup() {
       win.cancelAnimationFrame(frame);
       delete rail.dataset.mode;
+      delete rail.dataset.canPrev;
+      delete rail.dataset.canNext;
+      rail.classList.remove('is-dragging');
       rail.style.removeProperty('--rail-runway');
       if (progress) progress.style.transform = '';
       track.style.transform = '';
       track.tabIndex = 0;
+      prevBtn?.removeEventListener('click', onPrev);
+      nextBtn?.removeEventListener('click', onNext);
       track.removeEventListener('focusin', focusIn);
       track.removeEventListener('scroll', schedule);
+      track.removeEventListener('pointerdown', onPointerDown);
+      track.removeEventListener('dragstart', onDragStart);
+      track.removeEventListener('click', onTrackClick, true);
+      win.removeEventListener('pointermove', onPointerMove);
+      win.removeEventListener('pointerup', endDrag);
+      win.removeEventListener('pointercancel', endDrag);
       win.removeEventListener('scroll', onScroll);
       win.removeEventListener('resize', measure);
       fine.removeEventListener('change', measure);

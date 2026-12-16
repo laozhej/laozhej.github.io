@@ -12,9 +12,14 @@ interface Props {
   unit: string;
   // Extra fields after the section word (real values only).
   notes?: string[];
+  // Optional filter scope name (e.g. "works") to keep the head count synced with active filters.
+  syncHead?: string;
+  // Show the number once (in the hollow figure) instead of repeating it in the unit line beside it.
+  hideUnitNumber?: boolean;
 }
-const { index, word, label, description, count, unit, notes = [] } = Astro.props;
+const { index, word, label, description, count, unit, notes = [], syncHead, hideUnitNumber = false } = Astro.props;
 const host = Astro.site?.host ?? "";
+const digits = String(count).padStart(2, "0");
 ---
 <section class="ef-pagehead" aria-labelledby="ef-page-title" data-ef-enter>
   <div class="ef-pagehead-inner">
@@ -24,8 +29,11 @@ const host = Astro.site?.host ?? "";
       <p class="ef-pagehead-intro">{description}</p>
     </div>
     <p class="ef-pagehead-count">
-      <span class="ef-hollow-no" aria-hidden="true">{String(count).padStart(2, "0")}</span>
-      <span class="ef-pagehead-unit"><small lang="en" aria-hidden="true">Count</small><span><b>{String(count).padStart(2, "0")}</b> {unit}</span></span>
+      <span class="ef-hollow-no" aria-hidden={hideUnitNumber ? undefined : "true"} data-site-head-count={syncHead} data-site-head-pad={syncHead ? "2" : undefined}>{digits}</span>
+      <span class="ef-pagehead-unit">
+        <small lang="en" aria-hidden="true">{hideUnitNumber ? "Total" : "Count"}</small>
+        <span>{!hideUnitNumber && <><b data-site-head-count={syncHead} data-site-head-pad={syncHead ? "2" : undefined}>{digits}</b> </>}<span data-site-head-unit={syncHead}>{unit}</span></span>
+      </span>
     </p>
   </div>
   <span class="ef-pagehead-band" aria-hidden="true"></span>

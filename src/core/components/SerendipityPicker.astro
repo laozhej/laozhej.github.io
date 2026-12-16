@@ -12,9 +12,10 @@ interface Props {
   genreLabel: (shelf: string, key: string) => string;
   href: (path: string) => string;
   t: (key: string) => string;
+  showCount?: boolean;
 }
 
-const { entries, shelfKey, shelfNames, genreLabel, href, t } = Astro.props;
+const { entries, shelfKey, shelfNames, genreLabel, href, t, showCount = true } = Astro.props;
 const linkLabel = (entry: { link?: { kind: string } }) => (entry.link?.kind === "steam" ? "Steam" : t("games.official"));
 const pool = entries.map((entry) => {
   const anchorId = `${entry.shelf === "games" ? "game" : entry.shelf}-${entry.key}`;
@@ -57,7 +58,7 @@ const config = {
       <button class="site-serendipity-btn" type="button" data-site-serendipity-pick>
         <Icon class="site-serendipity-dice" name="tabler:dice-5" size={18} aria-hidden="true" />
         <span>{t("serendipity.button")}</span>
-        <span class="site-serendipity-pool" aria-hidden="true">{pool.length}</span>
+        {showCount && <span class="site-serendipity-pool" aria-hidden="true">{pool.length}</span>}
       </button>
     </div>
     <article class="site-serendipity-card" data-site-serendipity-card hidden>

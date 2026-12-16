@@ -85,8 +85,8 @@ const works = projectsWithLogs(projectEntries, projectJournals, posts).map((work
         {works.map(({ project, number, dark, logs, last }) => (
           <li><a class="ef-project" href={href(`/projects/#${project.id}`)}>
             <span class="ef-project-shot" aria-hidden="true">
-              <img class:list={[dark && "is-light"]} src={project.image.src} alt="" width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />
-              {dark && <img class="is-dark" src={dark} alt="" width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />}
+              <img class:list={[dark && "is-light"]} src={project.image.src} alt="" width={project.image.width} height={project.image.height} loading="eager" decoding="async" />
+              {dark && <img class="is-dark" src={dark} alt="" width={project.image.width} height={project.image.height} loading="eager" decoding="async" />}
             </span>
             <span class="ef-project-type"><span class="ef-num">{number}</span><span>{project.type}</span></span>
             <strong class="ef-project-title">{keepTails(project.title)}</strong>

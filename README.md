@@ -70,7 +70,7 @@ npm run preview
 title: 文章标题
 description: 一句话摘要
 pubDate: 2026-10-29
-category: life   # tech、anime 或 life
+category: life   # tech、creative、anime、game-review 或 life
 tags: [标签一, 标签二]
 ---
 ```

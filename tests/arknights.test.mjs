@@ -175,6 +175,6 @@ test("the homepage shows only shared content", () => {
   // Favourite games link to the page the shared data gives them, in a new tab.
   assert.match(home, /href: game\.url, target: "_blank", rel: "noopener noreferrer"/);
   assert.match(home, /art: gameShelf\.find\(\(game\) => game\.key === item\.key\)\?\.art/);
-  assert.match(home, /<img src=\{game\.art\.src\} alt="" loading="lazy"/);
+  assert.match(home, /<img src=\{game\.art\.src\} alt="" loading="eager"/);
   assert.doesNotMatch(home + layout, /Rhodes|PRTS|Originium|Terra|Doctor|Operator/i, "no game terminology");
 });

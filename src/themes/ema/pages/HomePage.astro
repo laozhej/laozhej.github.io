@@ -165,20 +165,28 @@ const sitePath = localizePath(Astro.url.pathname, locale).replace(/\/$/, "") || 
       <div class="k-rail-stage">
         <header class="k-rail-head">
           <div><p class="k-kicker">{t("article.contents")}</p><h2 id="k-rail-title">{keepTails(t("ema.home.railTitle"))}</h2></div>
-          <div class="k-rail-status"><span data-k-rail-position aria-live="polite">01 / {pad(chapters.length)}</span><span class="k-rail-progress" data-k-rail-progress aria-hidden="true"></span></div>
+          <div class="k-rail-controls">
+            <div class="k-rail-status"><span data-k-rail-position aria-live="polite">01 / {pad(chapters.length)}</span><span class="k-rail-progress" data-k-rail-progress aria-hidden="true"></span></div>
+            <div class="k-rail-arrows" role="group" aria-label={t("ema.rail.controls")}>
+              <button type="button" data-k-rail-prev aria-label={t("ema.rail.previous")} title={t("ema.rail.previous")} disabled><Icon name="tabler:chevron-left" size={18} aria-hidden="true" /></button>
+              <button type="button" data-k-rail-next aria-label={t("ema.rail.next")} title={t("ema.rail.next")}><Icon name="tabler:chevron-right" size={18} aria-hidden="true" /></button>
+            </div>
+          </div>
         </header>
-        <div class="k-track" data-k-track tabindex="0" role="region" aria-label={t("ema.about.bookmarks")}>
-          {chapters.map((chapter, index) => (
-            <a class="k-leaf" data-k-leaf data-plate={chapter.plate} data-active={index === 0 ? "true" : undefined} href={href(chapter.route)}>
-              <span class="k-leaf-no">{pad(index + 1)} / {chapter.latin}</span>
-              <div class="k-plate" aria-hidden="true">
-                <img class="k-plate-art" src={chapter.art.src} width={chapter.art.width} height={chapter.art.height} alt="" loading="lazy" decoding="async" />
-              </div>
-              <span class="k-stamp" aria-hidden="true"><i></i>{chapter.latin}</span>
-              <div class="k-leaf-caption"><h3>{keepTails(chapter.title)}</h3><p>{keepTails(chapter.note)}</p></div>
-              <Icon name="tabler:arrow-up-right" class="k-leaf-arrow" size={19} aria-hidden="true" />
-            </a>
-          ))}
+        <div class="k-rail-viewport">
+          <div class="k-track" data-k-track tabindex="0" role="region" aria-label={t("ema.about.bookmarks")}>
+            {chapters.map((chapter, index) => (
+              <a class="k-leaf" data-k-leaf data-plate={chapter.plate} data-active={index === 0 ? "true" : undefined} href={href(chapter.route)}>
+                <span class="k-leaf-no">{pad(index + 1)} / {chapter.latin}</span>
+                <div class="k-plate" aria-hidden="true">
+                  <img class="k-plate-art" src={chapter.art.src} width={chapter.art.width} height={chapter.art.height} alt="" loading={index < 3 ? "eager" : "lazy"} decoding="async" />
+                </div>
+                <span class="k-stamp" aria-hidden="true"><i></i>{chapter.latin}</span>
+                <div class="k-leaf-caption"><h3>{keepTails(chapter.title)}</h3><p>{keepTails(chapter.note)}</p></div>
+                <Icon name="tabler:arrow-up-right" class="k-leaf-arrow" size={19} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

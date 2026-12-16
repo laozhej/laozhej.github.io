@@ -1,7 +1,9 @@
 import { defineConfig } from "astro/config";
+import { satteri } from "@astrojs/markdown-satteri";
 import icon from "astro-icon";
 import sitemap from "@astrojs/sitemap";
 import { fluidPx } from "./src/core/styles/fluid-px.mjs";
+import { blogLinkPreviews } from "./src/core/content/blog-link-previews.mjs";
 import { isIndexedPath } from "./src/core/themes/routing.mjs";
 
 export default defineConfig({
@@ -19,6 +21,9 @@ export default defineConfig({
       i18n: { defaultLocale: "zh-CN", locales: { "zh-CN": "zh-CN", "zh-TW": "zh-TW", ja: "ja", en: "en" } },
     }),
   ],
-  markdown: { shikiConfig: { themes: { light: "github-light", dark: "github-dark" } } },
+  markdown: {
+    processor: satteri({ hastPlugins: [blogLinkPreviews] }),
+    shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
+  },
   vite: { css: { postcss: { plugins: [fluidPx()] } } },
 });

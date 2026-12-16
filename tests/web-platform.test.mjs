@@ -107,10 +107,15 @@ test("pre-paint JS marker prevents filter-bar CLS and collapses extra portraits 
 });
 
 test("above-the-fold covers are not lazy-loaded and the first promotes LCP priority", () => {
-  // The Games page became the Collection (2026-11-28): its first three covers load at once, the first with high priority.
-  for (const path of ["themes/ema/pages/CollectionPage.astro", "themes/blank/pages/CollectionPage.astro"]) {
+  // Above-the-fold covers load eagerly (one desktop row on overview, first eight cards on shelves), only the first gets high priority.
+  for (const path of [
+    "themes/ema/pages/CollectionPage.astro",
+    "themes/blank/pages/CollectionPage.astro",
+    "themes/arknights/pages/CollectionPage.astro",
+    "themes/endfield/pages/CollectionPage.astro",
+  ]) {
     const source = read(path);
-    assert.match(source, /const firstKeys = .*\.slice\(0, 3\)/, path);
+    assert.match(source, /const firstKeys = .*\.slice\(0, 8\)/, path);
   }
   const ema = read("themes/ema/pages/CollectionPage.astro");
   assert.match(ema, /loading=\{lead\(entry\) === undefined \? "lazy" : undefined\} fetchpriority=\{lead\(entry\) === 0 \? "high" : undefined\}/);

@@ -1,25 +1,51 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createReadouts, hasDigits, settleFrame, staggerGap } from "../src/themes/endfield/lib/readout.mjs";
+import { createReadouts, hasCalendarDate, hasDigits, settleFrame, staggerGap } from "../src/themes/endfield/lib/readout.mjs";
 import { mountEndfield, navShift, revealCircle, stillOpening } from "../src/themes/endfield/lib/runtime.mjs";
 
 const css = readFileSync(new URL("../src/themes/endfield/styles/theme.css", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../src/themes/endfield/layouts/EndfieldLayout.astro", import.meta.url), "utf8");
 
-test("Endfield figures: only digits spin, they lock in from the left, and the real value is what remains", () => {
-  const nine = () => 0.95;
-  assert.equal(settleFrame("No.001", 0, nine), "No.999", "letters and the full stop never change");
-  assert.equal(settleFrame("No.001", 0.5, nine), "No.999", "half of six characters: 'No.' is locked, the digits still spin");
-  assert.equal(settleFrame("No.001", 5 / 6, nine), "No.009", "the first two digits have locked");
-  assert.equal(settleFrame("No.001", 1, nine), "No.001");
-  assert.equal(settleFrame("2026/11/15", 0, () => 0), "0000/00/00", "separators stay, so a date keeps its shape");
-  assert.equal(settleFrame("23 款游戏", 0, nine), "99 款游戏", "Chinese text is left alone");
-  assert.equal(settleFrame("１２", 0, nine), "１２", "full-width digits are not tabular figures and are left alone");
-  assert.equal([...settleFrame("04", 0.3)].length, 2, "the length never changes");
-  assert.equal(settleFrame("12", 0, () => 0.9999999), "99", "a stand-in is always one digit");
+test("Endfield figures: dates stay valid real calendar dates in the same year, and counts never falsify", () => {
+  const high = () => 0.95;
+  const low = () => 0;
+  // Counts and serials keep their true values on every frame so false quantities never flash.
+  assert.equal(settleFrame("No.001", 0, high), "No.001");
+  assert.equal(settleFrame("7 篇记录", 0, high), "7 篇记录");
+  assert.equal(settleFrame("3 个项目", 0.3, low), "3 个项目");
+  assert.equal(settleFrame("23 款游戏", 0, high), "23 款游戏");
+  assert.equal(settleFrame("04", 0.3, high), "04");
+  assert.equal(settleFrame("１２", 0, high), "１２");
+
+  // Calendar dates keep their real year and only ever render valid months (01–12) and days (01–daysInMonth).
+  assert.equal(settleFrame("2026/11/15", 0, low), "2026/01/01", "year stays fixed, month and day stay >= 01");
+  assert.equal(settleFrame("2026/11/15", 0, () => 0.9999999), "2026/12/31", "month <= 12 and day <= 31");
+  assert.equal(settleFrame("2026/02/14", 0.6, () => 0.9999999), "2026/02/28", "February 2026 caps at 28 days");
+  assert.equal(settleFrame("2024/02/14", 0.6, () => 0.9999999), "2024/02/29", "Leap-year February caps at 29 days");
+  assert.equal(settleFrame("2026/04/10", 0.6, () => 0.9999999), "2026/04/30", "30-day months never exceed 30");
+  assert.equal(settleFrame("2026/11/15", 1, low), "2026/11/15", "settles to exact final date");
+  assert.equal(settleFrame("12/01/2026", 0, low), "01/01/2026", "English MM/DD/YYYY preserves order and fixed year");
+  assert.equal(settleFrame("02/14/2026", 0.6, () => 0.9999999), "02/28/2026", "English MM/DD/YYYY respects month length");
+  assert.equal(settleFrame("12/01/2026", 1, low), "12/01/2026");
+
+  // Randomized stress check across 200 samples.
+  for (let i = 0; i < 200; i++) {
+    const out = settleFrame("2026/12/01", (i % 10) / 10);
+    const match = out.match(/^2026\/(\d{2})\/(\d{2})$/);
+    assert.ok(match, `unexpected date frame: ${out}`);
+    const month = Number(match[1]);
+    const day = Number(match[2]);
+    assert.ok(month >= 1 && month <= 12, `invalid month ${month} in ${out}`);
+    const maxDay = new Date(Date.UTC(2026, month, 0)).getUTCDate();
+    assert.ok(day >= 1 && day <= maxDay, `invalid day ${day} for month ${month} in ${out}`);
+  }
+
   assert.equal(hasDigits("创作笔记"), false);
   assert.equal(hasDigits("No.001"), true);
+  assert.equal(hasCalendarDate("2026/12/01"), true);
+  assert.equal(hasCalendarDate("12/01/2026"), true);
+  assert.equal(hasCalendarDate("7 篇记录"), false);
 });
 
 test("Endfield stagger: steps of 38ms, squeezed so a long group still starts within its spread", () => {
@@ -62,31 +88,36 @@ function clock() {
   };
 }
 
-test("Endfield figures: a readout ends on the real text, even when split into several nodes or stopped early", () => {
+test("Endfield figures: a date readout runs through valid calendar dates and stops cleanly, while counts stay untouched", () => {
   const win = clock();
   const readouts = createReadouts(win);
-  const date = figure("1 ", "篇记录");
+  const date = figure("2026/12/01");
   readouts.settle(date, 360);
   win.advance(100);
-  assert.match(date.text, /^\d 篇记录$/, "the digit may differ mid-run, the words do not");
+  assert.match(date.text, /^2026\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])$/, "mid-run date stays a real 2026 date");
   win.advance(400);
-  assert.equal(date.text, "1 篇记录");
+  assert.equal(date.text, "2026/12/01");
   assert.equal(readouts.size, 0);
   assert.equal(win.pending, 0);
 
-  const number = figure("No.", "001");
-  readouts.settle(number, 600);
+  const restarted = figure("2026/11/15");
+  readouts.settle(restarted, 600);
   win.advance(100);
-  readouts.settle(number, 600); // pointed at again mid-run: starts over from the same real value
+  readouts.settle(restarted, 600); // pointed at again mid-run: starts over from the same real value
   win.advance(100);
   readouts.stop();
-  assert.equal(number.text, "No.001", "stopping shows the real value at once");
+  assert.equal(restarted.text, "2026/11/15", "stopping shows the real date at once");
   assert.equal(win.pending, 0);
+
+  const count = figure("7 ", "篇记录");
+  readouts.settle(count, 360);
+  assert.equal(readouts.size, 0, "counts are never mutated to false numbers");
+  assert.equal(count.text, "7 篇记录");
 
   const words = figure("创作笔记");
   readouts.settle(words);
-  assert.equal(readouts.size, 0, "text without digits is never touched");
-  const gone = figure("07");
+  assert.equal(readouts.size, 0, "text without dates is never touched");
+  const gone = figure("2026/12/01");
   gone.isConnected = false;
   readouts.settle(gone);
   assert.equal(readouts.size, 0, "an element no longer on the page is ignored");

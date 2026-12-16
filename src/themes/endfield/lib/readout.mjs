@@ -1,14 +1,65 @@
-// Figures that settle: the digits of a number spin and lock in from the left, like a counter on a panel.
-// Only digits change. They are tabular, so nothing shifts, and Chinese, Japanese and Latin text never moves.
-// The numbers themselves are the page's real dates, counts and entry numbers; this only delays showing them.
+// Figures that settle: valid calendar dates cycle strictly through real dates in the same year,
+// while counts and quantities keep their exact values so no frame ever flashes an invalid date or false count.
 
 export const hasDigits = (text) => /\d/.test(text);
 
-// The text at `progress` (0 to 1): the leading characters are final, the digits after them are stand-ins.
+// Matches calendar dates formatted as YYYY/MM/DD, YYYY-MM-DD, YYYY.MM.DD or MM/DD/YYYY (en locale).
+const YMD_DATE = /\b(\d{4})([/.-])(\d{2})\2(\d{2})\b/g;
+const MDY_DATE = /\b(\d{2})([/.-])(\d{2})\2(\d{4})\b/g;
+
+function daysInMonth(year, month) {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+function validCalendarDate(year, month, day) {
+  return year >= 1900 && year <= 2999 && month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month);
+}
+
+function pickInt(min, max, random) {
+  const span = max - min + 1;
+  return min + (Math.floor(Math.min(0.999999999, Math.max(0, random())) * span) % span);
+}
+
+function pad2(value) {
+  return String(value).padStart(2, "0");
+}
+
+function settleCalendarDate(match, yearStr, monthStr, dayStr, sep, order, clamped, random) {
+  const year = Number(yearStr);
+  const month = Number(monthStr);
+  const day = Number(dayStr);
+  if (!validCalendarDate(year, month, day)) return match;
+  if (clamped >= 1) return match;
+  // Year stays fixed to the real year; month locks first, then day locks within the displayed month's real calendar days.
+  const shownMonth = clamped >= 0.55 ? month : pickInt(1, 12, random);
+  const shownDay = pickInt(1, daysInMonth(year, shownMonth), random);
+  return order === "ymd"
+    ? `${yearStr}${sep}${pad2(shownMonth)}${sep}${pad2(shownDay)}`
+    : `${pad2(shownMonth)}${sep}${pad2(shownDay)}${sep}${yearStr}`;
+}
+
+export function hasCalendarDate(text) {
+  let found = false;
+  String(text ?? "").replace(YMD_DATE, (match, y, _s, m, d) => {
+    if (validCalendarDate(Number(y), Number(m), Number(d))) found = true;
+    return match;
+  });
+  if (found) return true;
+  String(text ?? "").replace(MDY_DATE, (match, m, _s, d, y) => {
+    if (validCalendarDate(Number(y), Number(m), Number(d))) found = true;
+    return match;
+  });
+  return found;
+}
+
+// The text at `progress` (0 to 1): calendar dates step through real dates of the same year (valid month 01–12 and
+// day 01–daysInMonth) before locking to the final date; counts and other numbers never deviate from their true values.
 export function settleFrame(final, progress, random = Math.random) {
-  const chars = [...final];
-  const locked = Math.floor(Math.min(1, Math.max(0, progress)) * chars.length);
-  return chars.map((ch, index) => (index < locked || ch < "0" || ch > "9" ? ch : String(Math.floor(random() * 10) % 10))).join("");
+  const clamped = Math.min(1, Math.max(0, progress));
+  if (clamped >= 1) return final;
+  return String(final)
+    .replace(YMD_DATE, (match, year, sep, month, day) => settleCalendarDate(match, year, month, day, sep, "ymd", clamped, random))
+    .replace(MDY_DATE, (match, month, sep, day, year) => settleCalendarDate(match, year, month, day, sep, "mdy", clamped, random));
 }
 
 // Things that start together are spaced `step` ms apart, or closer when there are many,
@@ -37,21 +88,16 @@ export function createReadouts(win) {
     // A second request while one is running starts over from the same final text.
     const parts = running.get(el)?.parts ?? textNodes(el);
     restore(el);
-    if (!hasDigits(parts.map((part) => part.final).join(""))) return;
-    const total = parts.reduce((sum, part) => sum + [...part.final].length, 0);
+    // Only elements holding a real calendar date spin; counts and labels keep their exact truth on every frame.
+    if (!parts.some((part) => hasCalendarDate(part.final))) return;
     const state = { parts, frame: 0 };
     running.set(el, state);
     const started = win.performance.now();
     const step = (now) => {
       const done = Math.min(1, (now - started) / ms);
       if (done >= 1 || !el.isConnected) return restore(el);
-      // One left-to-right lock across all the element's text, whatever it is split into.
-      let before = 0;
       for (const part of parts) {
-        const length = [...part.final].length;
-        const local = length ? Math.min(1, Math.max(0, (done * total - before) / length)) : 1;
-        part.node.data = settleFrame(part.final, local);
-        before += length;
+        if (hasCalendarDate(part.final)) part.node.data = settleFrame(part.final, done);
       }
       state.frame = win.requestAnimationFrame(step);
     };

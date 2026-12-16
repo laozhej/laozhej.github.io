@@ -117,6 +117,11 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
 /* Scoped like .game-screen img so it outranks theme.css's body[data-ema] img {height:auto}: covers that are not quite 2:3
    used to stop short and show a strip of screentone under the picture. */
 .ema-collection .ema-work-cover img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 420ms var(--blank-ease);}
+@keyframes ema-cover-shimmer {from {background-position:100% 0;} to {background-position:0% 0;}}
+.ema-collection :is(.game-screen img,.ema-work-cover img):not([data-img-loaded="true"]) {background:linear-gradient(110deg,color-mix(in srgb,var(--ema-pink-soft) 34%,var(--ema-blush)) 30%,color-mix(in srgb,var(--ema-pink-soft) 68%,var(--card)) 50%,color-mix(in srgb,var(--ema-pink-soft) 34%,var(--ema-blush)) 70%) 50% 0/300% 100%;}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion-paused="true"]) .ema-collection :is(.game-screen img,.ema-work-cover img):not([data-img-loaded="true"]) {animation:ema-cover-shimmer 1.6s ease-in-out infinite;}
+}
 .ema-work-cover>span {position:absolute;right:12px;bottom:12px;left:12px;font:400 1.2rem/1.2 var(--ema-title-font);overflow-wrap:anywhere;}
 .ema-work-copy {display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 12px 14px;}
 .ema-work-genres {color:var(--blank-muted);font-size:var(--blank-fs-xs, 11.5px);font-weight:700;line-height:1.55;}
@@ -144,6 +149,7 @@ html[data-site-js="true"] .ema-collection [data-site-filter-form][hidden] {displ
 /* Overview. */
 .collection-overview {display:grid;gap:48px;}
 .collection-preview-head {margin-bottom:20px;}
+.collection-preview-order {display:inline-flex;align-items:center;padding:3px 10px;border:1px dashed var(--ema-pink-soft);border-radius:999px;background:var(--ema-blush);color:var(--ema-pink);font:600 var(--blank-fs-xs, 11.5px)/1.4 var(--round);}
 .collection-see-all {display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto;padding:0 16px;border:1px solid var(--blank-line);border-radius:999px;background:var(--card);color:var(--blank-ink);font-size:var(--blank-fs-sm, 13.5px);font-weight:600;text-decoration:none;transition:border-color 180ms ease,color 180ms ease;}
 .collection-see-all svg {transition:translate 180ms var(--blank-ease);}
 .collection-note {display:flex;align-items:center;gap:8px;padding:14px 18px;border:1px dashed var(--ema-pink-soft);border-radius:12px;color:var(--blank-muted);font:italic var(--blank-fs-sm, 14px)/1.8 var(--blank-serif);}

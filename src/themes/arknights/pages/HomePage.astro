@@ -139,8 +139,8 @@ const works = projectsWithLogs(projectEntries, projectJournals, posts).map((work
           <li style={`--i:${index}`}><a class="ak-project" href={href(`/projects/#${project.id}`)}>
             <span class="ak-project-bar" aria-hidden="true"><span>File // {number}</span><span>{project.id}</span></span>
             <span class="ak-project-shot" aria-hidden="true">
-              <img class:list={[dark && "is-light"]} src={project.image.src} alt="" width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />
-              {dark && <img class="is-dark" src={dark} alt="" width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />}
+              <img class:list={[dark && "is-light"]} src={project.image.src} alt="" width={project.image.width} height={project.image.height} loading="eager" decoding="async" />
+              {dark && <img class="is-dark" src={dark} alt="" width={project.image.width} height={project.image.height} loading="eager" decoding="async" />}
             </span>
             <strong class="ak-project-title">{keepTails(project.title)}</strong>
             <span class="ak-project-spec">
@@ -159,7 +159,7 @@ const works = projectsWithLogs(projectEntries, projectJournals, posts).map((work
     <section class="ak-sector" id="ak-play" aria-labelledby="ak-play-title" data-ak-sector={sector["ak-play"].number} data-ak-word={sector["ak-play"].word}>
       <header class="ak-head">
         <span class="ak-head-no" aria-hidden="true">{sector["ak-play"].number}</span>
-        <div><p class="ak-eyebrow" lang="en">// {sector["ak-play"].word}</p><h2 id="ak-play-title">{t("ema.about.gamesTitle")}</h2></div>
+        <div><p class="ak-eyebrow"><span lang="en">// {sector["ak-play"].word}</span><span class="ak-eyebrow-note">{t("collection.featuredOrder")}</span></p><h2 id="ak-play-title">{t("ema.about.gamesTitle")}</h2></div>
         <a class="ak-link" href={href("/collection/games/")}>{t("ema.about.gamesAll").replace("{n}", String(gameShelf.length))}<Icon name="tabler:chevron-right" size={16} aria-hidden="true" /></a>
       </header>
       <ol class="ak-panels">
@@ -168,7 +168,7 @@ const works = projectsWithLogs(projectEntries, projectJournals, posts).map((work
           return (
             <li style={`--i:${index}`}>
               <Tag class="ak-panel" {...(game.url ? { href: game.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <span class="ak-panel-art" aria-hidden="true">{game.art && <img src={game.art.src} alt="" loading="lazy" decoding="async" style={`object-position:${game.art.focus}`} />}</span>
+                <span class="ak-panel-art" aria-hidden="true">{game.art && <img src={game.art.src} alt="" loading="eager" decoding="async" style={`object-position:${game.art.focus}`} />}</span>
                 <span class="ak-panel-no" aria-hidden="true">{pad(index + 1)}</span>
                 <span class="ak-panel-text">
                   <strong>{keepTails(game.title)}</strong>

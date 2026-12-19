@@ -3,6 +3,9 @@
    Saira, Noto Sans CJK and JetBrains Mono (all SIL OFL 1.1) are self-hosted through Fontsource; since 2026-11-27
    Chinese and Japanese use Noto Sans in each locale's glyph standard instead of the system sans. */
 html[data-theme="endfield"] {
+  /* Wide screens (2026-12-20, owner's request): the theme keeps its desktop size, like Ema and Arknights, instead of growing
+     up to 1.5 times with the window (core/styles/scale.css). Its content already sits in a centred 1180px column. */
+  --site-px:1px;
   color-scheme:light;
   --ef-paper:#f4f4f2; --ef-panel:#fff; --ef-ink:#161616; --ef-ink-2:#5c5c5c; --ef-rule:#d9d9d6; --ef-chip:#e4e4e0;
   --ef-signal:#fffa00; --ef-on-signal:#161616; --ef-trace:var(--ef-ink); --ef-tag-bg:var(--ef-ink); --ef-tag-fg:#fff;
@@ -43,9 +46,10 @@ html[data-theme="endfield"][data-color-mode="dark"] {
 }
 /* The page colour lives on <html> so the contour patches can sit between it and the content. */
 body[data-endfield] { font:15px/1.7 var(--ef-text); background:transparent; color:var(--ef-ink); overflow-x:clip; }
-body[data-endfield]::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--ef-contour);
-  -webkit-mask:url("/themes/endfield/contour-a.svg") right -9rem top -7rem/52rem auto no-repeat,url("/themes/endfield/contour-b.svg") left -6rem bottom -14rem/40rem auto no-repeat;
-  mask:url("/themes/endfield/contour-a.svg") right -9rem top -7rem/52rem auto no-repeat,url("/themes/endfield/contour-b.svg") left -6rem bottom -14rem/40rem auto no-repeat; }
+/* Only the contours still grow with the window (1rem is 1vw at 1600px), so they reach into the margins of a wide screen. */
+body[data-endfield]::before { --ef-land:clamp(1rem,1vw,1.5rem); content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--ef-contour);
+  -webkit-mask:url("/themes/endfield/contour-a.svg") right calc(-9 * var(--ef-land)) top calc(-7 * var(--ef-land))/calc(52 * var(--ef-land)) auto no-repeat,url("/themes/endfield/contour-b.svg") left calc(-6 * var(--ef-land)) bottom calc(-14 * var(--ef-land))/calc(40 * var(--ef-land)) auto no-repeat;
+  mask:url("/themes/endfield/contour-a.svg") right calc(-9 * var(--ef-land)) top calc(-7 * var(--ef-land))/calc(52 * var(--ef-land)) auto no-repeat,url("/themes/endfield/contour-b.svg") left calc(-6 * var(--ef-land)) bottom calc(-14 * var(--ef-land))/calc(40 * var(--ef-land)) auto no-repeat; }
 body[data-endfield] img { height:auto; }
 body[data-endfield] :where(a,button,summary,select,input):focus-visible { outline:2px solid var(--ef-trace); outline-offset:3px; }
 body[data-endfield] ::selection { background:var(--ef-signal); color:var(--ef-on-signal); }

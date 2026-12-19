@@ -16,8 +16,6 @@ This was the first Major held in Southeast Asia. The stage lighting was red, and
 
 I brought a clear card of Amiya and held it up for a picture with the stage.
 
-![A clear Amiya card held up in the stands of the Singapore Indoor Stadium, with the red-lit stage and big screens behind it](/blog/singapore-major-2026/amiya-card.webp)
-
 There was also a souvenir shaped like the trophy. It was a giveaway, and it looks just like the one on stage.
 
 ![A trophy-shaped PGL Major Singapore souvenir held up in front of the stage, its packaging printed with PGL MAJOR SINGAPORE 26](/blog/singapore-major-2026/trophy-pin.webp)

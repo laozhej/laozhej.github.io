@@ -37,18 +37,6 @@
       "sha256": "77b0a0c2f34f914ded6dfc15d22cfee6aeeb9b39ca824d524d831afa5c8105a5"
     },
     {
-      "path": "/blog/singapore-major-2026/amiya-card.webp",
-      "kind": "owner photograph",
-      "creator": "Asahi Arataki (laozhej)",
-      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
-      "capturedDate": "2026-12",
-      "processing": "Cropped to 1080x1700 at (0, 100); encoded to WebP (quality 82, 1016x1600); no EXIF, GPS or ICC metadata.",
-      "license": "Owner personal photograph (depicts an Arknights character card, (c) Hypergryph; third-party elements excluded from repository software license)",
-      "description": "Acrylic card of Amiya (Arknights) held up in front of the Singapore Indoor Stadium stage.",
-      "sourceSha256": "6bd4da8e72f777f1cce07d72253489298832a4722104d90e9bce29673fad530b",
-      "sha256": "923253d2d27199875c38ca2cf043dcdacac7383a98ef8b49e43ffb26788a27bb"
-    },
-    {
       "path": "/blog/singapore-major-2026/trophy-pin.webp",
       "kind": "owner photograph",
       "creator": "Asahi Arataki (laozhej)",

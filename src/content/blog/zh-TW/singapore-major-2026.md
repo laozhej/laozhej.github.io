@@ -16,8 +16,6 @@ translationKey: singapore-major-2026
 
 我帶了一張阿米婭的透卡，舉起來和舞台合了張影。
 
-![在新加坡室內體育館的看台上舉起阿米婭透卡，背後是紅色燈光下的舞台和大螢幕](/blog/singapore-major-2026/amiya-card.webp)
-
 還有一個獎盃形狀的紀念品，是送的，跟台上那座一個樣子。
 
 ![舉在舞台前的 PGL 新加坡 Major 獎盃造型紀念品，包裝上印著 PGL MAJOR SINGAPORE 26](/blog/singapore-major-2026/trophy-pin.webp)

@@ -86,3 +86,11 @@ test("Endfield tap targets: every rule stays inside the theme", () => {
     assert.match(line, /\.ef-|\[data-endfield\]/, `reaches other themes: ${line.trim().slice(0, 80)}`);
   }
 });
+
+test("Endfield on wide screens: desktop size, with only the contours growing with the window", () => {
+  const root = css.match(/html\[data-theme="endfield"\] \{([\s\S]*?)\n\}/)[1];
+  assert.match(root, /--site-px:1px;/);
+  assert.match(root, /--blank-width:1180px;/, "the column that keeps the content centred");
+  // 1vw is 1rem in a 1600px window, so the contours are as drawn up to there and at most 1.5 times as large beyond it.
+  assert.match(css, /body\[data-endfield\]::before \{ --ef-land:clamp\(1rem,1vw,1\.5rem\);/);
+});

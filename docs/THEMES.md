@@ -251,6 +251,15 @@ Steam 卡片显示平台提供的价格及折扣。YouTube 支持常用的分享
 - **点按范围**：Blank 和樱色档案页脚的「RSS」只有 22–24px 宽，点按范围向两边各扩 11px 到 44px，看起来不变。
 - `tests/interaction-polish.test.mjs` 和 `tests/features.test.mjs` 的最后一项守着这些约定。
 
+### GitHub 热力图的提示框（2026-12-20）
+
+`src/core/features/heatmap.mjs` 挂在 `GitHubHeatmap.astro` 的 `[data-site-heatmap]` 上。构建时每格仍输出 `<title>`，没有 JavaScript 时就是浏览器自带的提示；脚本运行后把文字移到 `data-tip` 并删掉 `<title>`，两种提示不会同时出现。
+
+- **行为**：指针移到格子上立即显示，格子之间的空隙各归一半，移动时不闪；触屏轻点显示，左右拖动仍是滚动图表，点别处关闭；键盘聚焦图表时先显示最近一天，方向键按天、按周移动，Home 和 End 到头尾，这些移动写进 `role="status"` 给读屏；Esc 关闭。
+- **位置**：提示框放在滚动容器外面，免得被裁掉；左右不超出图框，离窗口顶部太近时（和 Discord 提示框同一条线）改到格子下方（`data-flip`）。
+- **外观**：基础样式在 `base.css`，主题只改 `.site-heatmap-tip` 的 `--heat-tip-bg`、`--heat-tip-fg` 和少量细节。
+- `tests/github-heatmap.test.mjs` 守着这些约定。
+
 ### Discord 复制按钮（2026-11-29）
 
 站主要求在四套主题的首页和关于页加 Discord 按钮，但不用链接：Discord 的好友邀请链接 7 天就过期，所以按钮复制用户名（`jiuzhea`）。`socialLinks` 里 Discord 一项写 `copy`，没有 `href`；`SocialLinks.astro` 遇到这种项输出一个 `<button>`，后面跟一个提示框，凡是用到 `SocialLinks` 的地方都有它：四套主题的页脚联系方式（所以每一页的页脚都有，首页也在页脚里）、四个关于页的图标行、樱色档案首页的资料卡。樱色档案首页落下的标签只取有链接的平台，所以没有多出「Discord」。

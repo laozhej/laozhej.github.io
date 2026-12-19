@@ -9,6 +9,7 @@ import { mountFriends } from "./friends.mjs";
 import { mountComments } from "./comments.mjs";
 import { mountBlogXPreviews } from "./blog-x-previews.mjs";
 import { mountHandle } from "./handle.mjs";
+import { mountHeatmap } from "./heatmap.mjs";
 import { mountMediaSkeletons } from "./media-skeleton.mjs";
 import { mountColorMode } from "../preferences/color-mode.mjs";
 
@@ -32,6 +33,7 @@ export function mountSiteFeatures(doc, win) {
     ...[...doc.querySelectorAll("[data-site-serendipity]")].map((root) => mountSerendipity(root, win)),
     ...[...doc.querySelectorAll("[data-site-friends]")].map((root) => mountFriends(root, win)),
     ...[...doc.querySelectorAll("[data-site-handle]")].map((root) => mountHandle(root, win)),
+    ...[...doc.querySelectorAll("[data-site-heatmap]")].map((root) => mountHeatmap(root, win)),
     mountReading(doc, win),
     mountBackToTop(doc, win),
     mountProse(doc, win),

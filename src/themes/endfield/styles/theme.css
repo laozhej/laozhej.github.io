@@ -705,6 +705,7 @@ html[data-theme="endfield"] .site-heatmap { border:0; border-top:2px solid var(-
 html[data-theme="endfield"] .site-heatmap-profile { border:0; padding-inline-end:calc(14px + var(--ef-cut)); background:linear-gradient(315deg,transparent var(--ef-cut-at),var(--ef-chip) 0); color:var(--ef-ink); font-family:var(--ef-ui); font-weight:700; }
 html[data-theme="endfield"] .site-heatmap-profile:hover,
 html[data-theme="endfield"] .site-heatmap-profile:focus-visible { background:linear-gradient(315deg,transparent var(--ef-cut-at),var(--ef-signal) 0); color:var(--ef-on-signal); }
+html[data-theme="endfield"] .site-heatmap-tip { --heat-tip-bg:var(--ef-ink); --heat-tip-fg:var(--ef-paper); font-family:var(--ef-ui); }
 html[data-theme="endfield"] .site-code-fold { border:0; border-top:1px solid var(--ef-rule); background:var(--ef-chip); color:var(--ef-ink); font-family:var(--ef-ui); font-weight:700; letter-spacing:.05em; }
 html[data-theme="endfield"] .site-code-fold:hover { background:var(--ef-signal); color:var(--ef-on-signal); }
 

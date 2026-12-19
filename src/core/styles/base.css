@@ -909,6 +909,26 @@ html[data-site-js="true"] [data-site-serendipity][hidden] { display: block; }
 }
 .site-heatmap-legend { display: inline-flex; align-items: center; gap: 4px; }
 .site-heatmap-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+/* The day tip (src/core/features/heatmap.mjs). It sits outside the scrolling box, which would cut it off. */
+.site-heatmap[data-site-heatmap] { position: relative; }
+.site-heatmap-cells rect[data-active] { stroke: var(--blank-ink); stroke-width: 1.5; }
+.site-heatmap-tip {
+  --heat-tip-bg: var(--blank-ink); --heat-tip-fg: var(--blank-paper);
+  position: absolute; z-index: 4; inset-block-start: var(--site-heat-y, 0); inset-inline-start: var(--site-heat-x, 0);
+  translate: calc(-50% + var(--site-heat-shift, 0px)) calc(-100% - 8px);
+  width: max-content; max-width: calc(100% - 16px); padding: 6px 10px;
+  background: var(--heat-tip-bg); color: var(--heat-tip-fg);
+  font: 500 var(--blank-fs-xs, .75rem)/1.45 var(--blank-sans); font-variant-numeric: tabular-nums; text-align: center;
+  pointer-events: none; visibility: hidden;
+}
+.site-heatmap-tip::after {
+  content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: calc(50% - var(--site-heat-shift, 0px));
+  margin-inline-start: -5px; border: 5px solid transparent; border-block-end-width: 0; border-block-start-color: var(--heat-tip-bg);
+}
+.site-heatmap[data-open] .site-heatmap-tip { visibility: visible; }
+.site-heatmap[data-flip] .site-heatmap-tip { translate: calc(-50% + var(--site-heat-shift, 0px)) 8px; }
+.site-heatmap[data-flip] .site-heatmap-tip::after { inset-block: auto 100%; border-block-width: 0 5px; border-block-color: transparent var(--heat-tip-bg); }
+@media (forced-colors: active) { .site-heatmap-tip { border: 1px solid; } .site-heatmap-tip::after { content: none; } }
 
 /* The avatar: the hosted copy over a block with the name's first letter (src/core/components/FriendAvatar.astro). */
 .site-friend-avatar { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--blank-line); border-radius: 50%; background: var(--blank-soft); color: var(--blank-ink); font: 400 var(--blank-fs-md, 1rem)/1 var(--blank-serif); }

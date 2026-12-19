@@ -1,5 +1,6 @@
 ---
-// Build-time static 52/53-week GitHub contribution heatmap (pure inline SVG, zero JS required).
+// Build-time static 52/53-week GitHub contribution heatmap (inline SVG, readable without JS).
+// src/core/features/heatmap.mjs turns each day's <title> into a tip that shows at once.
 import { Icon } from "astro-icon/components";
 import { getGitHubActivity, selectMonthLabels } from "@/core/content/github-activity.mjs";
 import { socialLinks } from "@/core/data/social";
@@ -20,6 +21,7 @@ const username = githubHref.replace(/\/+$/, "").split("/").at(-1) || "laozhej";
 const activity = await getGitHubActivity({ username });
 const fmtNumber = (n: number) => new Intl.NumberFormat(locale).format(n);
 const monthFmt = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+const dayFmt = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
 
 const CELL = 11;
 const GAP = 3;
@@ -34,7 +36,8 @@ const monthLabels = selectMonthLabels(activity.weeks, { left: LEFT, step: STEP, 
   return { x, label: monthFmt.format(new Date(Date.UTC(y, m - 1, 1))) };
 });
 
-const dayTip = (date: string, count: number) => {
+const dayTip = (isoDate: string, count: number) => {
+  const date = dayFmt.format(new Date(`${isoDate}T00:00:00Z`));
   if (count === 0) return t("githubHeatmap.dayCellZero").replace("{date}", date);
   if (count === 1) return t("githubHeatmap.dayCellOne").replace("{date}", date);
   return t("githubHeatmap.dayCell").replace("{date}", date).replace("{count}", fmtNumber(count));
@@ -43,7 +46,7 @@ const dayTip = (date: string, count: number) => {
 const summaryKey = activity.includesPrivate ? "githubHeatmap.summaryAll" : "githubHeatmap.summaryPublic";
 const HeadingTag = headingLevel;
 ---
-<figure class="site-heatmap site-heatmap--github" aria-labelledby="github-heatmap-heading">
+<figure class="site-heatmap site-heatmap--github" data-site-heatmap aria-labelledby="github-heatmap-heading">
   <figcaption class="site-heatmap-head site-heatmap-head--split">
     <div>
       <HeadingTag id="github-heatmap-heading">{t("githubHeatmap.heading")}</HeadingTag>
@@ -67,8 +70,8 @@ const HeadingTag = headingLevel;
   </figcaption>
   {activity.available && (
     <>
-      <div class="site-heatmap-scroll" tabindex="0" role="region" aria-label={t("githubHeatmap.ariaLabel")}>
-        <svg class="site-heatmap-svg" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width={WIDTH} height={HEIGHT} role="img" aria-label={t("githubHeatmap.ariaLabel")}>
+      <div class="site-heatmap-scroll" data-site-heatmap-scroll tabindex="0" role="region" aria-label={t("githubHeatmap.ariaLabel")}>
+        <svg class="site-heatmap-svg" data-site-heatmap-chart data-gap={GAP} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width={WIDTH} height={HEIGHT} role="img" aria-label={t("githubHeatmap.ariaLabel")}>
           <g class="site-heatmap-months" aria-hidden="true">
             {monthLabels.map((item) => (
               <text x={item.x} y={11}>{item.label}</text>
@@ -102,6 +105,8 @@ const HeadingTag = headingLevel;
           <span>{t("heatmap.more")}</span>
         </span>
       </div>
+      <div class="site-heatmap-tip" data-site-heatmap-tip aria-hidden="true"></div>
+      <p class="blank-sr-only" role="status" data-site-heatmap-status></p>
     </>
   )}
 </figure>

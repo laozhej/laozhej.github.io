@@ -35,6 +35,138 @@
       "description": "Photograph of a birthday steak dish served with fries and greens salad. Not AI-generated.",
       "sourceSha256": "370b05d29be7afad40de439429cbfbdc230c8a7b2e0853a8466160ad627713e9",
       "sha256": "77b0a0c2f34f914ded6dfc15d22cfee6aeeb9b39ca824d524d831afa5c8105a5"
+    },
+    {
+      "path": "/blog/singapore-major-2026/amiya-card.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "Cropped to 1080x1700 at (0, 100); encoded to WebP (quality 82, 1016x1600); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph (depicts an Arknights character card, (c) Hypergryph; third-party elements excluded from repository software license)",
+      "description": "Acrylic card of Amiya (Arknights) held up in front of the Singapore Indoor Stadium stage.",
+      "sourceSha256": "6bd4da8e72f777f1cce07d72253489298832a4722104d90e9bce29673fad530b",
+      "sha256": "923253d2d27199875c38ca2cf043dcdacac7383a98ef8b49e43ffb26788a27bb"
+    },
+    {
+      "path": "/blog/singapore-major-2026/trophy-pin.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "encoded to WebP (quality 82, 1200x1600); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph (depicts PGL event merchandise and broadcast; third-party elements excluded from repository software license)",
+      "description": "Trophy-shaped PGL Major Singapore '26 souvenir held up in front of the stage.",
+      "sourceSha256": "7ddd8665a346f08c1f9db0723b8dba313434a0cd903b919490455ec680bb387e",
+      "sha256": "87d5397cbb7d53285f22f8e18af5fdbc899d0f232cae1c36f8f1eb6877296ac1"
+    },
+    {
+      "path": "/blog/singapore-major-2026/furia-walk-in.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "Cropped to 1500x1000 at (0, 560); encoded to WebP (quality 82, 1500x1000); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph (depicts PGL stage design and sponsor logos; third-party elements excluded from repository software license)",
+      "description": "FURIA players walking on stage with their backpacks.",
+      "sourceSha256": "ad364a25e137c6a61a93daddd937f58dc1f76d55d29455c0c6acaace698e8323",
+      "sha256": "cd9cd02fe5deff9487a7de4cdf3316b46a84213f73875d94795cedaa45c39a13"
+    },
+    {
+      "path": "/blog/singapore-major-2026/dust2-scoreboard.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "encoded to WebP (quality 82, 1600x1200); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph (depicts PGL broadcast graphics; third-party elements excluded from repository software license)",
+      "description": "Arena screen with the Dust2 statistics of the grand final.",
+      "sourceSha256": "285e73690650c5740d495c75c71593aa655fcea444683993494cae3d8c058511",
+      "sha256": "2a7a712e5b59a3b41a50f8c3c14a8c3b993b21e28adea210a5b8217df2197245"
+    },
+    {
+      "path": "/blog/singapore-major-2026/inferno-13-8.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "encoded to WebP (quality 82, 1600x348); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph (depicts PGL broadcast graphics; third-party elements excluded from repository software license)",
+      "description": "Stage screens showing Inferno 13-8 and Cache as the next map.",
+      "sourceSha256": "a58d100236ec372315803ccf21341223b7b8d4c2e397453ecff00a545a3ad1fb",
+      "sha256": "bfce2c40fdf720a00795adf1f53f42ae66c48956d0c4f25bbdff0ceba849c5cf"
+    },
+    {
+      "path": "/blog/singapore-major-2026/navi-huddle.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "Cropped to 1500x1000 at (0, 330); encoded to WebP (quality 82, 1500x1000); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph (depicts PGL stage design and team logos; third-party elements excluded from repository software license)",
+      "description": "NAVI huddling beside the stage before the fourth map.",
+      "sourceSha256": "0553190e8ffe0068c985218e0f0bc4365d67bc2437bcec131b4206a2969a173c",
+      "sha256": "207b34b38a798b1a1609c82ac9737c26f024466ff2763c31184c559bd6f2219e"
+    },
+    {
+      "path": "/blog/singapore-major-2026/flower-dome.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "encoded to WebP (quality 66, 1600x1200); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph",
+      "description": "Inside the Flower Dome, Gardens by the Bay.",
+      "sourceSha256": "b4bbcd1d14d369672d9dca581c90a945f98ed823c536f62eb1a5bc681ebd6e09",
+      "sha256": "046e05c7c19ea94858d01dfa6fa293d7c50dbee84697d4698f520650664399bd"
+    },
+    {
+      "path": "/blog/singapore-major-2026/supertree-card.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "encoded to WebP (quality 82, 1200x1600); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph (depicts a character card; its artwork belongs to its rights holders; third-party elements excluded from repository software license)",
+      "description": "Transparent character card held up against a Supertree, Gardens by the Bay.",
+      "sourceSha256": "b048c7de5a8adf370289e7b92e8a0d28b0526cfae1a3c07fdb2b05b8c685f713",
+      "sha256": "5fe29fa1a2c2cd218a6e5505ccf221b8e6bbad94316f195c9db6ea23fd2e08dd"
+    },
+    {
+      "path": "/blog/singapore-major-2026/marina-bay.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "encoded to WebP (quality 82, 1600x1200); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph",
+      "description": "Marina Bay skyline with the Apple store on the water.",
+      "sourceSha256": "642135b41e1e480606c72fd2b424b0819955e5e51f6e79c24c7ac78ccfcf9d1a",
+      "sha256": "a59127217aa988cf25cb4260d3119fbda48ce22713a28d09628c8d7d2ea1be2d"
+    },
+    {
+      "path": "/blog/singapore-major-2026/jewel-waterfall.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "encoded to WebP (quality 82, 1600x1200); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph",
+      "description": "The indoor waterfall at Jewel Changi Airport, lit purple.",
+      "sourceSha256": "4811aa015da1df91a3fdd5a7eaadfca75025c354aaab7b41e89995010ad62e01",
+      "sha256": "549457c83b10181a56347914790b64e757afa16d4c36160b11d96faddf5761b9"
+    },
+    {
+      "path": "/blog/singapore-major-2026/jewel-christmas-tree.webp",
+      "kind": "owner photograph",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "Owner-provided photograph from the trip to the PGL Major Singapore 2026 grand final (December 2026)",
+      "capturedDate": "2026-12",
+      "processing": "encoded to WebP (quality 82, 1200x1600); no EXIF, GPS or ICC metadata.",
+      "license": "Owner personal photograph",
+      "description": "Christmas tree at Jewel Changi Airport.",
+      "sourceSha256": "6c945c7337638f6ab05d01a35656b4f5ebce7927b7268dabac598895b4dd38cf",
+      "sha256": "651c431f85594e2ff5908be26fe5d1a32641e26dca6767bd7a3e6c44072d196f"
     }
   ]
 }

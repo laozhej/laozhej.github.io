@@ -60,9 +60,9 @@ In the Flower Dome at Gardens by the Bay, a big wing pieced together from wood l
 
 ![Inside the Flower Dome at Gardens by the Bay: a wooden wing, agaves and yellow flowers under the glass roof](/blog/singapore-major-2026/flower-dome.webp)
 
-Under the Supertrees I held up a different card.
+Under the Supertrees I held up a different card, this one of Mon3tr.
 
-![A clear card held up against the sun, with a Supertree framed inside it](/blog/singapore-major-2026/supertree-card.webp)
+![A clear Mon3tr card held up against the sun, with a Supertree framed inside it](/blog/singapore-major-2026/supertree-card.webp)
 
 At Marina Bay the sun was hiding behind the towers. The sphere floating on the left is an Apple store.
 

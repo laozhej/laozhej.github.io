@@ -59,9 +59,9 @@ FURIA 的 FalleN 上一次拿 Major，是 2016 年 7 月的科隆。到新加坡
 
 ![滨海湾花园花穹内景，玻璃穹顶下有木制的翅膀、龙舌兰和黄色的花](/blog/singapore-major-2026/flower-dome.webp)
 
-擎天树底下，我举的是另一张透卡。
+擎天树底下，我举的是另一张透卡，这张是 Mon3tr。
 
-![逆着阳光举起一张透明卡片，卡片的画框里正好是一棵擎天树](/blog/singapore-major-2026/supertree-card.webp)
+![逆着阳光举起 Mon3tr 的透卡，卡片的画框里正好是一棵擎天树](/blog/singapore-major-2026/supertree-card.webp)
 
 滨海湾边上，太阳躲在楼后面。左边那个浮在水上的球是 Apple 的店。
 

@@ -178,3 +178,14 @@ test("the homepage shows only shared content", () => {
   assert.match(home, /<img src=\{game\.art\.src\} alt="" loading="eager"/);
   assert.doesNotMatch(home + layout, /Rhodes|PRTS|Originium|Terra|Doctor|Operator/i, "no game terminology");
 });
+
+test("wide screens keep the desktop size and a centred 1360px column", () => {
+  const root = rules(css).find((rule) => rule.head === 'html[data-theme="arknights"]' && !rule.at.length).body;
+  assert.match(root, /--site-px:1px;/);
+  assert.match(root, /--ak-gutter:clamp\(16px,4\.4vw,64px\);/);
+  // 1360px is the content width of a 1600px window: 1600 - the 112px rail - two 64px gutters.
+  assert.match(root, /--ak-pad:max\(var\(--ak-gutter\),calc\(\(100vw - var\(--ak-rail\) - 1360px\) \/ 2\)\);/);
+  assert.match(css, /--ak-rail:112px;/);
+  // The footer's rows have their own 1180px width, so they take the gutter: the sectors' padding would squeeze them.
+  for (const { head, body } of rules(css).filter(({ head }) => /^\.ak-footer-(top|bottom)$/.test(head))) assert.doesNotMatch(body, /--ak-pad/, head);
+});

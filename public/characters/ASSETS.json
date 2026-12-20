@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-11-30",
+  "verified_on": "2026-12-20",
   "scope": "Portraits for the owner-selected favorite characters. Third-party art is excluded from the repository software license. Source records do not grant republication rights.",
-  "processing": "Since 2026-11-30 the portraits share one framing: a square crop centred on the face, with the eye line at 44% of the height and the side 3.9× the eye-to-chin distance. Where a caption, a neighbouring figure or the edge of an opaque frame leaves less room, the crop is the largest square that avoids it, recorded in crop.box. LANCZOS resizing to at most 256×256 (about 1.7× the largest 153px display) and lossy WebP (quality 82). Rectangular crops only: no recolouring, retouching or generated pixels. The eleven Arknights avatars keep their 160×160 full-frame files. Since 2026-11-30 the Ema and Yuki entries are square crops of the Pixiv artworks the owner chose, framed the same way.",
+  "processing": "Since 2026-11-30 the portraits share one framing: a square crop centred on the face, with the eye line at 44% of the height and the side 3.9× the eye-to-chin distance. Where a caption, a neighbouring figure or the edge of an opaque frame leaves less room, the crop is the largest square that avoids it, recorded in crop.box. LANCZOS resizing to at most 256×256 (about 1.6× the largest 156px display) and lossy WebP (quality 82). Rectangular crops only: no recolouring, retouching or generated pixels. The eleven Arknights avatars keep their 160×160 full-frame files. Since 2026-11-30 the Ema and Yuki entries are square crops of the Pixiv artworks the owner chose, framed the same way.",
   "assets": [
     {
       "key": "emma",
@@ -514,36 +514,37 @@
         "en": "Frieren: Beyond Journey’s End"
       },
       "path": "/characters/frieren.webp",
-      "sourcePage": "https://frieren-anime.jp/character/chara_group1/1-1/",
-      "sourceImage": "https://frieren-anime.jp/wp-content/uploads/2023/08/chara01_full1.png",
+      "sourcePage": "https://anitrendz.net/news/2025/09/10/frieren-beyond-journeys-end-season-2-reveals-character-visuals/",
+      "sourceImage": "https://anitrendz.net/news/wp-content/uploads/2025/09/Frieren-Beyond-Journeys-End-Season-2-new-party-character-visual.jpeg",
       "copyright": "© 山田鐘人・アベツカサ／小学館／「葬送のフリーレン」製作委員会",
-      "creator": "Original work: 山田鐘人・アベツカサ; season 1 character design: 長澤礼子",
+      "creator": "Original work: 山田鐘人・アベツカサ; TV anime season 2 character visual, character design: 高瀬丸・小嶋慶祐・藤中友里 (staff list in Comic Natalie's report)",
       "crop": {
         "sourceSize": [
-          750,
-          683
+          2147,
+          1510
         ],
         "box": [
-          320,
-          22,
-          441,
-          143
+          982,
+          406,
+          1163,
+          587
         ],
         "outputSize": [
-          121,
-          121
+          181,
+          181
         ]
       },
-      "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
-      "retrievedAt": "2026-10-29",
-      "sha256": "9c7b65a40c6d8a46f298e4f9a6aca67c762ec325bdddbc5956bbd19f34c3a714",
-      "bytes": 6318,
+      "provenance": "The same official standing illustration as before, from the larger season 2 character visual of the new party that TOHO animation released on 2025-09-10, as carried at 2147×1510 by Anime Trending's report; Comic Natalie's report (https://natalie.mu/comic/news/639722) carries the same visual at 1920×1350. Replaced the official site's 750×683 file (https://frieren-anime.jp/) on 2026-12-20 because the face there was only 121px wide; the crop covers the same area, located by template matching, and now shows the visual's own pale background. Cropped only; no resizing, recolouring or generative AI tools.",
+      "retrievedAt": "2026-12-20",
+      "sha256": "b12c618d5238502d2363171274464713bdd852d25ce7b9d2cd006bdd6436020e",
+      "bytes": 8396,
       "dimensions": [
-        121,
-        121
+        181,
+        181
       ],
       "format": "image/webp",
-      "generative_ai_used": false
+      "generative_ai_used": false,
+      "sourceSha256": "9fc1de1004273200ba2684b4719ec5011c4cfc6f16fa183c2c6b4d0e4af76901"
     },
     {
       "key": "fern",
@@ -558,36 +559,37 @@
         "en": "Frieren: Beyond Journey’s End"
       },
       "path": "/characters/fern.webp",
-      "sourcePage": "https://frieren-anime.jp/character/chara_group1/1-5/",
-      "sourceImage": "https://frieren-anime.jp/wp-content/uploads/2023/08/chara02_full1.png",
+      "sourcePage": "https://anitrendz.net/news/2025/09/10/frieren-beyond-journeys-end-season-2-reveals-character-visuals/",
+      "sourceImage": "https://anitrendz.net/news/wp-content/uploads/2025/09/Frieren-Beyond-Journeys-End-Season-2-new-party-character-visual.jpeg",
       "copyright": "© 山田鐘人・アベツカサ／小学館／「葬送のフリーレン」製作委員会",
-      "creator": "Original work: 山田鐘人・アベツカサ; season 1 character design: 長澤礼子",
+      "creator": "Original work: 山田鐘人・アベツカサ; TV anime season 2 character visual, character design: 高瀬丸・小嶋慶祐・藤中友里 (staff list in Comic Natalie's report)",
       "crop": {
         "sourceSize": [
-          750,
-          683
+          2147,
+          1510
         ],
         "box": [
-          372,
-          14,
-          508,
-          150
+          1542,
+          303,
+          1768,
+          529
         ],
         "outputSize": [
-          136,
-          136
+          226,
+          226
         ]
       },
-      "provenance": "Official character illustration from the work’s own website. Cropped and resized only; no generative AI tools used.",
-      "retrievedAt": "2026-10-29",
-      "sha256": "c463f3971691f37c4c5c8b86f955f89014348e3771d19b3d0804388cd0c32f46",
-      "bytes": 4620,
+      "provenance": "The same official standing illustration as before, from the larger season 2 character visual of the new party that TOHO animation released on 2025-09-10, as carried at 2147×1510 by Anime Trending's report; Comic Natalie's report (https://natalie.mu/comic/news/639722) carries the same visual at 1920×1350. Replaced the official site's 750×683 file (https://frieren-anime.jp/) on 2026-12-20 because the face there was only 136px wide; the crop covers the same area, located by template matching, and now shows the visual's own pale background. Cropped only; no resizing, recolouring or generative AI tools.",
+      "retrievedAt": "2026-12-20",
+      "sha256": "459e3aa3af1c83fb7fe33dcbc0f1fa3a85ee885b8855e935cdee37fa2625edc2",
+      "bytes": 8786,
       "dimensions": [
-        136,
-        136
+        226,
+        226
       ],
       "format": "image/webp",
-      "generative_ai_used": false
+      "generative_ai_used": false,
+      "sourceSha256": "9fc1de1004273200ba2684b4719ec5011c4cfc6f16fa183c2c6b4d0e4af76901"
     },
     {
       "key": "ak-shu",

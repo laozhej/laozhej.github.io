@@ -581,6 +581,7 @@ html[data-theme="ema"] .site-heatmap { border:1px solid var(--blank-line); borde
 html[data-theme="ema"] .site-heatmap-profile { border-radius:var(--ema-r-pill); border-color:var(--ema-pink-soft); background:var(--ema-card); color:var(--blank-ink); }
 html[data-theme="ema"] .site-heatmap-profile:hover,
 html[data-theme="ema"] .site-heatmap-profile:focus-visible { border-color:var(--ema-pink); background:var(--ema-pink); color:var(--ema-on-pink); }
+html[data-theme="ema"] .site-heatmap-tip { --heat-tip-bg:var(--ema-pink); --heat-tip-fg:var(--ema-on-pink); border-radius:var(--ema-r-sm); }
 html[data-theme="ema"] .site-code-fold { border-color:var(--blank-line); border-radius:0 0 var(--ema-r-sm) var(--ema-r-sm); background:var(--ema-card); color:var(--ema-pink); }
 html[data-theme="ema"] .site-code-fold:hover { background:var(--ema-pink); border-color:var(--ema-pink); color:var(--ema-on-pink); }
 

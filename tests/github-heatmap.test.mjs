@@ -11,6 +11,7 @@ import {
   normalizeGitHubCalendar,
   selectMonthLabels,
 } from "../src/core/content/github-activity.mjs";
+import { dayAfterKey, dayAt, mountHeatmap } from "../src/core/features/heatmap.mjs";
 import { batch3Messages } from "../src/core/i18n/batch3-messages.ts";
 
 const ROOT = process.cwd();
@@ -207,4 +208,93 @@ test("All four themes mount GitHubHeatmap on ProjectsPage and workflow schedules
   assert.match(deploy, /cron:\s*["'][^"']+["']/);
   assert.match(deploy, /GITHUB_CONTRIBUTION_TOKEN:\s*\$\{\{\s*secrets\.GITHUB_CONTRIBUTION_TOKEN\s*\}\}/);
   assert.match(deploy, /GITHUB_FALLBACK_TOKEN:\s*\$\{\{\s*github\.token\s*\}\}/);
+});
+
+test("the day tip finds the pointed day, follows the keys and replaces the native titles", () => {
+  // Two weeks of seven days on the component's 11 + 3 grid.
+  const days = Array.from({ length: 14 }, (_, i) => ({ x: Math.floor(i / 7) * 14, y: 18 + (i % 7) * 14 }));
+  const grid = { size: 11, gap: 3 };
+  assert.equal(dayAt(days, 5, 20, grid), 0);
+  assert.equal(dayAt(days, 12, 20, grid), 0, "the near half of a gap belongs to the day before it");
+  assert.equal(dayAt(days, 13, 20, grid), 7, "the far half belongs to the next week");
+  assert.equal(dayAt(days, 5, 6, grid), -1, "month names have no day");
+  assert.equal(dayAt(days, 60, 20, grid), -1);
+
+  assert.equal(dayAfterKey("ArrowLeft", 9, 14), 2);
+  assert.equal(dayAfterKey("ArrowLeft", 2, 14), 2, "no week before the first");
+  assert.equal(dayAfterKey("ArrowRight", 2, 14), 9);
+  assert.equal(dayAfterKey("ArrowDown", 13, 14), 13);
+  assert.equal(dayAfterKey("ArrowUp", 7, 14), 6);
+  assert.equal(dayAfterKey("Home", 9, 14), 0);
+  assert.equal(dayAfterKey("End", 2, 14), 13);
+  assert.equal(dayAfterKey("Tab", 2, 14), null);
+
+  const node = (attributes = {}, extra = {}) => Object.assign(new EventTarget(), {
+    attributes, textContent: "",
+    getAttribute(name) { return this.attributes[name] ?? null; },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    removeAttribute(name) { delete this.attributes[name]; },
+    toggleAttribute(name, on) { if (on) this.attributes[name] = ""; else delete this.attributes[name]; },
+  }, extra);
+  const cells = days.map((day, i) => {
+    let title = { textContent: `day ${i}`, remove() { title = null; } };
+    return node({ x: `${day.x}`, y: `${day.y}`, width: "11" }, {
+      querySelector: () => title,
+      getBoundingClientRect: () => ({ left: day.x, right: day.x + 11, top: 300 + day.y, bottom: 311 + day.y, width: 11 }),
+    });
+  });
+  const chart = node({ width: "25", "data-gap": "3" }, {
+    querySelectorAll: () => cells, contains: () => false,
+    getBoundingClientRect: () => ({ left: 0, top: 300, width: 25 }),
+  });
+  const scroller = node({}, { matches: () => true, scrollLeft: 0, getBoundingClientRect: () => ({ left: 0, right: 25 }) });
+  const tip = node({}, { offsetWidth: 80, offsetHeight: 30 });
+  const status = node();
+  const parts = { scroll: scroller, chart, tip, status };
+  const doc = new EventTarget();
+  const root = node({}, {
+    ownerDocument: doc, clientLeft: 1, clientTop: 1, clientWidth: 200,
+    style: { setProperty() {} },
+    querySelector: (selector) => parts[selector.match(/data-site-heatmap-(\w+)/)[1]],
+    getBoundingClientRect: () => ({ left: 0, top: 250 }),
+  });
+  const send = (target, type, init = {}) => target.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), init));
+  const open = () => "data-open" in root.attributes;
+
+  const cleanup = mountHeatmap(root, new EventTarget());
+  assert.ok(cells.every((cell) => cell.querySelector() === null), "no native tooltip is left beside the tip");
+  send(chart, "pointermove", { pointerType: "mouse", clientX: 5, clientY: 320 });
+  assert.ok(open());
+  assert.equal(tip.textContent, "day 0");
+  assert.equal(status.textContent, "", "pointing is not announced");
+  send(chart, "pointerleave", { pointerType: "mouse" });
+  assert.ok(!open());
+  send(chart, "pointermove", { pointerType: "touch", clientX: 5, clientY: 320 });
+  assert.ok(!open(), "dragging the chart with a finger opens nothing");
+  send(chart, "click", { clientX: 19, clientY: 320 });
+  assert.equal(tip.textContent, "day 7");
+  send(doc, "pointerdown");
+  assert.ok(!open(), "a tap elsewhere closes it");
+  send(scroller, "focus");
+  assert.equal(tip.textContent, "day 13");
+  send(scroller, "keydown", { key: "ArrowLeft" });
+  assert.equal(tip.textContent, "day 6");
+  assert.equal(status.textContent, "day 6", "key moves are announced");
+  send(doc, "keydown", { key: "Escape" });
+  assert.ok(!open());
+  cleanup();
+  send(chart, "pointermove", { pointerType: "mouse", clientX: 5, clientY: 320 });
+  assert.ok(!open(), "cleanup removes the listeners");
+  mountHeatmap(root, new EventTarget());
+  send(chart, "pointermove", { pointerType: "mouse", clientX: 5, clientY: 320 });
+  assert.equal(tip.textContent, "day 0", "a remount keeps the texts");
+});
+
+test("only the GitHub heatmap carries the tip, outside its scrolling box", () => {
+  const github = readFileSync(path.join(ROOT, "src/core/components/GitHubHeatmap.astro"), "utf8");
+  const commits = readFileSync(path.join(ROOT, "src/core/components/CommitHeatmap.astro"), "utf8");
+  for (const hook of ["scroll", "chart", "tip", "status"]) assert.match(github, new RegExp(`data-site-heatmap-${hook}\\b`));
+  assert.ok(github.indexOf("data-site-heatmap-tip") > github.indexOf("site-heatmap-foot"));
+  assert.match(github, /<title>\{dayTip\(/, "the titles stay for visitors without JavaScript");
+  assert.doesNotMatch(commits, /data-site-heatmap/);
 });

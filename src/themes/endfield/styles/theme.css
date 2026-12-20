@@ -3,6 +3,10 @@
    Saira, Noto Sans CJK and JetBrains Mono (all SIL OFL 1.1) are self-hosted through Fontsource; since 2026-11-27
    Chinese and Japanese use Noto Sans in each locale's glyph standard instead of the system sans. */
 html[data-theme="endfield"] {
+  /* Wide screens (2026-12-20, owner's request): the theme keeps its desktop size, like Ema and Arknights, instead of growing
+     up to 1.5 times with the window (core/styles/scale.css). Past 1600px the centred column widens instead, from 1180px until
+     at 1860px it is as wide as the header: 1440px with its 40px gutters, so 1360px of content, as in Arknights. */
+  --site-px:1px;
   color-scheme:light;
   --ef-paper:#f4f4f2; --ef-panel:#fff; --ef-ink:#161616; --ef-ink-2:#5c5c5c; --ef-rule:#d9d9d6; --ef-chip:#e4e4e0;
   --ef-signal:#fffa00; --ef-on-signal:#161616; --ef-trace:var(--ef-ink); --ef-tag-bg:var(--ef-ink); --ef-tag-fg:#fff;
@@ -18,7 +22,7 @@ html[data-theme="endfield"] {
   --blank-quote:var(--ef-ink-2); --blank-inline-code:var(--ef-chip); --blank-foldout-line:#b8b8b4; --blank-scrollbar:#a8a8a4;
   --blank-panel-bg:var(--ef-panel); --blank-panel-ink:var(--ef-ink); --blank-panel-muted:var(--ef-ink-2);
   --blank-footer-bg:#161616; --blank-footer-ink:#ededed; --blank-footer-line:#353535; --blank-footer-muted:#cfcfcf;
-  --blank-width:1180px; --blank-sans:var(--ef-text); --blank-serif:var(--ef-text); --blank-mono:"JetBrains Mono Variable",var(--ef-text),monospace;
+  --blank-width:clamp(1180px,100vw - 420px,1440px); --blank-sans:var(--ef-text); --blank-serif:var(--ef-text); --blank-mono:"JetBrains Mono Variable",var(--ef-text),monospace;
   --site-menu-background:var(--ef-panel); --site-menu-color:var(--ef-ink);
   --site-heat-0:#e2e2dd; --site-heat-1:#d4d88c; --site-heat-2:#9ea322; --site-heat-3:#5a5e0d; --site-heat-4:#161616;
   min-width:320px; background:var(--ef-paper); scroll-padding-top:120px; accent-color:var(--ef-ink);
@@ -43,9 +47,10 @@ html[data-theme="endfield"][data-color-mode="dark"] {
 }
 /* The page colour lives on <html> so the contour patches can sit between it and the content. */
 body[data-endfield] { font:15px/1.7 var(--ef-text); background:transparent; color:var(--ef-ink); overflow-x:clip; }
-body[data-endfield]::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--ef-contour);
-  -webkit-mask:url("/themes/endfield/contour-a.svg") right -9rem top -7rem/52rem auto no-repeat,url("/themes/endfield/contour-b.svg") left -6rem bottom -14rem/40rem auto no-repeat;
-  mask:url("/themes/endfield/contour-a.svg") right -9rem top -7rem/52rem auto no-repeat,url("/themes/endfield/contour-b.svg") left -6rem bottom -14rem/40rem auto no-repeat; }
+/* Only the contours still grow with the window (1rem is 1vw at 1600px), so they reach into the margins of a wide screen. */
+body[data-endfield]::before { --ef-land:clamp(1rem,1vw,1.5rem); content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--ef-contour);
+  -webkit-mask:url("/themes/endfield/contour-a.svg") right calc(-9 * var(--ef-land)) top calc(-7 * var(--ef-land))/calc(52 * var(--ef-land)) auto no-repeat,url("/themes/endfield/contour-b.svg") left calc(-6 * var(--ef-land)) bottom calc(-14 * var(--ef-land))/calc(40 * var(--ef-land)) auto no-repeat;
+  mask:url("/themes/endfield/contour-a.svg") right calc(-9 * var(--ef-land)) top calc(-7 * var(--ef-land))/calc(52 * var(--ef-land)) auto no-repeat,url("/themes/endfield/contour-b.svg") left calc(-6 * var(--ef-land)) bottom calc(-14 * var(--ef-land))/calc(40 * var(--ef-land)) auto no-repeat; }
 body[data-endfield] img { height:auto; }
 body[data-endfield] :where(a,button,summary,select,input):focus-visible { outline:2px solid var(--ef-trace); outline-offset:3px; }
 body[data-endfield] ::selection { background:var(--ef-signal); color:var(--ef-on-signal); }
@@ -104,7 +109,8 @@ body[data-endfield] ::selection { background:var(--ef-signal); color:var(--ef-on
 .ef-motion-toggle:focus-visible::after { visibility:visible; }
 .ef-motion-toggle[aria-disabled="true"] { cursor:default; color:var(--ef-ink-2); }
 @media(hover:hover) and (pointer:fine) { .ef-motion-toggle:hover::after { visibility:visible; } }
-.ef-content { padding-top:101px; }
+/* Credits and 404: this box has no gutters of its own, so its width is the content's. */
+.ef-content { --blank-width:clamp(1180px,100vw - 420px,1360px); padding-top:101px; }
 .ef-home-main { padding-top:63px; }
 
 /* home: first screen. The site's own wordmark is the main visual; the latest entry sits in a framed window. */
@@ -699,6 +705,7 @@ html[data-theme="endfield"] .site-heatmap { border:0; border-top:2px solid var(-
 html[data-theme="endfield"] .site-heatmap-profile { border:0; padding-inline-end:calc(14px + var(--ef-cut)); background:linear-gradient(315deg,transparent var(--ef-cut-at),var(--ef-chip) 0); color:var(--ef-ink); font-family:var(--ef-ui); font-weight:700; }
 html[data-theme="endfield"] .site-heatmap-profile:hover,
 html[data-theme="endfield"] .site-heatmap-profile:focus-visible { background:linear-gradient(315deg,transparent var(--ef-cut-at),var(--ef-signal) 0); color:var(--ef-on-signal); }
+html[data-theme="endfield"] .site-heatmap-tip { --heat-tip-bg:var(--ef-ink); --heat-tip-fg:var(--ef-paper); font-family:var(--ef-ui); }
 html[data-theme="endfield"] .site-code-fold { border:0; border-top:1px solid var(--ef-rule); background:var(--ef-chip); color:var(--ef-ink); font-family:var(--ef-ui); font-weight:700; letter-spacing:.05em; }
 html[data-theme="endfield"] .site-code-fold:hover { background:var(--ef-signal); color:var(--ef-on-signal); }
 

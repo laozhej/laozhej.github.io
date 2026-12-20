@@ -574,7 +574,7 @@
   {
    "id": "yotei",
    "title": "Ghost of Yōtei",
-   "file": "yotei.webp",
+   "file": "yotei-key-art.webp",
    "focus": "50% 0%",
    "source_page": "https://www.playstation.com/en-us/games/ghost-of-yotei/",
    "source_image": "https://image.api.playstation.com/vulcan/ap/rnd/202607/2723/890df32c227f619c5bd80e9f34ba2be53d0fea4b1615adee.png",
@@ -586,14 +586,14 @@
     1024
    ],
    "dimensions": [
-    520,
-    520
+    1024,
+    1024
    ],
    "original_sha256": "86a4a9ec89b3027a19c2ca8789e8736c6c37d06224a7cfee5d87bd738675f6e0",
-   "sha256": "6473f7d4032c8f0d9c6f30c2a7b0dabebb7229c8b46ecc86f83eb5c28075a5d6",
-   "bytes": 46388,
+   "sha256": "a318aa159cbdc1921293a4c602cc4288f32ccc2d7166045e6fa27741bb7f36d7",
+   "bytes": 141652,
    "format": "image/webp",
-   "processing": "Proportional LANCZOS downscale (when larger than the target height), RGB conversion and lossy WebP encoding (Pillow/libwebp, quality=80, method=6). The page crops the image for each card with CSS object-fit and the focus position; the file itself is not cropped.",
+   "processing": "RGB conversion and lossy WebP encoding at the source's full size (Pillow/libwebp, quality=80, method=6), replacing a 520×520 downscale on 2026-12-20. The page crops the image for each card with CSS object-fit and the focus position; the file itself is not cropped.",
    "generative_ai_used": false,
    "permission_status": "Promotional art published by the rights holder on its store page or official site. No permission for decorative website publication or redistribution has been established. Attribution is not a license.",
    "credit": "Developer: Sucker Punch Productions. Publisher: Sony Interactive Entertainment. As listed on the source page; all rights remain with their respective holders."

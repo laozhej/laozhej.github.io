@@ -86,3 +86,14 @@ test("Endfield tap targets: every rule stays inside the theme", () => {
     assert.match(line, /\.ef-|\[data-endfield\]/, `reaches other themes: ${line.trim().slice(0, 80)}`);
   }
 });
+
+test("Endfield on wide screens: desktop size, a column as wide as the header, and contours that grow with the window", () => {
+  const root = css.match(/html\[data-theme="endfield"\] \{([\s\S]*?)\n\}/)[1];
+  assert.match(root, /--site-px:1px;/);
+  // The column: 1180px up to a 1600px window, then wider until it is as wide as the header, whose 40px gutters it shares.
+  assert.match(root, /--blank-width:clamp\(1180px,100vw - 420px,1440px\);/);
+  assert.match(css, /\.ef-header-inner \{ max-width:1440px;/);
+  assert.match(css, /\.ef-content \{ --blank-width:clamp\(1180px,100vw - 420px,1360px\);/, "Credits and 404 have no gutters: 1360px is the content itself");
+  // 1vw is 1rem in a 1600px window, so the contours are as drawn up to there and at most 1.5 times as large beyond it.
+  assert.match(css, /body\[data-endfield\]::before \{ --ef-land:clamp\(1rem,1vw,1\.5rem\);/);
+});

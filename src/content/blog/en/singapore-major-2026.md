@@ -14,9 +14,7 @@ I made the trip on my own, just for this. I support FURIA, so I couldn't have as
 
 This was the first Major held in Southeast Asia. The stage lighting was red, and so is nearly every photo I took from the stands.
 
-I brought a clear card of Amiya and held it up for a picture with the stage.
-
-There was also a souvenir shaped like the trophy. It was a giveaway, and it looks just like the one on stage.
+There was also a trophy-shaped souvenir pin given out at the venue; it looks just like the one on stage.
 
 ![A trophy-shaped PGL Major Singapore souvenir held up in front of the stage, its packaging printed with PGL MAJOR SINGAPORE 26](/blog/singapore-major-2026/trophy-pin.webp)
 
@@ -32,7 +30,7 @@ The final was a best of five. FURIA took the first map, Dust2, 13–5. Then the 
 
 The second map, Ancient, went 13–7, FURIA again. One more and they were champions.
 
-Then NAVI won the third, Inferno, 13–8.
+Then NAVI pulled one back on the third map, Inferno, 13–8.
 
 ![The stage screens showing Inferno 13–8, with Cache up next](/blog/singapore-major-2026/inferno-13-8.webp)
 
@@ -54,17 +52,17 @@ The MVP was his teammate molodoy, who is 21. When FalleN lifted the trophy in Co
 
 I didn't only watch Counter-Strike in Singapore.
 
-In the Flower Dome at Gardens by the Bay, a big wing pieced together from wood lies next to a bed of agaves.
+In the Flower Dome at Gardens by the Bay, a pair of large wooden wings rests next to a bed of agaves.
 
-![Inside the Flower Dome at Gardens by the Bay: a wooden wing, agaves and yellow flowers under the glass roof](/blog/singapore-major-2026/flower-dome.webp)
+![Inside the Flower Dome at Gardens by the Bay: wooden wings, agaves and yellow flowers under the glass roof](/blog/singapore-major-2026/flower-dome.webp)
 
-Under the Supertrees I held up a different card, this one of Mon3tr.
+Under the Supertrees I held up a clear card of Mon3tr.
 
 ![A clear Mon3tr card held up against the sun, with a Supertree framed inside it](/blog/singapore-major-2026/supertree-card.webp)
 
-At Marina Bay the sun was hiding behind the towers. The sphere floating on the left is an Apple store.
+At Marina Bay the sun was hiding behind the towers. The sphere floating on the left is an Apple Store.
 
-![The Marina Bay skyline against the light, with the spherical Apple store on the water at left](/blog/singapore-major-2026/marina-bay.webp)
+![The Marina Bay skyline against the light, with the spherical Apple Store on the water at left](/blog/singapore-major-2026/marina-bay.webp)
 
 The waterfall at Jewel Changi was lit purple at night.
 

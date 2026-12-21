@@ -6,7 +6,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 // system shows the same letters: no system font names in the stacks, a cut-down file for each face, and
 // the Fontsource pieces of the same face as the fallback for characters added later.
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const themes = ["blank", "ema", "endfield", "arknights"];
+const themes = ["blank", "ema", "endfield", "arknights", "plain"];
 const SYSTEM = /Arial|Helvetica|PingFang|Hiragino|apple-system|BlinkMacSystemFont|system-ui|Segoe|Microsoft|YaHei|JhengHei|SimSun|PMingLiU|Songti|Iowan|Palatino|Georgia|Mincho|Meiryo|Yu Gothic|Consolas|Cascadia|Menlo|SF Mono|SFMono|ui-monospace|Courier|Osaka|Varela/;
 
 test("no theme names a system font in its font stacks", () => {
@@ -38,11 +38,11 @@ test("each cut-down face has its file, and each stack falls back to the same fac
 });
 
 test("every layout loads the cut-down faces and links its own languages' fonts", () => {
-  const layouts = { blank: "BlankLayout", ema: "EmaLayout", endfield: "EndfieldLayout", arknights: "ArknightsLayout" };
+  const layouts = { blank: "BlankLayout", ema: "EmaLayout", endfield: "EndfieldLayout", arknights: "ArknightsLayout", plain: "PlainLayout" };
   for (const [theme, name] of Object.entries(layouts)) {
     const source = read(`src/themes/${theme}/layouts/${name}.astro`);
     assert.match(source, /import "@\/core\/fonts\/subsets\.css";/, theme);
-    if (theme !== "ema") assert.match(source, /<FontLinks families=\{\[[^\]]+\]\} locale=\{locale\} \/>/, theme);
+    if (!["ema", "plain"].includes(theme)) assert.match(source, /<FontLinks families=\{\[[^\]]+\]\} locale=\{locale\} \/>/, theme);
   }
   const links = read("src/core/fonts/FontLinks.astro");
   assert.match(links, /<meta name="site-font-pieces" content=\{href\} data-site-font-pieces \/>/, "the fallback pieces' stylesheets stay out of <link> until idle so client navigation never fetches /null");
@@ -132,7 +132,7 @@ test("English pages on Blank, Endfield and Arknights set curly quotes in proport
   }
   assert.match(read("public/licenses/noto-latin-OFL.txt"), /SIL Open Font License/);
   assert.ok(read("src/core/components/CreditsPage.astro").includes("/licenses/noto-latin-OFL.txt"));
-  for (const [theme, layout] of [["blank", "BlankLayout"], ["endfield", "EndfieldLayout"], ["arknights", "ArknightsLayout"]]) {
+  for (const [theme, layout] of [["blank", "BlankLayout"], ["endfield", "EndfieldLayout"], ["arknights", "ArknightsLayout"], ["plain", "PlainLayout"]]) {
     assert.match(read(`src/themes/${theme}/layouts/${layout}.astro`), /import "@\/core\/fonts\/latin-quotes\.css";/, theme);
     assert.match(read(`src/themes/${theme}/styles/theme.css`), new RegExp(`html\\[data-theme="${theme}"\\]:lang\\(en\\)[\\s\\S]*?"Site Sans Quotes","Site Sans SC","Noto Sans SC Variable"`), theme);
   }

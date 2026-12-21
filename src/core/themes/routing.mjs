@@ -6,6 +6,7 @@ export const themes = [
   { id: "ema", root: "/themes/ema", labelKey: "theme.ema" },
   { id: "endfield", root: "/themes/endfield", labelKey: "theme.endfield" },
   { id: "arknights", root: "", labelKey: "theme.arknights" },
+  { id: "plain", root: "/themes/plain", labelKey: "theme.plain" },
 ];
 
 export const defaultTheme = themes.find(({ root }) => root === "").id;

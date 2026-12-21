@@ -1,0 +1,37 @@
+---
+// The works one after another: pictures to look through, a few sentences and two links each.
+import { site } from "@/lib/site";
+import { getThemedI18n } from "@/core/themes/i18n";
+import GitHubHeatmap from "@/core/components/GitHubHeatmap.astro";
+import { getPublishedPosts } from "@/core/content/blog";
+import PlainLayout from "../layouts/PlainLayout.astro";
+import Scrub from "../components/Scrub.astro";
+import { setText, setTitle } from "../lib/type.mjs";
+import { plainWorks } from "../lib/works";
+const { locale, t, href } = getThemedI18n(Astro.url.pathname);
+const works = plainWorks(locale, t);
+const posts = await getPublishedPosts(locale);
+// The latest published log of each work.
+const logOf = (slugs: readonly string[]) => [...slugs].reverse().find((slug) => posts.some((post) => post.slug === slug));
+---
+<PlainLayout title={`${t("nav.projects")} | ${site.name}`} description={t("projects.description")}>
+  <div class="pl-column"><h1 class="pl-page-title">{t("nav.projects")}</h1></div>
+  {works.map((work, index) => {
+    const log = logOf(work.logs);
+    return (
+      <section class="pl-work" id={work.id} data-pl-work={work.id} aria-labelledby={`pl-work-${index}`}>
+        <div class="pl-wide" role="group" aria-label={t("plain.works.shots").replace("{name}", work.name)}><Scrub shots={work.shots} eager={index === 0} /></div>
+        <div class="pl-column">
+          <h2 id={`pl-work-${index}`} set:html={setTitle(work.name, locale)} />
+          <p set:html={setText(work.text, locale)} />
+          <p class="pl-work-links">
+            {log && <a class="pl-link" href={href(`/blog/${log}/`)}>{t("plain.works.log")}</a>}
+            <a class="pl-link" href={work.url} target="_blank" rel="noopener noreferrer">{t(work.source ? "plain.works.source" : "projects.caseStudy")}</a>
+          </p>
+          <ul class="pl-facts">{work.facts.map((fact) => <li>{fact}</li>)}</ul>
+        </div>
+      </section>
+    );
+  })}
+  <section class="pl-heat pl-column" aria-labelledby="github-heatmap-heading"><GitHubHeatmap locale={locale} t={t} headingLevel="h2" /></section>
+</PlainLayout>

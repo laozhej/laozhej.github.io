@@ -1,0 +1,81 @@
+---
+// The Collection: five shelves as words with their counts, then covers. The overview shows a row of each shelf that has
+// something on it; a shelf shows everything, with its genres as a second line of words. Entries, numbers, links and
+// filter keys are the shared ones (select-collection.mjs). data-collection-* lets shelf-swap.mjs keep the title and the
+// words still while the covers change.
+import { site } from "@/lib/site";
+import { getSiteContent } from "@/core/i18n/content";
+import { getThemedI18n } from "@/core/themes/i18n";
+import { collectionPath, previewEntries } from "@/core/content/select-collection.mjs";
+import SerendipityPicker from "@/core/components/SerendipityPicker.astro";
+import PlainLayout from "../layouts/PlainLayout.astro";
+import Cover from "../components/Cover.astro";
+interface Props { layout?: any; shelf?: string }
+const { locale, t, href } = getThemedI18n(Astro.url.pathname);
+const { collection } = getSiteContent(locale);
+const { shelves, total, favoriteKeys } = collection;
+const current = shelves.find((shelf) => shelf.key === Astro.props.shelf);
+const name = (key: string) => t(`collection.shelf.${key}`);
+const unitOf = (key: string, count: number) => t(`collection.unit.${key}${count === 1 ? "One" : ""}`);
+const genreLabel = (shelfKey: string, key: string) => shelfKey === "games" ? t(`games.genre.${key}`) : shelves.find((shelf) => shelf.key === shelfKey)?.labels?.[key] ?? key;
+const filled = shelves.filter((shelf) => shelf.entries.length > 0);
+const empty = shelves.filter((shelf) => shelf.entries.length === 0);
+const emptyNames = new Intl.ListFormat(locale, { type: "conjunction" }).format(empty.map((shelf) => name(shelf.key)));
+const shelfNames = Object.fromEntries(shelves.map((shelf) => [shelf.key, name(shelf.key)]));
+const pool = current ? current.entries : filled.flatMap((shelf) => shelf.entries);
+const title = current ? `${name(current.key)} · ${t("nav.collection")} | ${site.name}` : `${t("nav.collection")} | ${site.name}`;
+const description = current?.key === "games" ? t("games.description") : t("collection.description");
+// One row of a shelf on a desktop.
+const perRow = (key: string) => key === "games" ? 3 : 6;
+const tabs = [
+  { key: "", label: t("games.all"), count: total, on: !current },
+  ...shelves.map((shelf) => ({ key: shelf.key, label: name(shelf.key), count: shelf.entries.length, on: current === shelf })),
+];
+---
+<PlainLayout title={title} description={description}>
+  <div class="pl-column" data-collection-head><h1 class="pl-page-title">{t("nav.collection")}</h1></div>
+  <div class="pl-column pl-shelf-side" data-collection-side>
+    <nav class="pl-tabs" aria-label={t("collection.categories")}>
+      {tabs.map((tab) => (
+        <a href={href(collectionPath(tab.key))} aria-current={tab.on ? "page" : undefined} data-empty={tab.count === 0 ? "" : undefined}><span class="pl-tab">{tab.label}{tab.on && <i data-collection-marker aria-hidden="true"></i>}</span><small aria-hidden="true">{tab.count}</small><span class="blank-sr-only">{`${locale === "en" ? ", " : "，"}${tab.count} ${unitOf(tab.key || "total", tab.count)}`}</span></a>
+      ))}
+    </nav>
+  </div>
+  <div class="pl-shelf-main" data-collection-shelf>
+    {pool.length > 0 && <div class="pl-column pl-pick"><SerendipityPicker entries={pool} shelfKey={current?.key} shelfNames={shelfNames} genreLabel={genreLabel} href={href} t={t} showCount={false} /></div>}
+    {current ? (
+      <section class="pl-shelf" data-site-collection data-unit={unitOf(current.key, 2)} data-unit-one={unitOf(current.key, 1)} aria-label={name(current.key)}>
+        {current.entries.length > 0 ? (
+          <>
+            {current.genres.length > 1 && (
+              <form class="pl-genres-form pl-column" data-site-filter-form hidden>
+                <fieldset class="pl-genres">
+                  <legend class="blank-sr-only">{t("collection.filterLegend")}</legend>
+                  <button type="button" data-site-category="all" aria-pressed="true">{t("games.all")}</button>
+                  {current.genres.map((key) => <button type="button" data-site-category={key} aria-pressed="false">{genreLabel(current.key, key)}</button>)}
+                </fieldset>
+              </form>
+            )}
+            <output class="blank-sr-only" data-site-count aria-live="polite" aria-atomic="true">{`${current.entries.length} ${unitOf(current.key, current.entries.length)}`}</output>
+            <ul class:list={["pl-covers pl-wide", { "is-wide": current.key === "games" }]} data-site-entries>
+              {current.entries.map((entry, index) => <Cover entry={entry} t={t} filterable lead={index < perRow(current.key) ? index : undefined} />)}
+            </ul>
+            <div class="pl-empty pl-column" data-site-empty hidden><p>{t("collection.noResults")}</p><button class="pl-link" type="button" data-site-reset>{t("blog.reset")}</button></div>
+          </>
+        ) : <p class="pl-empty pl-column">{t("collection.emptyTitle")}{t("collection.emptyBody")}</p>}
+      </section>
+    ) : (
+      <>
+        {filled.map((shelf, place) => (
+          <section class="pl-wide pl-shelf-row" aria-labelledby={`pl-shelf-${shelf.key}`}>
+            <div class="pl-label"><h2 id={`pl-shelf-${shelf.key}`}>{name(shelf.key)}</h2><a href={href(collectionPath(shelf.key))}>{t("collection.seeAll").replace("{n}", String(shelf.entries.length)).replace("{unit}", unitOf(shelf.key, shelf.entries.length))}</a></div>
+            <ul class:list={["pl-covers", { "is-wide": shelf.key === "games" }]}>
+              {previewEntries(shelf.entries, perRow(shelf.key), shelf.key === "games" ? favoriteKeys : []).map((entry, index) => <Cover entry={entry} t={t} lead={place === 0 ? index : undefined} />)}
+            </ul>
+          </section>
+        ))}
+        {empty.length > 0 && <p class="pl-column pl-note-line pl-shelf-note">{t("collection.emptyShelves").replace("{list}", emptyNames)}</p>}
+      </>
+    )}
+  </div>
+</PlainLayout>

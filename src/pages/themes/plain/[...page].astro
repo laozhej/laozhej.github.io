@@ -1,0 +1,23 @@
+---
+import { render } from "astro:content";
+import { getThemeStaticPaths } from "@/core/themes/static-paths";
+import PlainLayout from "@/themes/plain/layouts/PlainLayout.astro";
+import HomePage from "@/themes/plain/pages/HomePage.astro";
+import BlogIndexPage from "@/themes/plain/pages/BlogIndexPage.astro";
+import ArticlePage from "@/themes/plain/pages/ArticlePage.astro";
+import ProjectsPage from "@/themes/plain/pages/ProjectsPage.astro";
+import CollectionPage from "@/themes/plain/pages/CollectionPage.astro";
+import AboutPage from "@/themes/plain/pages/AboutPage.astro";
+import CreditsPage from "@/core/components/CreditsPage.astro";
+import FriendsPage from "@/themes/plain/pages/FriendsPage.astro";
+import NotFoundPage from "@/core/components/NotFoundPage.astro";
+import MovedPage from "@/core/components/MovedPage.astro";
+
+export const getStaticPaths = () => getThemeStaticPaths(["zh-CN"]);
+const { kind, post, shelf, to } = Astro.props;
+const pages = { home: HomePage, blog: BlogIndexPage, projects: ProjectsPage, collection: CollectionPage, about: AboutPage, credits: CreditsPage, friends: FriendsPage, "404": NotFoundPage, moved: MovedPage };
+const Page = pages[kind as keyof typeof pages];
+const rendered = post ? await render(post) : undefined;
+const Content = rendered?.Content;
+---
+{Content ? <ArticlePage layout={PlainLayout} frontmatter={post.data} headings={rendered.headings} body={post.body}><Content /></ArticlePage> : <Page layout={PlainLayout} shelf={shelf} to={to} />}

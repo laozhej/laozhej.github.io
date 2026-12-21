@@ -1,0 +1,55 @@
+/* Motion in the plain theme answers two questions: where did this come from, and can I touch it. Nothing loops and
+   nothing plays by itself, apart from the opening paragraph on a first visit. Names that travel between pages are put on
+   by lib/carry.mjs; the moves inside a page are in lib/*.mjs. All of it stops when motion is paused or reduced. */
+html[data-theme="plain"] {
+  /* The page changes: the old one leaves quickly, the new one rises a little. */
+  &::view-transition-group(pl-title), &::view-transition-group(pl-picture) { z-index: 1; animation-duration: .46s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+  &::view-transition-old(pl-title), &::view-transition-new(pl-title) { width: auto; height: 100%; }
+  &::view-transition-old(pl-title) { animation: pl-fade-out .1s ease both; }
+  &::view-transition-new(pl-title) { animation: pl-fade-in .22s ease .05s both; }
+  &::view-transition-old(pl-picture), &::view-transition-new(pl-picture) { height: 100%; object-fit: cover; }
+  &[data-pl-carried]::view-transition-old(site-content) { animation: pl-fade-out .12s ease both; }
+  &[data-pl-carried]::view-transition-new(site-content) { animation: pl-fade-in .3s ease .22s both; }
+  /* The line under the menu moves to the section just opened. */
+  .pl-nav i { view-transition-name: pl-mark; }
+  &::view-transition-group(pl-mark) { z-index: 3; animation-duration: .32s; animation-timing-function: cubic-bezier(.77, 0, .175, 1); }
+  &::view-transition-old(pl-mark), &::view-transition-new(pl-mark) { width: 100%; height: 100%; }
+
+  /* Between two shelves of the Collection only the covers change (core/navigation/shelf-swap.mjs). */
+  &[data-shelf-swap]::view-transition-old(collection-side) { display: none; }
+  &[data-shelf-swap]::view-transition-old(collection-shelf) { animation: pl-fade-out .14s ease both; }
+  &[data-shelf-swap]::view-transition-new(collection-shelf) { animation: pl-rise .4s cubic-bezier(.23, 1, .32, 1) both; }
+
+  /* Light and dark: a circle from the button (core/preferences/color-mode-reveal.mjs). Inside it the new mode is
+     already settled, so nothing in it fades. */
+  &.site-mode-reveal { view-transition-name: root !important; }
+  &.site-mode-reveal :is([data-astro-transition-scope], .pl-nav i) { view-transition-name: none !important; }
+  &.site-mode-reveal :is(*, *::before, *::after) { transition: none !important; }
+  &.site-mode-reveal::view-transition-group(root) { animation: none; }
+  &.site-mode-reveal::view-transition-old(root), &.site-mode-reveal::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:not([data-motion-paused="true"]) {
+      :is(.pl-tool, .site-theme-dock summary):active { transform: scale(.94); }
+      :is(.pl-tool, .site-theme-dock summary) { transition: color .15s ease, transform .14s var(--pl-out); }
+      :is(.site-theme-menu, .site-language-menu)[open] > nav { animation: pl-menu .22s var(--pl-out); transform-origin: 100% 0; }
+      .site-theme-dock[open] > nav { transform-origin: 100% 100%; }
+      &[data-intro] .pl-say > * { animation: pl-rise .7s var(--pl-out) backwards; }
+      &[data-intro] .pl-say > :nth-child(2) { animation-delay: .08s; }
+      &[data-intro] .pl-say > :nth-child(3) { animation-delay: .16s; }
+      &[data-intro] .pl-say :is(.pl-thumb, .pl-portrait) { animation: pl-pop .5s var(--pl-out) .42s backwards; }
+      &[data-intro] .pl-say > :nth-child(3) .pl-thumb { animation-delay: .56s; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.pl-header, .pl-strip li, .pl-wall li, .pl-cover-card, .pl-thumb img, .pl-lead-picture img, .pl-word, .pl-contents a::before, .pl-moon, .pl-sun) { transition-property: opacity, color; }
+    .pl-cover-card { transform: none; }
+  }
+  &[data-motion-paused="true"] :is(.pl-header, .pl-strip li, .pl-wall li, .pl-cover-card, .pl-thumb img, .pl-lead-picture img, .pl-word, .pl-contents a::before, .pl-moon, .pl-sun) { transition-property: opacity, color; }
+  &[data-motion-paused="true"] .pl-cover-card { transform: none; }
+}
+@keyframes pl-fade-in { from { opacity: 0; } }
+@keyframes pl-fade-out { to { opacity: 0; } }
+@keyframes pl-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pl-pop { from { opacity: 0; transform: scale(.9); } }
+@keyframes pl-menu { from { opacity: 0; transform: scale(.95) translateY(4px); } }

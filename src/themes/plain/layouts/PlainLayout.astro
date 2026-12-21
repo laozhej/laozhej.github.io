@@ -1,0 +1,109 @@
+---
+// The plain theme's page: a name, four words of navigation, the content and a few links at the end. Black on white;
+// the colour on the page comes from the owner's own pictures. Design notes: docs/THEMES.md.
+import "@/core/styles/scale.css";
+import "@/core/fonts/subsets.css";
+import "@/core/fonts/latin-quotes.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@/core/styles/base.css";
+import "../styles/theme.css";
+import "../styles/prose.css";
+import "../styles/motion.css";
+import { Icon } from "astro-icon/components";
+import { site } from "@/lib/site";
+import { getI18n, localizePath } from "@/core/i18n";
+import { getSiteContent } from "@/core/i18n/content";
+import { getThemePath, stripTheme } from "@/core/themes/registry";
+import LanguagePreference from "@/core/i18n/LanguagePreference.astro";
+import LanguageSwitcher from "@/core/i18n/LanguageSwitcher.astro";
+import ColorModePreference from "@/core/preferences/ColorModePreference.astro";
+import ThemePreference from "@/core/themes/ThemePreference.astro";
+import ThemeSwitcher from "@/core/themes/ThemeSwitcher.astro";
+import SiteIcons from "@/core/components/SiteIcons.astro";
+import SiteMeta from "@/core/components/SiteMeta.astro";
+import SiteAttribution from "@/core/components/SiteAttribution.astro";
+import SocialLinks from "@/core/components/SocialLinks.astro";
+import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
+import CommandPalette from "@/core/components/CommandPalette.astro";
+import { getFontSources } from "@/core/fonts/sources";
+import { pageTransition } from "@/core/navigation/animations.mjs";
+interface Props {
+  title?: string;
+  description?: string;
+  isArticlePage?: boolean;
+  article?: { pubDate: Date; updatedDate?: Date };
+}
+const { locale, t } = getI18n(Astro.url.pathname);
+const { title = site.name, description = t("site.description"), isArticlePage = false, article } = Astro.props;
+const { profileIdentity } = getSiteContent(locale);
+const href = (target: string) => getThemePath("plain", target, locale);
+const path = stripTheme(Astro.url.pathname);
+const fonts = getFontSources(["noto-serif", "noto-sans"], locale);
+// The name is the way home, so the menu holds the other sections only.
+const navItems = site.nav.filter((item) => item.key !== "home").map((item) => ({ key: item.key, label: t(`nav.${item.key}`), href: href(item.href), active: path.startsWith(item.href), here: path === item.href }));
+---
+<!doctype html>
+<html lang={locale} data-theme="plain" transition:animate="none">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <LanguagePreference /><ThemePreference />
+    <title>{title}</title>
+    <ColorModePreference lightColor="#ffffff" darkColor="#121315" />
+    {/* First full visit to the homepage: motion.css brings the paragraph in. Set before the first paint; not when motion
+        is paused, nor on in-site navigation, where the page transition introduces the page. */}
+    {path === "/" && <script is:inline>
+      (() => {
+        const html = document.documentElement;
+        if (html.hasAttribute("data-astro-transition") || html.dataset.motionPaused === "true") return;
+        html.dataset.intro = "";
+        setTimeout(() => { delete html.dataset.intro; }, 1600);
+      })();
+    </script>}
+    <SiteMeta title={title} description={description} siteName={site.name} isArticlePage={isArticlePage} article={article} />
+    <SiteIcons />
+    {fonts.preload.map((name) => <link rel="preload" href={`/fonts/site/${name}.woff2`} as="font" type="font/woff2" crossorigin />)}
+    <SiteNavigation />
+  </head>
+  <body data-blank data-plain>
+    <a class="blank-skip-link" href="#pl-main">{t("a11y.skip")}</a>
+    <header class="pl-header" data-site-header data-pl-header transition:name="site-header" transition:animate="none">
+      <div class="pl-header-in">
+        <a class="pl-name" href={href("/")} aria-label={`${profileIdentity.displayName} ${t("a11y.home")}`} aria-current={path === "/" ? "page" : undefined}>{profileIdentity.displayName}</a>
+        <nav class="pl-nav" aria-label={t("a11y.navigation")}>
+          {navItems.map((item) => <a href={item.href} aria-current={item.here ? "page" : item.active ? "true" : undefined}><span>{item.label}{item.active && <i aria-hidden="true"></i>}</span></a>)}
+        </nav>
+        <div class="pl-tools">
+          <button class="pl-tool" type="button" data-site-cmdk-open hidden aria-label={t("cmdk.trigger")} title={t("cmdk.trigger")}><Icon name="tabler:search" size={20} aria-hidden="true" /></button>
+          <LanguageSwitcher />
+          <button class="pl-tool" type="button" data-color-mode-toggle hidden aria-label={t("mode.label")} aria-pressed="false" title={t("mode.toDark")} data-label-dark={t("mode.toDark")} data-label-light={t("mode.toLight")}>
+            <span class="pl-moon" aria-hidden="true"><Icon name="tabler:moon" size={20} /></span>
+            <span class="pl-sun" aria-hidden="true"><Icon name="tabler:sun" size={20} /></span>
+          </button>
+        </div>
+      </div>
+      {isArticlePage && <div class="pl-progress" aria-hidden="true"><span data-site-progress></span></div>}
+    </header>
+    <main id="pl-main" class="pl-main" tabindex="-1" transition:name="site-content" transition:animate={pageTransition}><slot /></main>
+    <footer class="pl-foot">
+      <SocialLinks class="pl-foot-row" label={t("social.footerHeading")} />
+      <div class="pl-foot-row">
+        <a href={href("/friends/")}>{t("footer.friends")}</a>
+        <a href={href("/credits/")}>{t("footer.credits")}</a>
+        <a href={localizePath("/rss.xml", locale)} data-astro-reload>RSS</a>
+        <SiteAttribution />
+      </div>
+    </footer>
+    <ThemeSwitcher floating />
+    <CommandPalette />
+    <script>
+      import { registerThemeRuntime } from "@/core/themes/runtime.mjs";
+      import { mountPlain, installCarry } from "../lib/runtime.mjs";
+      registerThemeRuntime("plain", mountPlain);
+      installCarry(document, window);
+    </script>
+    {/* The full faces, split by unicode-range, after the content: the first paint uses the preloaded subsets, and the
+        text of an article is in the same face without a visible change of font (as in the Ema layout). */}
+    {fonts.pieces.map((sheet) => <link rel="stylesheet" href={sheet} fetchpriority="low" />)}
+  </body>
+</html>

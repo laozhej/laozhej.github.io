@@ -1,0 +1,58 @@
+{
+  "assets": [
+    {
+      "file": "works/ema-home.webp",
+      "kind": "actual site screenshot",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "https://neroarataki.com/themes/ema/",
+      "capturedFrom": "local production build of 9f0a159, headless Chrome, light mode, zh-CN, 1600x900",
+      "capturedDate": "2026-12-20",
+      "license": "Owner's own project screenshot",
+      "description": "Homepage of the Sakura Archive (Ema) theme, shown as a picture of the website on the plain theme's Works page. The artwork inside the capture is the theme's own recorded art: see public/themes/ema/ASSETS.json for its authors and rights. Not AI-generated.",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "format": "image/webp",
+      "bytes": 152284,
+      "sourceSha256": "ada162aac34b9993cbb3bcb39a9daf1a521152a8b6a2c6c643891b7d20026ac2",
+      "sha256": "3376e0d9b74a6adaa66a7a1ac1808d54d875acc0326fd394092246014ac96763"
+    },
+    {
+      "file": "works/arknights-home.webp",
+      "kind": "actual site screenshot",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "https://neroarataki.com/",
+      "capturedFrom": "local production build of 9f0a159, headless Chrome, light mode, zh-CN, 1600x900",
+      "capturedDate": "2026-12-20",
+      "license": "Owner's own project screenshot",
+      "description": "Homepage of the Arknights theme, shown as a picture of the website on the plain theme's Works page. Drawn in code; no game assets. Not AI-generated.",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "format": "image/webp",
+      "bytes": 57856,
+      "sourceSha256": "8188d05bb0f8101b80a2c347b70bf322324643e9f1332afa685b3172e7af4214",
+      "sha256": "662e57a6aa2e7754006d8e35ca6b1326ddb3ebe64ee7a52df09bf6d52145e723"
+    },
+    {
+      "file": "works/endfield-home.webp",
+      "kind": "actual site screenshot",
+      "creator": "Asahi Arataki (laozhej)",
+      "source": "https://neroarataki.com/themes/endfield/",
+      "capturedFrom": "local production build of 9f0a159, headless Chrome, light mode, zh-CN, 1600x900",
+      "capturedDate": "2026-12-20",
+      "license": "Owner's own project screenshot",
+      "description": "Homepage of the Endfield Industrial theme, shown as a picture of the website on the plain theme's Works page. Drawn in code; no game assets. Not AI-generated.",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "format": "image/webp",
+      "bytes": 56318,
+      "sourceSha256": "539f63cd403c39d34f8e4dc8ea0090785cdcad11bf1573701ca8f90c0330eb09",
+      "sha256": "e24d9ce84d0f9e54d6f693b16d9b2e9639382dad4ff90ce57a96de4939e9beb9"
+    }
+  ]
+}

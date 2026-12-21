@@ -8,7 +8,7 @@ test("theme changes round-trip every locale, section and nested article without 
   for (const locale of ["zh-CN", "zh-TW", "ja", "en"]) {
     for (const path of ["/", "/blog/", "/blog/notes/first-post/", "/projects/", "/collection/", "/collection/games/", "/about/", "/credits/"]) {
       const original = localizePath(`${path}?q=hello%20world&category=life&sort=oldest&ref=shared#section-two`, locale);
-      const named = ["blank", "ema", "endfield"];
+      const named = ["blank", "ema", "endfield", "plain"];
       for (const [index, theme] of named.entries()) {
         const themed = getThemePath(theme, original);
         assert.equal(getTheme(themed), theme);

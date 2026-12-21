@@ -145,4 +145,5 @@ test("the article's table of contents glides like the back-to-top links (2026-11
     const page = readFileSync(new URL(`../src/themes/${theme}/pages/ArticlePage.astro`, import.meta.url), "utf8");
     assert.match(page, /data-site-toc>\{headings\.map\([^)]*\) => <a class=\{`depth-\$\{heading\.depth\}`\} href=\{`#\$\{heading\.slug\}`\}|data-site-toc>\s*\{headings\.map/, theme);
   }
+  assert.match(readFileSync(new URL("../src/themes/plain/pages/ArticlePage.astro", import.meta.url), "utf8"), /data-site-toc>\{contents\.map\(/);
 });

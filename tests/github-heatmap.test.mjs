@@ -190,8 +190,8 @@ test("GitHub heatmap copy exists across all four locales with Taiwanese vocabula
   assert.doesNotMatch(batch3Messages["zh-TW"]["githubHeatmap.summaryAll"], /私有仓库/);
 });
 
-test("All four themes mount GitHubHeatmap on ProjectsPage and workflow schedules daily refresh", () => {
-  for (const theme of ["blank", "ema", "endfield", "arknights"]) {
+test("Every theme mounts GitHubHeatmap on ProjectsPage and workflow schedules daily refresh", () => {
+  for (const theme of ["blank", "ema", "endfield", "arknights", "plain"]) {
     const source = readFileSync(
       path.join(ROOT, `src/themes/${theme}/pages/ProjectsPage.astro`),
       "utf8",

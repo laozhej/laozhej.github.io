@@ -1,0 +1,11 @@
+---
+// A word in the opening paragraph that opens in place: its thumbnail leaves the sentence and becomes the picture below
+// (lib/fold.mjs). Without scripts it is an ordinary link to the page it is about.
+// `after` is the HTML of the mark that follows the word; it stays on the word's line when the panel opens.
+interface Picture { src: string; alt: string; width: number; height: number }
+interface Props { word: string; note: string; go: string; href: string; after?: string; pictures?: Picture[] }
+const { word, note, go, href, after = "", pictures = [] } = Astro.props;
+const id = `pl-fold-${Math.abs([...href].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) | 0, 7)).toString(36)}`;
+const stack = pictures.length > 1;
+---
+<span class="pl-fold" data-pl-fold><a class="pl-fold-word" href={href} data-pl-fold-toggle aria-controls={id}>{pictures.length > 0 && <span class:list={["pl-thumb", { "is-stack": stack }]} aria-hidden="true">{pictures.map((picture) => <img src={picture.src} alt="" width={picture.width} height={picture.height} decoding="async" />)}</span>}<span class="pl-word">{word}</span></a><Fragment set:html={after} /><span class="pl-panel" id={id} data-pl-fold-panel hidden><span class="pl-panel-in">{stack ? <span class="pl-trio">{pictures.map((picture) => <img src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" decoding="async" />)}</span> : pictures.map((picture) => <img class="pl-big" src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" decoding="async" />)}<span class="pl-caption">{note} <a class="pl-link" href={href}>{go}</a></span></span></span></span>

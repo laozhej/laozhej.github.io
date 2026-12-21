@@ -1,5 +1,6 @@
 // Shared UI copy for every theme. Add each new key in all four locales.
 import { themeMessages } from "./theme-messages.ts";
+import { plainMessages } from "./plain-messages.ts";
 import { emaMessages } from "./ema-messages.ts";
 import { endfieldMessages } from "./endfield-messages.ts";
 import { arknightsMessages } from "./arknights-messages.ts";
@@ -11,6 +12,7 @@ import { commentsMessages } from "./comments-messages.ts";
 export const messages = {
   "zh-CN": {
     ...themeMessages["zh-CN"],
+    ...plainMessages["zh-CN"],
     ...emaMessages["zh-CN"],
     ...endfieldMessages["zh-CN"],
     ...arknightsMessages["zh-CN"],
@@ -239,6 +241,7 @@ export const messages = {
   },
   "zh-TW": {
     ...themeMessages["zh-TW"],
+    ...plainMessages["zh-TW"],
     ...emaMessages["zh-TW"],
     ...endfieldMessages["zh-TW"],
     ...arknightsMessages["zh-TW"],
@@ -467,6 +470,7 @@ export const messages = {
   },
   "ja": {
     ...themeMessages.ja,
+    ...plainMessages.ja,
     ...emaMessages.ja,
     ...endfieldMessages.ja,
     ...arknightsMessages.ja,
@@ -695,6 +699,7 @@ export const messages = {
   },
   "en": {
     ...themeMessages.en,
+    ...plainMessages.en,
     ...emaMessages.en,
     ...endfieldMessages.en,
     ...arknightsMessages.en,

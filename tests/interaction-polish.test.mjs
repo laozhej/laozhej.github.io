@@ -11,7 +11,7 @@ test("every link, button and disclosure dims while pressed, outside the frozen h
   const css = read("src/core/styles/base.css");
   assert.ok(css.includes('body[data-blank] :where(a[href], button:not(:disabled), summary, [role="button"]):not(main:has(.ak-hero, .ef-hero) *):active { filter: opacity(var(--site-press)); }'));
   for (const rule of ['html { --site-press: .62; }', 'html[data-theme="ema"] { --site-press: .74; }', 'html:is([data-theme="endfield"], [data-theme="arknights"]) { --site-press: .7; }']) assert.ok(css.includes(rule), rule);
-  for (const theme of ["blank", "ema", "endfield", "arknights"]) {
+  for (const theme of ["blank", "ema", "endfield", "arknights", "plain"]) {
     assert.match(read(`src/themes/${theme}/layouts/${theme[0].toUpperCase()}${theme.slice(1)}Layout.astro`), /<body[^>]*data-blank/, `${theme} pages carry body[data-blank]`);
   }
   assert.match(read("src/core/navigation/prefetch.mjs"), /\["touchstart", press\]/, "a document touchstart listener lets iOS apply :active");

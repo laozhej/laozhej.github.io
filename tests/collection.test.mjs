@@ -135,7 +135,7 @@ test("a work filed under several genres matches each of them", () => {
 test("the old Games address sends visitors on in every theme and language, and is never indexed", () => {
   assert.deepEqual(movedPaths, { "/games/": "/collection/games/" });
   for (const locale of ["zh-CN", "zh-TW", "ja", "en"]) {
-    for (const theme of ["blank", "ema", "endfield", "arknights"]) {
+    for (const theme of ["blank", "ema", "endfield", "arknights", "plain"]) {
       assert.equal(isIndexedPath(getThemePath(theme, localizePath("/games/", locale))), false);
       assert.equal(isIndexedPath(getThemePath(theme, localizePath("/collection/games/", locale))), theme === canonicalTheme);
     }
@@ -150,7 +150,7 @@ test("the old Games address sends visitors on in every theme and language, and i
   assert.match(paths, /collection\/\$\{shelf\}/);
   assert.match(paths, /kind: "moved", to/);
   assert.ok(existsSync(new URL("../src/pages/collection/[shelf].astro", import.meta.url)));
-  for (const file of ["src/pages/[lang]/[...page].astro", "src/pages/themes/ema/[...page].astro", "src/pages/themes/blank/[...page].astro", "src/pages/[lang]/themes/blank/[...page].astro", "src/pages/[lang]/themes/endfield/[...page].astro"]) {
+  for (const file of ["src/pages/[lang]/[...page].astro", "src/pages/themes/ema/[...page].astro", "src/pages/themes/blank/[...page].astro", "src/pages/[lang]/themes/blank/[...page].astro", "src/pages/[lang]/themes/endfield/[...page].astro", "src/pages/themes/plain/[...page].astro", "src/pages/[lang]/themes/plain/[...page].astro"]) {
     assert.match(read(file), /collection: CollectionPage/, file);
     assert.match(read(file), /moved: MovedPage/, file);
   }

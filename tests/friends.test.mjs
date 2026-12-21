@@ -88,11 +88,11 @@ test("addresses, first letters and the copied card read as intended", () => {
 
 test("every theme builds the page in every language and links to it from its footer and About page", () => {
   assert.match(read("src/core/themes/static-paths.ts"), /export const sectionPages = \[[^\]]*"friends"[^\]]*\];/);
-  for (const route of ["src/pages/[lang]/[...page].astro", ...["blank", "ema", "endfield"].flatMap((theme) => [`src/pages/themes/${theme}/[...page].astro`, `src/pages/[lang]/themes/${theme}/[...page].astro`])]) {
+  for (const route of ["src/pages/[lang]/[...page].astro", ...["blank", "ema", "endfield", "plain"].flatMap((theme) => [`src/pages/themes/${theme}/[...page].astro`, `src/pages/[lang]/themes/${theme}/[...page].astro`])]) {
     assert.match(read(route), /friends: FriendsPage/, route);
   }
   assert.match(read("src/pages/friends.astro"), /FriendsPage/);
-  for (const layout of ["blank/layouts/BlankLayout", "ema/layouts/EmaLayout", "endfield/layouts/EndfieldLayout", "arknights/layouts/ArknightsLayout"]) {
+  for (const layout of ["blank/layouts/BlankLayout", "ema/layouts/EmaLayout", "endfield/layouts/EndfieldLayout", "arknights/layouts/ArknightsLayout", "plain/layouts/PlainLayout"]) {
     assert.match(read(`src/themes/${layout}.astro`), /href=\{href\("\/friends\/"\)\}>\{t\("footer\.friends"\)\}/, layout);
   }
   // The owner's pick (2026-11-28): Endfield's and Arknights' footer sections gain the Collection too.

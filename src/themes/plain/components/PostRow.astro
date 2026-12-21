@@ -1,0 +1,17 @@
+---
+// One post in a list: its title, with the date hanging in the margin. A picture from the post appears beside the list
+// under a mouse pointer (lib/peek.mjs); the title itself travels to the article's heading (lib/carry.mjs).
+import { getThemedI18n } from "@/core/themes/i18n";
+import { setHeading } from "../lib/type.mjs";
+import { shortDate } from "../lib/dates.mjs";
+interface Props { post: any; year: number; cover?: string; filterable?: boolean; level?: "h2" | "h3" }
+const { post, year, cover, filterable = false, level: Heading = "h3" } = Astro.props;
+const { href } = getThemedI18n(Astro.url.pathname);
+const { data, slug } = post;
+---
+<li data-site-entry={filterable ? "" : undefined} data-category={filterable ? data.category : undefined} data-date={filterable ? data.pubDate.valueOf() : undefined} data-search={filterable ? [data.title, data.description, ...data.tags].join(" ") : undefined}>
+  <a class="pl-post" href={href(`/blog/${slug}/`)} data-pl-carry="title" data-pl-cover={cover}>
+    <time datetime={data.pubDate.toISOString()}>{shortDate(data.pubDate, year)}</time>
+    <Heading class="pl-t" lang={data.locale} set:html={setHeading(data.title, data.locale)} />
+  </a>
+</li>

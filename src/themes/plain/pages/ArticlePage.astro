@@ -1,0 +1,99 @@
+---
+// One article: a title, one line of facts, the text at 38 characters to the line, then posts to read next and the
+// comments. The post's HTML is dressed while the page is built (lib/article.mjs): picture rows, cards, callouts, type.
+import { site } from "@/lib/site";
+import { getThemedI18n } from "@/core/themes/i18n";
+import { getPublishedPosts } from "@/core/content/blog";
+import { readingStats } from "@/core/content/reading-time.mjs";
+import { projectJournals } from "@/core/data/projects";
+import ArticleComments from "@/core/components/ArticleComments.astro";
+import PlainLayout from "../layouts/PlainLayout.astro";
+import PostRow from "../components/PostRow.astro";
+import { dressArticle, picturesOf, relatedPosts } from "../lib/article.mjs";
+import { coversOf, measure, sizeOf } from "../lib/pictures";
+import { plainWorks } from "../lib/works";
+import { setHeading, setTitle } from "../lib/type.mjs";
+import { writtenDate } from "../lib/dates.mjs";
+const { locale, t, href } = getThemedI18n(Astro.url.pathname);
+const { frontmatter, body = "" } = Astro.props;
+const language = frontmatter.locale;
+const slug = Astro.url.pathname.replace(/\/$/, "").split("/").pop() ?? "";
+const posts = (await getPublishedPosts(locale)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const post = posts.find((entry) => entry.slug === slug);
+const covers = await coversOf(posts);
+const year = posts[0]?.data.pubDate.getUTCFullYear() ?? 0;
+await measure(picturesOf(body));
+
+const source = await Astro.slots.render("default");
+const html = dressArticle(source, {
+  locale: language, t, size: sizeOf,
+  post: (target: string) => {
+    const found = posts.find((entry) => entry.slug === target);
+    return found && { href: href(`/blog/${target}/`), title: found.data.title, description: found.data.description, cover: covers.get(target) };
+  },
+});
+
+const headings = (Astro.props.headings ?? []).filter((heading: { depth: number }) => heading.depth === 2 || heading.depth === 3);
+const contents = headings.length > 2 ? headings : [];
+const stats = readingStats(body);
+const words = t("article.words").replace("{n}", new Intl.NumberFormat(locale).format(stats.count));
+const minutes = t("article.readingTime").replace("{n}", String(stats.minutes));
+const date = frontmatter.updatedDate ?? frontmatter.pubDate;
+
+// The posts that belong together: a work's logs, in order, when there is more than one.
+const group = projectJournals.find((entry) => entry.articles.includes(slug));
+const series = (group?.articles ?? []).filter((target) => posts.some((entry) => entry.slug === target));
+const work = group && plainWorks(locale, t).find((entry) => entry.id === group.projectId);
+const next = post ? relatedPosts(post, posts, { locale, series }) : posts.filter((entry) => entry.slug !== slug).slice(0, 3);
+const title = `${frontmatter.seoTitle ?? frontmatter.title} | ${site.name}`;
+---
+<PlainLayout title={title} description={frontmatter.seoDescription ?? frontmatter.description} isArticlePage article={frontmatter}>
+  <article class:list={["pl-article", { "has-contents": contents.length > 0 }]}
+    data-copy-code={t("article.copyCode")}
+    data-copy-code-lang={t("article.copyCodeLang")}
+    data-copied={t("article.copied")}
+    data-copy-failed={t("article.copyFailed")}
+    data-copy-heading={t("article.copyHeading")}
+    data-lightbox-open={t("article.lightboxOpen")}
+    data-lightbox-label={t("article.lightboxLabel")}
+    data-lightbox-close={t("article.lightboxClose")}
+    data-code-expand={t("article.codeExpand")}
+    data-code-collapse={t("article.codeCollapse")}>
+    <header class="pl-article-head pl-column">
+      <h1 lang={language} data-pl-carry-title set:html={setHeading(frontmatter.title, language)} />
+      <div class="pl-facts">
+        <time datetime={date.toISOString()}>{frontmatter.updatedDate ? t("article.updated") : ""}{writtenDate(date, locale)}</time>
+        <a href={`${href("/blog/")}?category=${frontmatter.category}`}>{t(`plain.category.${frontmatter.category}`)}</a>
+        {stats.count > 0 && <><span>{words}</span><span>{minutes}</span></>}
+      </div>
+      {series.length > 1 && (
+        <nav class="pl-facts pl-series" aria-label={t("projects.journal")}>
+          <span>{t("projects.journal")}</span>
+          {series.map((target, index) => target === slug
+            ? <strong aria-current="page">{t("plain.article.part").replace("{n}", String(index + 1))}</strong>
+            : <a href={href(`/blog/${target}/`)} title={posts.find((entry) => entry.slug === target)?.data.title}>{t("plain.article.part").replace("{n}", String(index + 1))}</a>)}
+        </nav>
+      )}
+      {language !== locale && <p class="pl-note-line" role="note">{t("article.originalLanguage")}</p>}
+      {contents.length > 0 && (
+        <details class="pl-contents-phone" data-pl-contents>
+          <summary>{t("article.toc")}</summary>
+          <nav aria-label={t("article.toc")}>{contents.map((heading) => <a class={`is-${heading.depth}`} href={`#${heading.slug}`}>{heading.text}</a>)}</nav>
+        </details>
+      )}
+    </header>
+    {contents.length > 0 && <nav class="pl-contents" aria-label={t("article.toc")} data-site-toc>{contents.map((heading) => <a class={`is-${heading.depth}`} href={`#${heading.slug}`}>{heading.text}</a>)}</nav>}
+    <div class="pl-prose" data-site-prose lang={language} set:html={html} />
+    <footer class="pl-article-end pl-column">
+      {work && <p><a class="pl-link" href={href(`/projects/#${work.id}`)}>{t(`plain.go.${work.id}`)}</a></p>}
+      <p class="pl-note-text">{t("article.colophonRightsText")}<a class="pl-link" href={href("/credits/")}>{t("article.colophonCreditsLink")}</a></p>
+    </footer>
+  </article>
+  {next.length > 0 && (
+    <section class="pl-next pl-column" aria-labelledby="pl-next">
+      <h2 class="pl-note-text" id="pl-next">{t("plain.article.next")}</h2>
+      <ol class="pl-posts" data-pl-peek>{next.map((entry) => <PostRow post={entry} year={year} cover={covers.get(entry.slug)} />)}</ol>
+    </section>
+  )}
+  <ArticleComments class="pl-comments pl-column" />
+</PlainLayout>

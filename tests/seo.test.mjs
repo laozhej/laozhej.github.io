@@ -22,7 +22,7 @@ test("only the canonical theme's pages are indexed, and every theme's copy maps 
     for (const path of ["/", "/blog/", "/blog/dev-log-01/", "/projects/", "/collection/", "/collection/games/", "/collection/manga/", "/about/", "/credits/"]) {
       const target = getThemePath(canonicalTheme, localizePath(path, locale));
       assert.equal(isIndexedPath(target), true, target);
-      for (const theme of ["blank", "ema", "endfield", "arknights"]) {
+      for (const theme of ["blank", "ema", "endfield", "arknights", "plain"]) {
         const themed = getThemePath(theme, target);
         assert.equal(getThemePath(canonicalTheme, themed), target, themed);
         assert.equal(isIndexedPath(themed), theme === canonicalTheme, themed);
@@ -30,9 +30,9 @@ test("only the canonical theme's pages are indexed, and every theme's copy maps 
       const legacy = localizePath(`/themes/arknights${path}`, locale);
       assert.equal(isIndexedPath(legacy), false, `legacy redirect ${legacy} stays out of sitemap`);
     }
-    for (const theme of ["blank", "ema", "endfield", "arknights"]) assert.equal(isIndexedPath(getThemePath(theme, localizePath("/404/", locale))), false);
+    for (const theme of ["blank", "ema", "endfield", "arknights", "plain"]) assert.equal(isIndexedPath(getThemePath(theme, localizePath("/404/", locale))), false);
     // The old Games address only sends visitors on to the Collection's games shelf (MovedPage.astro): never indexed.
-    for (const theme of ["blank", "ema", "endfield", "arknights"]) assert.equal(isIndexedPath(getThemePath(theme, localizePath("/games/", locale))), false);
+    for (const theme of ["blank", "ema", "endfield", "arknights", "plain"]) assert.equal(isIndexedPath(getThemePath(theme, localizePath("/games/", locale))), false);
   }
 });
 

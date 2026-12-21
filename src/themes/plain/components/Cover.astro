@@ -1,0 +1,23 @@
+---
+// One work on a Collection shelf: its cover and its name. The cover leans towards a mouse pointer (lib/tilt.mjs).
+// The link's name is the work's name, the site it opens and that it opens in a new tab.
+import { keepTails } from "@/core/i18n/wrap.mjs";
+interface Props { entry: any; t: (key: string) => string; filterable?: boolean; lead?: number }
+const { entry, t, filterable = false, lead } = Astro.props;
+const wide = (entry.cover?.shape ?? (entry.shelf === "games" ? "wide" : "tall")) === "wide";
+const id = filterable ? `${entry.shelf === "games" ? "game" : entry.shelf}-${entry.key}` : undefined;
+const target = entry.link ? (entry.link.kind === "steam" ? "Steam" : t("games.official")) : "";
+const Tag = entry.link ? "a" : "div";
+const link = entry.link ? { href: entry.link.href, target: "_blank", rel: "noopener noreferrer" } : {};
+---
+<li id={id} data-site-entry={filterable ? "" : undefined} data-category={filterable ? entry.tags.join(" ") : undefined} data-search={filterable ? entry.search : undefined}>
+  <Tag class="pl-cover" {...link}>
+    <span class="pl-cover-card" data-pl-tilt>
+      {entry.cover
+        ? <img src={entry.cover.src} alt="" width={wide ? 704 : 340} height={wide ? 396 : 510} loading={lead === undefined ? "lazy" : undefined} fetchpriority={lead === 0 ? "high" : undefined} decoding="async" style={entry.cover.focus && entry.cover.focus !== "50% 50%" ? `object-position:${entry.cover.focus}` : undefined} />
+        : <span class="pl-cover-plain" aria-hidden="true">{entry.name}</span>}
+    </span>
+    <span class="pl-cover-name" lang={entry.lang}>{keepTails(entry.name)}</span>
+    {entry.link && <span class="blank-sr-only">{t("collection.linkSuffix").replace("{site}", target)}</span>}
+  </Tag>
+</li>

@@ -36,7 +36,7 @@ test("nothing outside Blank depends on src/themes/blank, apart from its routes a
 });
 
 test("every theme layout loads the shared base before its own stylesheet", () => {
-  for (const [theme, layout] of [["blank", "BlankLayout"], ["ema", "EmaLayout"], ["endfield", "EndfieldLayout"], ["arknights", "ArknightsLayout"]]) {
+  for (const [theme, layout] of [["blank", "BlankLayout"], ["ema", "EmaLayout"], ["endfield", "EndfieldLayout"], ["arknights", "ArknightsLayout"], ["plain", "PlainLayout"]]) {
     const source = read(`src/themes/${theme}/layouts/${layout}.astro`);
     const base = source.indexOf('import "@/core/styles/base.css";');
     assert.ok(base > 0, `${theme} imports the base`);

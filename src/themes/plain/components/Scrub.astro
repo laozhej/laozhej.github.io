@@ -1,0 +1,13 @@
+---
+// A work's pictures in one frame: move a mouse across it to look through them, swipe on a touch screen, or use the
+// arrow keys while the link around it has the focus (lib/scrub.mjs). Only the first picture loads with the page.
+interface Shot { src: string; alt: string; width: number; height: number }
+interface Props { shots: readonly Shot[]; eager?: boolean }
+const { shots, eager = false } = Astro.props;
+---
+<span class="pl-scrub" data-pl-scrub>
+  <span class="pl-scrub-track">
+    {shots.map((shot, index) => <img class:list={{ "is-on": index === 0 }} src={shot.src} alt={index === 0 ? shot.alt : ""} width={shot.width} height={shot.height} loading={index === 0 && eager ? undefined : "lazy"} decoding="async" draggable="false" />)}
+  </span>
+  <span class="pl-scrub-marks" aria-hidden="true">{shots.map((_, index) => <i class:list={{ "is-on": index === 0 }}></i>)}</span>
+</span>

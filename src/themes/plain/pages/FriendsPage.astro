@@ -1,0 +1,58 @@
+---
+// Friends: the same sites, rules and card as in every theme (getFriendsPage), as plain lines of text.
+import { site } from "@/lib/site";
+import { getThemedI18n } from "@/core/themes/i18n";
+import { getFriendsPage } from "@/core/content/friends";
+import FriendAvatar from "@/core/components/FriendAvatar.astro";
+import PlainLayout from "../layouts/PlainLayout.astro";
+import { setText } from "../lib/type.mjs";
+const { locale, t, href } = getThemedI18n(Astro.url.pathname);
+const page = getFriendsPage(locale, t, Astro.site ?? "https://neroarataki.com");
+const fields = [["friends.cardName", page.card.name], ["friends.cardLink", page.card.link], ["friends.cardAvatar", page.card.avatar], ["friends.cardDescription", page.card.description]];
+const groups = [
+  { id: "friends-heading", title: t("friends.heading"), friends: page.listed },
+  ...(page.lost.length ? [{ id: "friends-lost", title: t("friends.lostHeading"), friends: page.lost, note: page.lostNote }] : []),
+];
+---
+<PlainLayout title={`${t("friends.title")} | ${site.name}`} description={t("friends.description")}>
+  <div class="pl-column pl-friends" data-site-friends data-copied={t("article.copied")} data-copy-failed={t("article.copyFailed")}>
+    <h1 class="pl-page-title">{t("friends.title")}</h1>
+    {groups.map((group) => (
+      <section aria-labelledby={group.id}>
+        <h2 id={group.id}>{group.title}</h2>
+        {group.note && <p class="pl-note-line">{group.note}</p>}
+        {group.friends.length > 0 ? (
+          <ul class="pl-friend-list">
+            {group.friends.map((friend) => (
+              <li id={`friend-${friend.id}`}>
+                <a class="pl-friend" href={friend.url} target="_blank" rel="noopener">
+                  <FriendAvatar name={friend.name} src={friend.avatar} size={48} />
+                  <span><strong lang={friend.lang}>{friend.name}</strong><span lang={friend.lang}>{friend.description}</span><small>{friend.address}{friend.languageName && ` · ${t("friends.original")} ${friend.languageName}`}</small></span>
+                  <span class="blank-sr-only">{t("friends.newTab")}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : <p>{t("friends.empty")}</p>}
+      </section>
+    ))}
+    <section id="friends-exchange" aria-labelledby="friends-exchange-heading">
+      <h2 id="friends-exchange-heading">{t("friends.exchangeHeading")}</h2>
+      <p set:html={setText(`${t("friends.closedNote")}${locale === "en" ? " " : ""}${t("friends.howTo")}`, locale)} />
+      <h3>{t("friends.rulesHeading")}</h3>
+      <ul class="pl-plain-list">{page.rules.map((rule) => <li>{rule}</li>)}</ul>
+      <h3>{t("friends.notesHeading")}</h3>
+      <ul class="pl-plain-list">{page.notes.map((note) => <li>{note}</li>)}</ul>
+      <h3>{t("friends.cardHeading")}</h3>
+      <dl class="pl-fields">{fields.map(([key, value]) => <div><dt>{t(key)}</dt><dd>{value}</dd></div>)}</dl>
+      <div class="site-copy"><button class="pl-link" type="button" data-site-friends-copy data-copy-text={page.cardText} hidden>{t("friends.copy")}</button><span class="site-copy-tip" role="status"></span></div>
+    </section>
+    <section aria-labelledby="friends-special">
+      <h2 id="friends-special">{t("plain.friends.special")}</h2>
+      <ul class="pl-special">
+        {page.special.map((link) => <li><a class="pl-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<span class="blank-sr-only">{t("friends.newTab")}</span></a><span>{link.note}</span></li>)}
+      </ul>
+      <p><a class="pl-link" href={href("/credits/")}>{t("footer.credits")}</a></p>
+    </section>
+  </div>
+</PlainLayout>

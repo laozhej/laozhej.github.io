@@ -1,4 +1,5 @@
 ---
+import { getTheme } from "@/core/themes/routing.mjs";
 interface Props {
   class?: string;
   index: string;
@@ -9,7 +10,9 @@ interface Props {
   unit?: string;
   syncHead?: string;
 }
-const { index, title, label, description, count, unit, syncHead } = Astro.props;
+const { index, label, description, count, unit, syncHead } = Astro.props;
+// The plain theme titles every page in the reader's language, without the Latin display word.
+const title = getTheme(Astro.url.pathname) === "plain" ? label : Astro.props.title;
 ---
 <header class:list={["blank-page-head", Astro.props.class]}>
   <p class="blank-kicker"><span>{index}</span> / {label}</p>

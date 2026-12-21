@@ -51,7 +51,7 @@ const all = rules(css);
 const styleRules = all.filter(({ head }) => !head.startsWith("@keyframes"));
 
 test("the theme is registered fourth, serves the default root routes, and keeps legacy redirects", () => {
-  assert.deepEqual(themes.map(({ id }) => id), ["blank", "ema", "endfield", "arknights"]);
+  assert.deepEqual(themes.map(({ id }) => id), ["blank", "ema", "endfield", "arknights", "plain"]);
   assert.equal(themes[3].root, "");
   assert.equal(themes[0].root, "/themes/blank");
   assert.equal(getTheme("/ja/blog/"), "arknights");

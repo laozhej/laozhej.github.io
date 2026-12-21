@@ -1,0 +1,8 @@
+---
+// The owner's avatar. There is one copy of the picture, recorded with its source and author in the Sakura Archive
+// manifest; the address carries its version, as it does there.
+import assets from "../../../../public/themes/ema/ASSETS.json";
+interface Props { class: string }
+const { file, sha256, dimensions: [width, height] } = assets.assets.find(({ id }) => id === "profile-avatar")!;
+---
+<img class={Astro.props.class} src={`/themes/ema/${file}?v=${sha256.slice(0, 12)}`} alt="" width={width} height={height} decoding="async" draggable="false" />

@@ -11,7 +11,7 @@ import { GISCUS_SESSION_KEY, SLOW_AFTER_MS, discussionPage, hasComments, mountCo
 // colour mode, and a plain link to GitHub when giscus is slow or fails.
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const locales = ["zh-CN", "zh-TW", "ja", "en"];
-const themes = ["blank", "ema", "endfield", "arknights"];
+const themes = ["blank", "ema", "endfield", "arknights", "plain"];
 
 test("comments point at this site's repository and never at a sample", () => {
   assert.equal(comments.repo, "laozhej/laozhej.github.io");
@@ -37,7 +37,9 @@ test("each theme's article page closes with the comments", () => {
   for (const theme of themes) {
     const page = read(`src/themes/${theme}/pages/ArticlePage.astro`);
     assert.match(page, /import ArticleComments from "@\/core\/components\/ArticleComments\.astro";/, theme);
-    assert.match(page, /<\/footer>\s*<ArticleComments class="[\w-]+" \/>\s*<\/article>/, `${theme}: after the article's closing lines`);
+    // The plain theme offers the next posts first; its comments are the last thing on the page.
+    if (theme === "plain") assert.match(page, /<\/section>\s*\)\}\s*<ArticleComments class="[\w -]+" \/>\s*<\/PlainLayout>/, theme);
+    else assert.match(page, /<\/footer>\s*<ArticleComments class="[\w-]+" \/>\s*<\/article>/, `${theme}: after the article's closing lines`);
   }
   assert.match(read("src/core/features/runtime.mjs"), /mountComments\(doc, win\)/);
 });

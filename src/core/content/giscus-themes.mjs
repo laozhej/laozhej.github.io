@@ -54,6 +54,20 @@ const PALETTES = {
     primary: { fg: "#141414", bg: "#eee", line: "#eee", hover: "#ccc", active: "#bbb", disabledFg: "#aaa", disabledBg: "#444" },
     radius: "0", buttonRadius: "0", linkUnderline: true,
   },
+  "plain-light": {
+    scheme: "light", fg: "#17181a", muted: "#63666b", canvas: "#fff", inset: "#f3f3f4", subtle: "#f3f3f4", line: "#dfe0e3", lineMuted: "#ebecee",
+    neutral: "rgb(23 24 26 / 6%)", accent: "#17181a", accentMuted: "rgb(23 24 26 / 22%)", accentSubtle: "#f3f3f4", reacted: { bg: "#17181a", fg: "#fff" },
+    button: { fg: "#17181a", bg: "#fff", line: "#dfe0e3", hover: "#f3f3f4", active: "#e9eaec" },
+    primary: { fg: "#fff", bg: "#17181a", line: "#17181a", hover: "#33363a", active: "#000", disabledFg: "#fff", disabledBg: "#85888d" },
+    radius: "12px", buttonRadius: "10px", linkUnderline: true,
+  },
+  "plain-dark": {
+    scheme: "dark", fg: "#e9e9eb", muted: "#9da0a6", canvas: "#121315", inset: "#1c1e21", subtle: "#1c1e21", line: "#34363b", lineMuted: "#282a2e",
+    neutral: "rgb(233 233 235 / 8%)", accent: "#e9e9eb", accentMuted: "rgb(233 233 235 / 28%)", accentSubtle: "#1c1e21", reacted: { bg: "#e9e9eb", fg: "#121315" },
+    button: { fg: "#e9e9eb", bg: "#1c1e21", line: "#34363b", hover: "#282a2e", active: "#33353a" },
+    primary: { fg: "#121315", bg: "#e9e9eb", line: "#e9e9eb", hover: "#fff", active: "#cfd0d3", disabledFg: "#9da0a6", disabledBg: "#34363b" },
+    radius: "12px", buttonRadius: "10px", linkUnderline: true,
+  },
   "ema-light": {
     scheme: "light", fg: "#434861", muted: "#62667e", canvas: "#fffdf9", inset: "#fbf7ef", subtle: "#f4ede0", line: "#e7dece", lineMuted: "#efe7da",
     neutral: "rgb(67 72 97 / 7%)", accent: "#9c4872", accentMuted: "rgb(156 72 114 / 32%)", accentSubtle: "#fbe9ee", reacted: { bg: "#fbe9ee", fg: "#9c4872" },

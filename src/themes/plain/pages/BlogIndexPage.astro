@@ -1,0 +1,36 @@
+---
+// Every post by title, newest first. The words above the list filter it by category (shared hooks, data-site-*); looking
+// for a particular word is the site search in the header.
+import { site } from "@/lib/site";
+import { getThemedI18n } from "@/core/themes/i18n";
+import { getPublishedPosts } from "@/core/content/blog";
+import PlainLayout from "../layouts/PlainLayout.astro";
+import PostRow from "../components/PostRow.astro";
+import { coversOf } from "../lib/pictures";
+const { locale, t, unit, categoryLabel } = getThemedI18n(Astro.url.pathname);
+const posts = (await getPublishedPosts(locale)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const covers = await coversOf(posts);
+const year = posts[0]?.data.pubDate.getUTCFullYear() ?? 0;
+const categories = Object.keys(categoryLabel).map((key) => ({ key, count: posts.filter((post) => post.data.category === key).length })).filter(({ count }) => count > 0);
+---
+<PlainLayout title={`${t("nav.blog")} | ${site.name}`} description={t("blog.description")}>
+  <div class="pl-column">
+    <h1 class="pl-page-title">{t("nav.blog")}</h1>
+    <section data-site-collection data-unit={t("common.articles")} data-unit-one={t("common.articlesOne")} aria-label={t("blog.archive")}>
+      {categories.length > 1 && (
+        <form data-site-filter-form hidden>
+          <fieldset class="pl-tabs" data-pl-tabs>
+            <legend class="blank-sr-only">{t("blog.categories")}</legend>
+            <button type="button" data-site-category="all" aria-pressed="true"><span class="pl-tab">{t("blog.all")}<i aria-hidden="true" data-pl-tab-mark></i></span><small>{posts.length}</small></button>
+            {categories.map(({ key, count }) => <button type="button" data-site-category={key} aria-pressed="false"><span class="pl-tab">{t(`plain.category.${key}`)}</span><small>{count}</small></button>)}
+          </fieldset>
+        </form>
+      )}
+      <output class="blank-sr-only" data-site-count aria-live="polite" aria-atomic="true">{posts.length} {unit("common.articles", posts.length)}</output>
+      {posts.length > 0
+        ? <ol class="pl-posts is-list" data-site-entries data-pl-peek>{posts.map((post) => <PostRow post={post} year={year} cover={covers.get(post.slug)} filterable level="h2" />)}</ol>
+        : <p class="pl-empty">{t("blog.empty")}</p>}
+      <div class="pl-empty" data-site-empty hidden><p>{t("blog.noResults")}</p><button class="pl-link" type="button" data-site-reset>{t("blog.reset")}</button></div>
+    </section>
+  </div>
+</PlainLayout>

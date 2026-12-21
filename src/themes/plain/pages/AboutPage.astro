@@ -1,0 +1,41 @@
+---
+// About, said the way one would say it: three short paragraphs, the favourite games with their icons, and a wall of
+// characters whose names appear in the heading (lib/wall.mjs).
+import { site } from "@/lib/site";
+import { getSiteContent } from "@/core/i18n/content";
+import { getThemedI18n } from "@/core/themes/i18n";
+import PlainLayout from "../layouts/PlainLayout.astro";
+import Portrait from "../components/Portrait.astro";
+import { setText, setTitle, splitSentence } from "../lib/type.mjs";
+const { locale, t, href } = getThemedI18n(Astro.url.pathname);
+const { favoriteGames, xpFavorites } = getSiteContent(locale);
+// "A, B, C and D" in each language, with a link for each game.
+const listed = new Intl.ListFormat(locale, { type: "conjunction" }).formatToParts(favoriteGames.map((game) => game.title));
+const gameOf = (title: string) => favoriteGames.find((game) => game.title === title)!;
+const characters = xpFavorites.filter((character) => character.portrait);
+---
+<PlainLayout title={`${t("nav.about")} | ${site.name}`} description={t("about.description")}>
+  <section class="pl-bio pl-column">
+    <Portrait class="pl-bio-portrait" />
+    <h1 set:html={setTitle(t("plain.about.hello"), locale)} />
+    <p set:html={setText(t("plain.about.study"), locale)} />
+    <p set:html={setText(t("plain.about.tools"), locale)} />
+    <p>{splitSentence(t("plain.about.games")).map((part) => (
+      part.place === "games" ? <>{listed.map((item) => {
+        if (item.type === "literal") return item.value;
+        const game = gameOf(item.value);
+        return <a class="pl-game" href={game.url} target="_blank" rel="noopener noreferrer">{game.icon && <img src={game.icon} alt="" width="64" height="64" loading="lazy" decoding="async" />}<span class="pl-link">{game.title}</span></a>;
+      })}{part.after}</>
+        : part.place === "collection" ? <><a class="pl-link" href={href("/collection/")}>{t("nav.collection")}</a>{part.after}</>
+          : part.text
+    ))}</p>
+  </section>
+  {characters.length > 0 && (
+    <section class="pl-who" data-pl-wall aria-labelledby="pl-who-title">
+      <h2 class="pl-column pl-who-head" id="pl-who-title"><span data-pl-wall-name>{t("plain.about.who")}</span><span class="pl-note-text" data-pl-wall-work>{t("plain.about.whoCount").replace("{n}", String(characters.length))}</span></h2>
+      <ul class="pl-wide pl-wall" data-pl-wall-grid>
+        {characters.map((character) => <li><button type="button" data-name={character.title} data-work={character.subtitle} aria-label={[character.title, character.subtitle].filter(Boolean).join(locale === "en" ? ", " : "，")}><img src={character.portrait} alt="" width="180" height="180" loading="lazy" decoding="async" /></button></li>)}
+      </ul>
+    </section>
+  )}
+</PlainLayout>

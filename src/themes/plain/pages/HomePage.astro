@@ -1,0 +1,97 @@
+---
+// The homepage says who the owner is in one paragraph; four words in it open in place (components/Fold.astro). Below it:
+// the latest posts, two works and a strip of covers from the Collection. The sentences are in core/i18n/plain-messages.ts.
+import { getSiteContent } from "@/core/i18n/content";
+import { site } from "@/lib/site";
+import { getThemedI18n } from "@/core/themes/i18n";
+import { getPublishedPosts } from "@/core/content/blog";
+import PlainLayout from "../layouts/PlainLayout.astro";
+import Portrait from "../components/Portrait.astro";
+import Fold from "../components/Fold.astro";
+import PostRow from "../components/PostRow.astro";
+import Scrub from "../components/Scrub.astro";
+import { escapeHtml, setHeading, setMark, setText, setTitle, splitSentence } from "../lib/type.mjs";
+import { shortDate } from "../lib/dates.mjs";
+import { coversOf, measure, sizeOf } from "../lib/pictures";
+import { plainWorks } from "../lib/works";
+const { locale, t, href } = getThemedI18n(Astro.url.pathname);
+const { collection, animeFavorites } = getSiteContent(locale);
+const posts = (await getPublishedPosts(locale)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const covers = await coversOf(posts);
+const [latest, ...older] = posts;
+const year = latest?.data.pubDate.getUTCFullYear() ?? 0;
+const latestCover = latest && covers.get(latest.slug);
+const works = plainWorks(locale, t);
+const games = works.filter((work) => work.id !== "blank-personal-site");
+const all = (key: string, count: number) => t(`plain.all.${key}`).replace("{n}", String(count));
+
+// The folds. The photos are the ones in the post about that day; their descriptions are the post's own.
+const major = posts.find((post) => post.slug === "singapore-major-2026");
+const photos = ["trophy-pin", "marina-bay", "supertree-card"].map((name) => `/blog/singapore-major-2026/${name}.webp`);
+await measure(photos);
+const photoAlt = (src: string) => (major?.body ?? "").match(new RegExp(`!\\[([^\\]]*)\\]\\(${src.replace(/[/.]/g, "\\$&")}`))?.[1] ?? "";
+const shotOf = (id: string) => works.find((work) => work.id === id)!.shots.slice(0, 1);
+const folds: Record<string, { href: string; pictures: { src: string; alt: string; width: number; height: number }[] }> = {
+  frostbloom: { href: href("/projects/#frostbloom"), pictures: shotOf("frostbloom") },
+  cloudherd: { href: href("/projects/#cloudherd"), pictures: shotOf("cloudherd") },
+  konbini: { href: href("/blog/blender-konbini-log/"), pictures: [] },
+  major: { href: href("/blog/singapore-major-2026/"), pictures: photos.map((src) => ({ src, alt: photoAlt(src), ...sizeOf(src) })) },
+};
+const hello = splitSentence(t("plain.home.hello"));
+const lines = ["plain.home.make", "plain.home.went"].map((key) => splitSentence(t(key)));
+
+// The strip: the owner's favourite anime and the first movies on the shelf, taken in turn. Of a film series only the first
+// one is shown ("Avatar", not also "Avatar: …").
+const anime = collection.shelves.find((shelf) => shelf.key === "anime")?.entries ?? [];
+const seriesOf = (title: string) => title.split(/[：:]/)[0].trim();
+const movies = (collection.shelves.find((shelf) => shelf.key === "movies")?.entries ?? []).filter((entry, index, list) => list.findIndex((other) => seriesOf(other.name) === seriesOf(entry.name)) === index);
+const favourites = animeFavorites.map((favourite) => anime.find((entry) => entry.key === favourite.key)).filter((entry) => entry !== undefined);
+const strip = Array.from({ length: 10 }, (_, index) => [favourites[index], movies[index]]).flat().filter((entry) => entry?.cover);
+---
+<PlainLayout title={`${site.name} | ${t("home.title")}`} description={t("home.description")}>
+  <div class="pl-home">
+    <section class="pl-say pl-column" aria-labelledby="pl-hello">
+      <h1 id="pl-hello">{hello.map((part) => part.place === "portrait" ? <><Portrait class="pl-portrait" /><Fragment set:html={setMark(part.after, locale)} /></> : <Fragment set:html={setTitle(part.text, locale, { last: part === hello.at(-1) })} />)}</h1>
+      {lines.map((line) => (
+        <p>{line.map((part, index) => part.place ? <Fold word={t(`plain.fold.${part.place}`)} note={t(`plain.note.${part.place}`)} go={t(`plain.go.${part.place}`)} after={index === line.length - 1 ? escapeHtml(part.after) : setMark(part.after, locale)} {...folds[part.place]} /> : <span set:html={setTitle(part.text, locale, { last: index === line.length - 1 })} />)}</p>
+      ))}
+    </section>
+
+    {latest && (
+      <section class="pl-section" aria-labelledby="pl-latest">
+        <div class="pl-label pl-wide"><h2 id="pl-latest">{t("plain.home.latest")}</h2><a href={href("/blog/")}>{all("posts", posts.length)}</a></div>
+        {latestCover && <a class="pl-lead-picture pl-wide" href={href(`/blog/${latest.slug}/`)} tabindex="-1" aria-hidden="true" data-pl-carry="title" data-pl-carry-from="#pl-lead"><img src={latestCover} alt="" width={sizeOf(latestCover).width} height={sizeOf(latestCover).height} loading="lazy" decoding="async" /></a>}
+        <div class="pl-column">
+          <a class="pl-lead" id="pl-lead" href={href(`/blog/${latest.slug}/`)} data-pl-carry="title">
+            <time datetime={latest.data.pubDate.toISOString()}>{shortDate(latest.data.pubDate, year)}</time>
+            <h3 class="pl-t" lang={latest.data.locale} set:html={setHeading(latest.data.title, latest.data.locale)} />
+            <span class="pl-lead-text" lang={latest.data.locale} set:html={setText(latest.data.description, latest.data.locale)} />
+          </a>
+          <ol class="pl-posts" data-pl-peek>{older.slice(0, 4).map((post) => <PostRow post={post} year={year} cover={covers.get(post.slug)} />)}</ol>
+        </div>
+      </section>
+    )}
+    {posts.length === 0 && <p class="pl-column pl-note-line">{t("blog.empty")}</p>}
+
+    <section class="pl-section" aria-labelledby="pl-works">
+      <div class="pl-label pl-wide"><h2 id="pl-works">{t("nav.projects")}</h2><a href={href("/projects/")}>{all("works", works.length)}</a></div>
+      <div class="pl-pair pl-wide">
+        {games.map((work) => (
+          <a href={href(`/projects/#${work.id}`)} data-pl-carry="picture" data-pl-work={work.id}>
+            <Scrub shots={work.shots} />
+            <span class="pl-pair-text"><h3 class="pl-t">{work.name}</h3><span class="pl-note-text">{work.type}</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {strip.length > 0 && (
+      <section class="pl-section" aria-labelledby="pl-collection">
+        <div class="pl-label pl-wide"><h2 id="pl-collection">{t("nav.collection")}</h2><a href={href("/collection/")}>{all("collection", collection.total)}</a></div>
+        <ul class="pl-strip" data-pl-strip tabindex="0" aria-label={t("plain.home.strip")}>
+          {strip.map((entry) => <li><img src={entry!.cover!.src} alt={entry!.name} width="312" height="468" loading="lazy" decoding="async" draggable="false" style={entry!.cover!.focus === "50% 50%" ? undefined : `object-position:${entry!.cover!.focus}`} /><span aria-hidden="true">{entry!.name}</span></li>)}
+        </ul>
+      </section>
+    )}
+  </div>
+</PlainLayout>

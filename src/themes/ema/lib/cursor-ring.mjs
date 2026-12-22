@@ -572,7 +572,7 @@ function createRing(doc, win) {
   });
   listen(doc, 'astro:after-swap', () => { if (!page) destroy(); });
   listen(doc, 'astro:page-load', () => { navigating = false; });
-  // A modal dialog that opens later lies above the ring in the top layer; bring the ring back on top.
+  // A modal dialog or popover that opens later lies above the ring in the top layer; bring the ring back on top.
   if (typeof win.MutationObserver === 'function') {
     observer = new win.MutationObserver((records) => {
       if (!host) return;
@@ -581,6 +581,11 @@ function createRing(doc, win) {
     });
     observer.observe(root, { subtree: true, attributes: true, attributeFilter: ['open'] });
   }
+  listen(doc, 'toggle', (event) => {
+    if (!host || !popover || event.target === host || event.newState !== 'open') return;
+    raise(true);
+    lookAgain();
+  }, { capture: true });
 
   function attach(toggle) {
     const card = toggle.closest?.('[data-ring-card]') ?? null;

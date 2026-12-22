@@ -24,6 +24,7 @@ import SocialLinks from "@/core/components/SocialLinks.astro";
 import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
 import FontLinks from "@/core/fonts/FontLinks.astro";
 import CommandPalette from "@/core/components/CommandPalette.astro";
+import AboutNavPanel from "@/core/components/AboutNavPanel.astro";
 import { pageTransition } from "@/core/navigation/animations.mjs";
 const { locale, t } = getI18n(Astro.url.pathname);
 const href = (path: string) => getThemePath("endfield", path, locale);
@@ -44,6 +45,9 @@ const navItems = site.nav.map((item, index) => ({
   number: String(index + 1).padStart(2, "0"),
   active: item.href === "/" ? path === "/" : path.startsWith(item.href),
 }));
+const isAbout = path.startsWith("/about");
+const isFriends = path.startsWith("/friends");
+const isAboutGroup = isAbout || isFriends;
 ---
 <!doctype html>
 <html lang={locale} data-theme="endfield" transition:animate="none">
@@ -62,7 +66,15 @@ const navItems = site.nav.map((item, index) => ({
       <div class="ef-header-inner">
         <a class="ef-wordmark" href={href("/")} aria-label={`${brandName} ${brandTail.join(" ")} ${edition} ${t("a11y.home")}`}><strong>{brandName}</strong> <span class="ef-wordmark-tag" aria-hidden="true">{brandTail.join(" ")}</span> <small>{edition}</small></a>
         <nav class="ef-nav" aria-label={t("a11y.navigation")}>
-          {navItems.map((item) => <a href={href(item.href)} aria-current={item.active ? "page" : undefined}><span class="ef-nav-number" aria-hidden="true">{item.number}</span>{item.label}</a>)}
+          {navItems.map((item) => item.key === "about" ? (
+            <div class="ef-nav-group site-nav-group" data-site-nav-group data-ef-group-active={isAboutGroup ? "true" : undefined}>
+              <a href={href(item.href)} aria-current={isAbout ? "page" : undefined}><span class="ef-nav-number" aria-hidden="true">{item.number}</span>{item.label}</a>
+              <button class="ef-nav-toggle site-nav-toggle" type="button" popovertarget="ef-about-menu" aria-expanded="false" aria-controls="ef-about-menu" aria-label={t("a11y.aboutMenu")} data-site-nav-toggle><Icon name="tabler:chevron-down" size={12} aria-hidden="true" /></button>
+              <AboutNavPanel id="ef-about-menu" panelClass="ef-nav-panel" headerCode="// 05 ABOUT" aboutHref={href("/about/")} friendsHref={href("/friends/")} isAbout={isAbout} isFriends={isFriends} />
+            </div>
+          ) : (
+            <a href={href(item.href)} aria-current={item.active ? "page" : undefined}><span class="ef-nav-number" aria-hidden="true">{item.number}</span>{item.label}</a>
+          ))}
         </nav>
         <div class="ef-actions">
           <LanguageSwitcher />

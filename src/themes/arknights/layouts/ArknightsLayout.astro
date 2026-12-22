@@ -26,6 +26,7 @@ import SocialLinks from "@/core/components/SocialLinks.astro";
 import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
 import FontLinks from "@/core/fonts/FontLinks.astro";
 import CommandPalette from "@/core/components/CommandPalette.astro";
+import AboutNavPanel from "@/core/components/AboutNavPanel.astro";
 import { sectionWords } from "../lib/sections.mjs";
 const { locale, t } = getI18n(Astro.url.pathname);
 const href = (path: string) => getThemePath("arknights", path, locale);
@@ -55,6 +56,9 @@ const navItems = site.nav.map((item, index) => {
   };
 });
 const last = String(navItems.length - 1).padStart(2, "0");
+const isAbout = path.startsWith("/about");
+const isFriends = path.startsWith("/friends");
+const isAboutGroup = isAbout || isFriends;
 const current = navItems.find((item) => item.active);
 // The address the site is served from (astro.config.mjs `site`), shown on the rail as a real field.
 const host = Astro.site?.host ?? "";
@@ -80,7 +84,16 @@ const host = Astro.site?.host ?? "";
           <span class="ak-mark-glyph" aria-hidden="true"></span> <strong>{brandName}</strong> <span class="ak-mark-plate" aria-hidden="true">{brandTail.join(" ")}</span> <small aria-hidden="true">{edition}</small>
         </a>
         <nav class="ak-nav" aria-label={t("a11y.navigation")}>
-          {navItems.map((item) => (
+          {navItems.map((item) => item.key === "about" ? (
+            <div class="ak-nav-group site-nav-group" data-site-nav-group data-ak-group-active={isAboutGroup ? "true" : undefined}>
+              <a href={href(item.href)} aria-current={isAbout ? "page" : undefined}>
+                <span class="ak-nav-word" lang={locale === "en" ? undefined : "en"}>{item.word}</span>{item.label && " "}
+                {item.label && <span class="ak-nav-label">{item.label}</span>}
+              </a>
+              <button class="ak-nav-toggle site-nav-toggle" type="button" popovertarget="ak-about-menu" aria-expanded="false" aria-controls="ak-about-menu" aria-label={t("a11y.aboutMenu")} data-site-nav-toggle><Icon name="tabler:chevron-down" size={12} aria-hidden="true" /></button>
+              <AboutNavPanel id="ak-about-menu" panelClass="ak-nav-panel" headerCode="// 04 ABOUT" aboutHref={href("/about/")} friendsHref={href("/friends/")} isAbout={isAbout} isFriends={isFriends} />
+            </div>
+          ) : (
             <a href={href(item.href)} aria-current={item.active ? "page" : undefined}>
               <span class="ak-nav-word" lang={locale === "en" ? undefined : "en"}>{item.word}</span>{item.label && " "}
               {item.label && <span class="ak-nav-label">{item.label}</span>}

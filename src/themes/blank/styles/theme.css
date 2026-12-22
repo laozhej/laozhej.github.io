@@ -497,3 +497,43 @@ html[data-theme="blank"][data-motion-paused="true"] { scroll-behavior: auto; }
 }
 html[data-theme="blank"] .blank-footer-bottom > a[href$="/rss.xml"] { position: relative; }
 html[data-theme="blank"] .blank-footer-bottom > a[href$="/rss.xml"]::after { content: ""; position: absolute; inset: 0 -11px; }
+
+/* About dropdown in the header (2026-12-02): monochrome fine-ruled list; clicking About always opens /about/,
+   desktop fine-pointer layouts show a chevron and hover-preview the submenu. Phones hide the toggle. */
+html[data-theme="blank"] .blank-nav-group { position: relative; display: inline-flex; align-items: stretch; }
+html[data-theme="blank"] .blank-nav-group::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blank-ink); transform: scaleX(0); transform-origin: left; transition: transform 160ms var(--blank-ease); pointer-events: none; }
+html[data-theme="blank"] .blank-nav-group > a::after { display: none; }
+html[data-theme="blank"] .blank-nav-group[data-blank-group-active="true"]::after,
+html[data-theme="blank"] .blank-nav-group[data-nav-open="true"]::after,
+html[data-theme="blank"] .blank-nav-group:focus-within::after { transform: scaleX(1); }
+html[data-theme="blank"] .blank-nav-toggle { min-height: 44px; padding: 0 2px 0 5px; color: var(--blank-muted); transition: color 160ms var(--blank-ease); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="blank"] .blank-nav-group:hover::after { transform: scaleX(1); }
+  html[data-theme="blank"] .blank-nav-toggle:hover { color: var(--blank-ink); }
+}
+@media (max-width: 900px) {
+  html[data-theme="blank"] .blank-nav-toggle { display: none; }
+}
+@media (max-width: 480px) {
+  html[data-theme="blank"] .blank-nav-group { flex: 1 0 auto; min-inline-size: 44px; justify-content: center; }
+  html[data-theme="blank"] .blank-nav-group > a { width: 100%; }
+}
+html[data-theme="blank"] .blank-nav-panel .site-nav-surface { background: var(--blank-paper); color: var(--blank-ink); border: 1px solid var(--blank-ink); font-family: var(--blank-serif); }
+html[data-theme="blank"] .blank-nav-panel .site-nav-head { display: flex; justify-content: space-between; align-items: center; padding: 7px 14px; border-bottom: 1px solid var(--blank-line); font: 400 10px/1 var(--blank-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blank-muted); }
+html[data-theme="blank"] .blank-nav-panel .site-nav-list li + li { border-top: 1px solid var(--blank-line); }
+html[data-theme="blank"] .blank-nav .blank-nav-panel a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 11px 14px; font-weight: 400; white-space: normal; transition: background-color 140ms ease; }
+html[data-theme="blank"] .blank-nav .blank-nav-panel a::before { content: none; }
+html[data-theme="blank"] .blank-nav .blank-nav-panel a::after { display: none; }
+html[data-theme="blank"] .blank-nav-panel .site-nav-no { min-width: 18px; font: 400 10.5px/1 var(--blank-mono); color: var(--blank-muted); }
+html[data-theme="blank"] .blank-nav-panel .site-nav-title { font-family: var(--blank-serif); font-weight: 600; }
+html[data-theme="blank"] .blank-nav-panel .site-nav-desc { color: var(--blank-muted); font-family: var(--blank-sans); }
+html[data-theme="blank"] .blank-nav-panel .site-nav-arrow { color: var(--blank-muted); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="blank"] .blank-nav .blank-nav-panel a:hover { background: var(--blank-soft); }
+}
+html[data-theme="blank"] .blank-nav .blank-nav-panel a[aria-current="page"] { background: var(--blank-ink); color: var(--blank-paper); }
+html[data-theme="blank"] .blank-nav .blank-nav-panel a[aria-current="page"] :is(.site-nav-no, .site-nav-desc, .site-nav-arrow) { color: color-mix(in srgb, var(--blank-paper) 78%, transparent); }
+html[data-motion-paused="true"][data-theme="blank"] :is(.blank-nav-group::after, .blank-nav-toggle, .blank-nav-panel a) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="blank"] :is(.blank-nav-group::after, .blank-nav-toggle, .blank-nav-panel a) { transition: none; }
+}

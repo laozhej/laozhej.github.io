@@ -25,6 +25,8 @@ import SiteAttribution from "@/core/components/SiteAttribution.astro";
 import SocialLinks from "@/core/components/SocialLinks.astro";
 import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
 import CommandPalette from "@/core/components/CommandPalette.astro";
+import SeasonalSnow from "@/core/components/SeasonalSnow.astro";
+import { SEASONAL_SNOW_ENABLED } from "@/core/features/seasonal.mjs";
 import { getFontSources } from "@/core/fonts/sources";
 import { pageTransition } from "@/core/navigation/animations.mjs";
 interface Props {
@@ -80,6 +82,7 @@ const navItems = site.nav.filter((item) => item.key !== "home").map((item) => ({
             <span class="pl-moon" aria-hidden="true"><Icon name="tabler:moon" size={20} /></span>
             <span class="pl-sun" aria-hidden="true"><Icon name="tabler:sun" size={20} /></span>
           </button>
+          {SEASONAL_SNOW_ENABLED && <button class="pl-tool site-snow-motion" type="button" data-motion-toggle data-motion-pause={t("ema.motion.pause")} data-motion-resume={t("ema.motion.resume")} data-motion-reduced={t("ema.motion.reduced")} hidden aria-pressed="false" aria-label={t("ema.motion.pause")} title={t("ema.motion.pause")}><Icon name="tabler:player-pause" size={20} data-motion-pause-icon aria-hidden="true" /><Icon name="tabler:player-play" size={20} data-motion-play-icon aria-hidden="true" hidden /></button>}
         </div>
       </div>
       {isArticlePage && <div class="pl-progress" aria-hidden="true"><span data-site-progress></span></div>}
@@ -95,6 +98,7 @@ const navItems = site.nav.filter((item) => item.key !== "home").map((item) => ({
       </div>
     </footer>
     <ThemeSwitcher floating />
+    <SeasonalSnow />
     <CommandPalette />
     <script>
       import { registerThemeRuntime } from "@/core/themes/runtime.mjs";

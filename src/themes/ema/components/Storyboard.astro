@@ -1,33 +1,34 @@
 ---
 // The stage's back layer: a curated manga storyboard spread pairing owner-supplied non-AI fan manga
-// panels (recorded in public/themes/ema/ASSETS.json) with quiet screentone, hatching and sakura
-// breather panels. The panels behind the hero copy and directly behind Ema stay light and open,
-// while the visible right side and lower-left showcase crisp cropped panels.
+// panels (recorded in public/themes/ema/ASSETS.json) with silky, luminous atmospheric breather panels
+// (multi-stop pearl/sakura/lavender silk washes, gossamer curved light veils, dappled blooms and
+// whisper-thin silk threads — zero coarse screentone dots or stripe hatching).
 // Light mode blends ink onto cream paper; dark mode keeps positive polarity by multiplying manga
 // ink onto a muted moonlit plum-grey paper stock so faces stay natural rather than photo-negative.
 import { petal } from "../lib/still-life.mjs";
 const W = 1600, H = 900;
+type SilkTone = "silk-blossom" | "silk-mist" | "silk-lav" | "silk-veil";
 type Panel = {
   x: number;
   y: number;
   w: number;
   h: number;
-  tone: string;
+  tone: "plain" | SilkTone;
   art?: string;
   align?: string;
-  motif?: string;
+  motif?: "petals";
   skew?: number;
 };
 const panels: Panel[] = [
   // Left page (x: 16..784)
   // L1: upper-left breather reserved for the CC0 cherry branch overlay
-  { x: 16, y: 16, w: 288, h: 226, tone: "dots" },
+  { x: 16, y: 16, w: 288, h: 226, tone: "silk-blossom" },
   // L2: upper-mid wide strip below the nav pill
   { x: 318, y: 16, w: 466, h: 184, tone: "plain", art: "/themes/ema/storyboard/panel-09-fast-eat-duo.webp", align: "xMidYMax slice" },
-  // L3: quiet breather directly behind the hero title, diary line and terminal card
-  { x: 16, y: 256, w: 522, h: 312, tone: "fade" },
-  // L4: soft sakura breather to Ema's left shoulder
-  { x: 552, y: 214, w: 232, h: 354, tone: "dots-lav", motif: "petals" },
+  // L3: quiet silky breather directly behind the hero title, diary line and translucent terminal card
+  { x: 16, y: 256, w: 522, h: 312, tone: "silk-mist" },
+  // L4: soft sakura-lavender silk breather to Ema's left shoulder
+  { x: 552, y: 214, w: 232, h: 354, tone: "silk-lav", motif: "petals" },
   // L5: lower-left hero showcase panel (fully visible below ~/sakura.sh)
   { x: 16, y: 582, w: 492, h: 302, tone: "plain", art: "/themes/ema/storyboard/panel-07-hanami.webp", align: "xMaxYMin slice" },
   // L6: lower-mid-left showcase panel beside Ema's left hem
@@ -38,8 +39,8 @@ const panels: Panel[] = [
   { x: 816, y: 16, w: 266, h: 226, tone: "plain", art: "/themes/ema/storyboard/panel-06-plushie-doll.webp", align: "xMidYMax slice" },
   // R1: upper-right wide panel (kimono amazake scene, aligned low to clear header controls)
   { x: 1096, y: 16, w: 488, h: 226, tone: "plain", art: "/themes/ema/storyboard/panel-01-amazake.webp", align: "xMidYMax slice" },
-  // M2: calm breather directly behind Ema's right silhouette
-  { x: 816, y: 256, w: 266, h: 312, tone: "hatch", motif: "petals" },
+  // M2: calm silky breather directly behind Ema's right silhouette
+  { x: 816, y: 256, w: 266, h: 312, tone: "silk-veil", motif: "petals" },
   // R2: primary right-center focal panel (cheerful Ema portrait)
   { x: 1096, y: 256, w: 256, h: 312, tone: "plain", art: "/themes/ema/storyboard/panel-02-ema-cheer.webp", align: "xMidYMin slice" },
   // R3: far-right tall portrait (white-haired Ema with sakura eye)
@@ -51,43 +52,148 @@ const panels: Panel[] = [
   // R5: far-right lower portrait pairing R3 (dark-haired Hiro with sakura eye)
   { x: 1366, y: 582, w: 218, h: 302, tone: "plain", art: "/themes/ema/storyboard/panel-04-zankoroku-hiro.webp", align: "xMinYMin slice" },
 ];
-const loose = (cx: number, cy: number, r: number, turn: number) =>
-  `<path d="${petal}" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${turn}) scale(${r.toFixed(1)})"/>`;
+
+const loose = (cx: number, cy: number, r: number, turn: number, opacity: number) =>
+  `<path d="${petal}" opacity="${opacity.toFixed(2)}" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${turn}) scale(${r.toFixed(1)})"/>`;
 const rand = (seed: number) => { const x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); };
 const clipId = (i: number) => `sb-clip-${i}`;
 const shape = (p: Panel) => p.skew
   ? `M${p.x} ${p.y} L${p.x + p.w} ${p.y + (p.skew > 0 ? p.skew : 0)} L${p.x + p.w} ${p.y + p.h} L${p.x} ${p.y + p.h - (p.skew < 0 ? -p.skew : 0)} Z`
   : `M${p.x} ${p.y} h${p.w} v${p.h} h${-p.w} Z`;
+
+// Shared continuous silk ribbons & hairline threads flow across the 4 breather panels (clipped per panel),
+// unifying L1, L3, L4 and M2 into one gossamer sheet of sunlit/moonlit silk behind the storyboard frame.
+const silkRibbons = `<g class="sb-silk-ribbons">
+  <path class="sb-ribbon sb-ribbon-a" d="M-40 165 C220 95 490 295 790 230 C940 198 1045 225 1140 278 L1140 432 C1025 368 910 356 765 390 C475 458 210 272 -40 338 Z" fill="url(#sb-ribbon-a)" />
+  <path class="sb-ribbon sb-ribbon-b" d="M-20 468 C210 375 435 520 710 426 C875 370 995 405 1130 475 L1130 598 C980 532 855 505 695 554 C420 638 195 504 -20 584 Z" fill="url(#sb-ribbon-b)" />
+  <path class="sb-ribbon sb-ribbon-c" d="M40 -20 C190 120 340 230 585 335 C765 412 945 450 1120 392 L1120 486 C930 546 745 498 560 416 C315 308 160 202 10 56 Z" fill="url(#sb-ribbon-c)" />
+  <path class="sb-thread" d="M-20 218 C235 154 485 336 785 278 C930 250 1030 272 1120 318" stroke="url(#sb-thread-a)" />
+  <path class="sb-thread sb-thread-soft" d="M12 496 C235 418 445 538 715 458 C875 410 990 440 1110 502" stroke="url(#sb-thread-b)" />
+</g>`;
+
+function silkAtmosphere(p: Panel) {
+  if (p.tone === "plain") return "";
+  const auraMap: Record<SilkTone, string> = {
+    "silk-blossom": `<ellipse class="sb-aura" cx="148" cy="112" rx="196" ry="148" fill="url(#sb-aura-rose)" /><ellipse class="sb-aura" cx="272" cy="214" rx="142" ry="110" fill="url(#sb-aura-lav)" />`,
+    "silk-mist": `<ellipse class="sb-aura" cx="242" cy="396" rx="286" ry="178" fill="url(#sb-aura-pearl)" /><ellipse class="sb-aura" cx="446" cy="488" rx="210" ry="152" fill="url(#sb-aura-rose)" /><ellipse class="sb-aura" cx="116" cy="316" rx="184" ry="138" fill="url(#sb-aura-lav)" />`,
+    "silk-lav": `<ellipse class="sb-aura" cx="672" cy="336" rx="186" ry="214" fill="url(#sb-aura-lav)" /><ellipse class="sb-aura" cx="628" cy="496" rx="164" ry="156" fill="url(#sb-aura-rose)" />`,
+    "silk-veil": `<ellipse class="sb-aura" cx="944" cy="382" rx="196" ry="188" fill="url(#sb-aura-rose)" /><ellipse class="sb-aura" cx="876" cy="512" rx="172" ry="154" fill="url(#sb-aura-pearl)" />`,
+  };
+  return `<rect class="sb-silk" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="url(#sb-${p.tone})"/>${auraMap[p.tone]}${silkRibbons}`;
+}
+
 function motif(p: Panel, i: number) {
   if (p.motif === "petals") {
-    return `<g class="sb-petal">${Array.from({ length: 7 }, (_, k) =>
+    return `<g class="sb-petal">${Array.from({ length: 5 }, (_, k) =>
       loose(
-        p.x + p.w * (0.12 + 0.76 * rand(i * 13 + k)),
-        p.y + p.h * (0.12 + 0.76 * rand(i * 7 + k * 3)),
-        9 + 8 * rand(i + k * 5),
-        Math.round(360 * rand(i * 3 + k))
+        p.x + p.w * (0.16 + 0.68 * rand(i * 13 + k + 1)),
+        p.y + p.h * (0.14 + 0.72 * rand(i * 7 + k * 3 + 2)),
+        8 + 6.5 * rand(i + k * 5),
+        Math.round(360 * rand(i * 3 + k)),
+        0.34 + 0.32 * rand(i * 11 + k * 7)
       )
     ).join("")}</g>`;
   }
   return "";
 }
+
 const body = panels.map((p, i) => {
-  const fill = { dots: "url(#sb-dots)", "dots-lav": "url(#sb-dots-lav)", hatch: "url(#sb-hatch)", fade: "url(#sb-dots)", "fade-lav": "url(#sb-dots-lav)" }[p.tone];
-  const tone = fill ? `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${fill}"${p.tone.startsWith("fade") ? ` mask="url(#sb-fade)"` : ""}/>` : "";
+  const base = p.art
+    ? `<path class="sb-paper" d="${shape(p)}"/>`
+    : silkAtmosphere(p);
   const art = p.art
     ? `<image class="sb-art" href="${p.art}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" preserveAspectRatio="${p.align ?? "xMidYMid slice"}" decoding="async"/>`
     : "";
-  return `<g class="sb-cell" clip-path="url(#${clipId(i)})"><path class="sb-paper" d="${shape(p)}"/>${tone}${art}${motif(p, i)}</g><path class="sb-frame" d="${shape(p)}"/>`;
+  return `<g class="sb-cell" clip-path="url(#${clipId(i)})">${base}${art}${motif(p, i)}</g><path class="sb-frame" d="${shape(p)}"/>`;
 }).join("");
 const clips = panels.map((p, i) => `<clipPath id="${clipId(i)}"><path d="${shape(p)}"/></clipPath>`).join("");
 ---
 <svg class="sb" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs>
-    <pattern id="sb-dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="1.7" class="sb-dot" /></pattern>
-    <pattern id="sb-dots-lav" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.5" class="sb-dot-lav" /></pattern>
-    <pattern id="sb-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 5 H10" class="sb-hatch" /></pattern>
-    <linearGradient id="sb-fade-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
-    <mask id="sb-fade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#sb-fade-g)" /></mask>
+    {/* Continuous silky base washes across the four breather panels */}
+    <linearGradient id="sb-silk-blossom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" class="sb-s-blossom-a" />
+      <stop offset="54%" class="sb-s-blossom-b" />
+      <stop offset="100%" class="sb-s-blossom-c" />
+    </linearGradient>
+    <linearGradient id="sb-silk-mist" x1="4%" y1="0%" x2="96%" y2="100%">
+      <stop offset="0%" class="sb-s-mist-a" />
+      <stop offset="52%" class="sb-s-mist-b" />
+      <stop offset="100%" class="sb-s-mist-c" />
+    </linearGradient>
+    <linearGradient id="sb-silk-lav" x1="0%" y1="8%" x2="100%" y2="94%">
+      <stop offset="0%" class="sb-s-lav-a" />
+      <stop offset="50%" class="sb-s-lav-b" />
+      <stop offset="100%" class="sb-s-lav-c" />
+    </linearGradient>
+    <linearGradient id="sb-silk-veil" x1="6%" y1="0%" x2="94%" y2="100%">
+      <stop offset="0%" class="sb-s-veil-a" />
+      <stop offset="52%" class="sb-s-veil-b" />
+      <stop offset="100%" class="sb-s-veil-c" />
+    </linearGradient>
+
+    {/* Velvety dappled light blooms (cubic-eased radial decay, zero sharp edges) */}
+    <radialGradient id="sb-aura-rose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" class="sb-s-aura-rose" stop-opacity="1" />
+      <stop offset="36%" class="sb-s-aura-rose" stop-opacity=".54" />
+      <stop offset="72%" class="sb-s-aura-rose" stop-opacity=".14" />
+      <stop offset="100%" class="sb-s-aura-rose" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sb-aura-lav" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" class="sb-s-aura-lav" stop-opacity="1" />
+      <stop offset="38%" class="sb-s-aura-lav" stop-opacity=".52" />
+      <stop offset="74%" class="sb-s-aura-lav" stop-opacity=".12" />
+      <stop offset="100%" class="sb-s-aura-lav" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sb-aura-pearl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" class="sb-s-aura-pearl" stop-opacity="1" />
+      <stop offset="40%" class="sb-s-aura-pearl" stop-opacity=".48" />
+      <stop offset="76%" class="sb-s-aura-pearl" stop-opacity=".1" />
+      <stop offset="100%" class="sb-s-aura-pearl" stop-opacity="0" />
+    </radialGradient>
+
+    {/* Gossamer silk light ribbons (feathered perpendicular to the ribbon fold) */}
+    <linearGradient id="sb-ribbon-a" x1="20%" y1="0%" x2="36%" y2="100%">
+      <stop offset="0%" class="sb-s-sheen" stop-opacity="0" />
+      <stop offset="30%" class="sb-s-sheen" stop-opacity=".62" />
+      <stop offset="52%" class="sb-s-sheen-peak" stop-opacity=".92" />
+      <stop offset="76%" class="sb-s-sheen-rose" stop-opacity=".46" />
+      <stop offset="100%" class="sb-s-sheen" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sb-ribbon-b" x1="28%" y1="0%" x2="42%" y2="100%">
+      <stop offset="0%" class="sb-s-sheen-lav" stop-opacity="0" />
+      <stop offset="34%" class="sb-s-sheen-lav" stop-opacity=".58" />
+      <stop offset="56%" class="sb-s-sheen-peak" stop-opacity=".78" />
+      <stop offset="80%" class="sb-s-sheen-rose" stop-opacity=".34" />
+      <stop offset="100%" class="sb-s-sheen-lav" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sb-ribbon-c" x1="15%" y1="100%" x2="85%" y2="0%">
+      <stop offset="0%" class="sb-s-sheen-rose" stop-opacity="0" />
+      <stop offset="38%" class="sb-s-sheen-rose" stop-opacity=".48" />
+      <stop offset="68%" class="sb-s-sheen-lav" stop-opacity=".42" />
+      <stop offset="100%" class="sb-s-sheen" stop-opacity="0" />
+    </linearGradient>
+
+    {/* Spun-silk hairline light curves dissolving gently at both ends */}
+    <linearGradient id="sb-thread-a" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" class="sb-s-thread" stop-opacity="0" />
+      <stop offset="22%" class="sb-s-thread" stop-opacity=".75" />
+      <stop offset="58%" class="sb-s-thread-rose" stop-opacity=".85" />
+      <stop offset="86%" class="sb-s-thread" stop-opacity=".45" />
+      <stop offset="100%" class="sb-s-thread" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sb-thread-b" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" class="sb-s-thread" stop-opacity="0" />
+      <stop offset="26%" class="sb-s-thread-rose" stop-opacity=".68" />
+      <stop offset="66%" class="sb-s-thread" stop-opacity=".62" />
+      <stop offset="100%" class="sb-s-thread" stop-opacity="0" />
+    </linearGradient>
+
+    {/* Translucent pressed-petal gradient */}
+    <linearGradient id="sb-petal-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" class="sb-s-petal-a" />
+      <stop offset="100%" class="sb-s-petal-b" />
+    </linearGradient>
     <Fragment set:html={clips} />
   </defs>
   <Fragment set:html={body} />

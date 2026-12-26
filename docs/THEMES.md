@@ -149,13 +149,13 @@ import { pageTransition } from "@/core/navigation/animations.mjs";
 
 挂载函数接收 `(document, window)`，可返回清理函数；不要在其中再次调用 `mountSiteFeatures`。生命周期只挂载 `html[data-theme]` 对应的运行时，因此其他主题的页面不会加载或执行它。首次从别的主题进入时，布局脚本在页面替换之后才执行，登记时会立即挂载到当前页面；同一主题重复登记会被忽略。Blank 的 `lib/runtime.mjs` 只处理 404 路径提示；Ema 的 `lib/runtime.mjs` 组合 `mountEmaHome`、`mountEmaPresentation` 与 `mountEmaConsole`。可复用功能继续放在 `src/core/features`。
 
-页面正文使用 200ms 淡出和 280ms 淡入／轻微位移，页头保持稳定；不支持原生 View Transition 时由 Astro 的动画回退接管。终末地在支持 View Transition 的浏览器里改用自己的换页动效（见「终末地工业风」一节），其余不变。暂停动效或系统 reduced motion 时跳过过渡。手动偏好沿用 `ema-home-motion-paused`，由共享 `motion.mjs` 管理，`html[data-motion-paused]` 反映最终状态，`site:motion-change` 在 document 上广播 `{ paused, userPaused, reduced }`。Ema 各页面都有同一个暂停／播放按钮，图标、鼠标提示与键盘提示保持一致。
+页面正文使用 200ms 淡出和 280ms 淡入／轻微位移，页头保持稳定；不支持原生 View Transition 时由 Astro 的动画回退接管。终末地在支持 View Transition 的浏览器里改用自己的换页动效（见「终末地工业风」一节），其余不变。暂停动效或系统 reduced motion 时跳过过渡。手动偏好沿用 `ema-home-motion-paused`，由共享 `motion.mjs` 管理，`html[data-motion-paused]` 反映最终状态，`site:motion-change` 在 document 上广播 `{ paused, userPaused, reduced }`，`motion.mjs` 同时监听 `site:motion-toggle` 以支持跨主题的 `⌘K` 动效切换。Ema、终末地与明日方舟各页面都有暂停／播放按钮，图标、鼠标提示与键盘提示保持一致。2026-12-25 起新增全站临时季节落雪层（`src/core/features/seasonal.mjs`、`src/core/components/SeasonalSnow.astro`、`src/core/styles/snow.css`）：由单行总开关 `SEASONAL_SNOW_ENABLED`（及 `EMA_SNOW_REPLACES_PETALS`）控制，采用单一 Retina `<canvas class="site-snow">` 混合落雪引擎（按当前主题深浅色 `--snow-ink` 预渲染离屏柔雾细雪与 Nakaya 细线冰晶精灵，约 81% 细雪 / 19% 冰晶混合落下、`z-index: 35`，区分首页/内页/文章与手机密度），`SiteNavigation.astro` 挂载 `keepSnowFalling(document)` 驱动 `rAF` 并在 `astro:after-swap` 及深浅色/主题变更时同步重绘（平滑过渡密度与粒子状态），在暂停动效、`prefers-reduced-motion: reduce`、`forced-colors: active`、打印或页面隐藏时立即取消 `rAF` 并清空位图；落雪启用期间 Blank 与简约顶栏临时渲染受 `SEASONAL_SNOW_ENABLED` 控制的 `[data-motion-toggle]` 暂停／播放按钮（`tests/seasonal-snow.test.mjs` 守约）。
 
 Blank 首页（`src/themes/blank/pages/HomePage.astro`，结构对照见 REFERENCE.md）：首屏是两条眉标、大字站名、两句宣言、简介和「关于我」、往下的方块按钮，底部三格索引分别打开最新一篇、第一个项目和一款喜欢的游戏；01 是最新一篇的黑底条加最多三行编号文章，没有文章时是一行空状态，缺少译文时标明原文语言；02 实践与项目（2026-11-29 起，原来是常用工具清单）左边是作品页的说明 `projects.intro`，右边每个项目一行：编号、名称、类型、状态、开发记录篇数和最近一篇的日期，整行打开作品页里的这一项（`/projects/#<id>`），不放图片；最后是一条近况。常用工具只在关于页。项目和开发记录的对应关系由共用的 `src/core/content/project-logs.mjs` 算出，终末地和明日方舟的首页也用它。
 
 Blank 的点按范围（2026-11-26，站主要求“和终末地一样处理”）：凡是能按的东西都至少有 44px 的可点范围，规则在 `styles/journal.css` 最后的 “Tap targets” 一段，全部限定在 `html[data-theme="blank"]` 下（Ema 和终末地的页面也带 `data-blank`，并经 `PageLayout` 加载这份样式表），`tests/blank-targets.test.mjs` 守着。做法和终末地相同：在控件外面加一个不画任何东西的 `::before` 或 `::after`，外观不变。顶栏的站名、五个栏目（很高但只有约 42px 宽，向两侧伸进栏目之间的空隙）、语言、深浅色和主题三个按钮（40px 带 1px 描边，绝对定位从描边内侧算起，所以伸出 3px）、文字页搜索框的清除按钮、页脚的外链和最后一行、筛选按钮（标签短的只有约 30px 宽）、文章的分类和标签链接，以及宽于 760px 时 36px 高的文字链接都这样处理；栏目和筛选按钮的 `::after` 已用来画下划线，所以用 `::before`。标签可能折行、页脚最后一行在平板宽度会折行，这两处的扩展层放在链接下面（容器 `z-index:0`，伪元素 `z-index:-1`）。页脚加了 `isolation:isolate`，理由同终末地。挨得太近、只能加间距的几处（外观有变化）：主题列表的每一行从 42.8px 加到 44px；宽于 760px 时文章目录的标题 44px、条目上下各 12.5px（和它在 760px 以下原有的尺寸一致）；致谢页紧跟在另一个链接后面的链接上方留 8px；宽于 760px 时页脚最后一行折行的行距从 12px 加到 25px（不折行时没有变化）。页面因此只在两处变高：致谢页在宽于 760px 时高 8px（1920px 宽的屏幕上按比例为 10px）；平板宽度下页脚最后一行折成两行的语言里，页面高 13px。另外修了一个原有的问题：480px 以下，主题列表从按钮左边缘向右展开（共用样式 `theme.css` 里 `.blank-header .site-theme-options { left:0; right:auto; }`，当初切换器在顶栏左侧），而按钮在顶栏最右端，列表因此大半伸出屏幕右缘，各行点不到；现在 `journal.css` 在同一宽度下让它从按钮右边缘向左展开，整份列表都在屏幕里。
 
-Ema 首页（`src/themes/ema/pages/HomePage.astro`）保留 B 构图：站长姓名与 Nero 在左、艾玛在舞台前层、五姿态剧场在右（手机上在角色下缘）。`lib/stage.mjs` 管理舞台视差与资料卡拉起，`lib/rail.mjs` 管理章节导览；触屏、暂停动效、减少动态或关闭脚本时使用静态页面与原生滚动，具体行为见 `docs/REFERENCE.md`。2026-11-14 按站主要求从 `76c9da5` 原样恢复的 `ema-pose-01.webp` 至 `ema-pose-05.webp` 替换线框与占位说明，图片地址与原尺寸读取 `public/themes/ema/ASSETS.json`，在原舞台框内等比显示并沿用底部淡出。手机及竖屏平板中剧场卡横跨人物时，整个 `.k-frames` 在卡片后方完全淡出并裁去不可见点击区域，避免腿部在卡片下方重新显露；淡出终点与卡片底部共用偏移量，另留 16px 视差余量。图片框尺寸与原图文件不变，横向并排布局和无 JavaScript 时不启用此遮罩。首图直接加载；页面空闲后预取下一幕，之后每次切换再预取下一幕（开启省流量或处于 2G 网络时，只在指针或键盘焦点移到艾玛或剧场卡时预取），`lib/frames.mjs` 等待解码成功后切换；失败保留当前图并允许重试，快速切换只接受最后一次请求。提示、上一幕／下一幕、最后一幕的「重新翻阅」和四语姿态名称仍来自 `ema-messages`。素材来源及公开使用授权仍未确认，文件校验不代表授权。背景分镜（`components/Storyboard.astro`）在右侧两格画有代码绘制的静物（合上的笔记本，上面放着一支笔，下缘露出粉色书签；托碟上的一杯茶，茶面有几道涟漪，杯口一道浅樱色），纸面上部另有一层自观者左上方斜落、带淡淡窗棂的窗光（`.k-window-light`）。2026-11-27 起这三件用 Codex 的早期草稿画法（站主对 ROADMAP 第 15 问的回答，PR #50）；Journal 页头和文章页的装饰仍用 `lib/still-life.mjs` 里 PR #15 的画法。三者都不随姿态切换，颜色取自主题现有的墨色、纸色与浅樱色变量，手机与竖屏平板的上下排布中不显示。剧场卡以上边缘定位，提示较长时向下延展。
+Ema 首页（`src/themes/ema/pages/HomePage.astro`）保留 B 构图：站长姓名与 Nero 在左、艾玛在舞台前层、五姿态剧场在右（手机上在角色下缘）。`lib/stage.mjs` 管理舞台视差与资料卡拉起，`lib/rail.mjs` 管理章节导览；触屏、暂停动效、减少动态或关闭脚本时使用静态页面与原生滚动，具体行为见 `docs/REFERENCE.md`。2026-11-14 按站主要求从 `76c9da5` 原样恢复的 `ema-pose-01.webp` 至 `ema-pose-05.webp` 替换线框与占位说明，图片地址与原尺寸读取 `public/themes/ema/ASSETS.json`，在原舞台框内等比显示并沿用底部淡出。手机及竖屏平板中剧场卡横跨人物时，整个 `.k-frames` 在卡片后方完全淡出并裁去不可见点击区域，避免腿部在卡片下方重新显露；淡出终点与卡片底部共用偏移量，另留 16px 视差余量。图片框尺寸与原图文件不变，横向并排布局和无 JavaScript 时不启用此遮罩。首图直接加载；页面空闲后预取下一幕，之后每次切换再预取下一幕（开启省流量或处于 2G 网络时，只在指针或键盘焦点移到艾玛或剧场卡时预取），`lib/frames.mjs` 等待解码成功后切换；失败保留当前图并允许重试，快速切换只接受最后一次请求。提示、上一幕／下一幕、最后一幕的「重新翻阅」和四语姿态名称仍来自 `ema-messages`。素材来源及公开使用授权仍未确认，文件校验不代表授权。背景分镜（`components/Storyboard.astro`）在右侧两格画有代码绘制的静物（合上的笔记本，上面放着一支笔，下缘露出粉色书签；托碟上的一杯茶，茶面有几道涟漪，杯口一道浅樱色），纸面上部另有一层自观者左上方斜落、带淡淡窗棂的窗光（`.k-window-light`）。2026-11-27 起这三件用 Codex 的早期草稿画法（站主对 ROADMAP 第 15 问的回答，PR #50）；Journal 页头和文章页的装饰仍用 `lib/still-life.mjs` 里 PR #15 的画法。三者都不随姿态切换，颜色取自主题现有的墨色、纸色与浅樱色变量，手机与竖屏平板的上下排布中不显示。剧场卡以上边缘定位，提示较长时向下延展。2026-12-25 起，首页分镜的 4 块留白格改用四层丝滑矢量氛围背景（多段渐变底色、柔雾径向光晕、跨格流动的贝塞尔光纱与细丝弧线，取代原有圆点网点与斜线排线，保留 10 块同人漫画格、樱枝与分镜框），首屏叠加通透毛玻璃层次（`.k-window-light` 窗光与背光、低遮挡 `oklab` `.k-veil`、多层发光 `text-shadow` 标题与别名、晶透磨砂 `~/sakura.sh` 终端与相呼应的 `.k-theatre` / `.k-cue` 磨砂玻璃，均附 `@supports` 回退），并在 `SEASONAL_SNOW_ENABLED && EMA_SNOW_REPLACES_PETALS` 为真时以全站落雪暂代 `.ema-sakura` 飘落花瓣。
 
 「樱色便笺」暂时下架。`HomePage.astro` 中的 `sakuraNotesEnabled` 关闭时，四种语言的首页都省略便笺入口、预览、对话框和便笺数据。
 
@@ -199,7 +199,7 @@ URL 参数 `q`、`category`、`sort` 由公共核心读写，保留当前语言�
 
 ### 全站搜索的入口（2026-11-29）
 
-全站搜索窗口（`CommandPalette.astro` + `features/command-palette.mjs`）由带 `data-site-cmdk-open` 的元素打开，也可以按 `⌘K` / `Ctrl+K` 或 `/`。站主 2026-11-29 定下：Blank、终末地、明日方舟的顶栏各有一个搜索按钮，桌面和手机都一样，按下就弹出搜索窗口；顶栏不写快捷键（悬停提示也不写），页脚的「站内搜索 ⌘K」保留。樱色档案暂时不改（仍是页脚和控制台里的入口）。
+全站搜索窗口（`CommandPalette.astro` + `features/command-palette.mjs`）由带 `data-site-cmdk-open` 的元素打开，也可以按 `⌘K` / `Ctrl+K` 或 `/`。站主 2026-11-29 定下：Blank、终末地、明日方舟的顶栏各有一个搜索按钮，桌面和手机都一样，按下就弹出搜索窗口；顶栏不写快捷键（悬停提示也不写），页脚的「站内搜索 ⌘K」保留。樱色档案暂时不改（仍是页脚和控制台里的入口）。页面存在 `[data-motion-toggle]` 或 `.site-snow` 时，命令面板同时提供暂停／恢复动效动作（无顶栏按钮时派发 `site:motion-toggle`）。
 
 - Blank：顶栏右侧按钮组最前面，和语言、深浅色、主题按钮同样的 40px 描边方块（760px 及以下 44px），读屏名称和悬停提示都是 `cmdk.trigger`（站内搜索、站內搜尋、サイト内検索、Search）。它是带 `hidden` 的 `<button>`，脚本挂上搜索窗口后才显示，和页脚的入口一样。
 - 终末地、明日方舟：沿用原来顶栏的放大镜（`<a href="…/blog/#blank-search">`，没有脚本时去文字页），外观和位置不变，只把名称和悬停提示从「搜索文章 (⌘K)」改成 `cmdk.trigger`。
@@ -282,8 +282,8 @@ Ema、终末地和明日方舟页脚的「回到顶部」链接带 `data-site-to
 
 - **深浅色从按钮处圆形展开**。共用的 `src/core/preferences/color-mode-reveal.mjs` 在捕获阶段接住深浅色按钮的点击，用同文档的视图过渡包住原来的切换（`color-mode.mjs` 照旧负责切换和保存），新配色从点击的位置以圆形铺满窗口。用键盘按下时，从按钮中心展开。Blank 用 480ms、`--blank-ease`，Ema 用 640ms，曲线更柔和。过渡期间根元素带 `site-mode-reveal` 类：只截取根，Astro 的页头和正文分组暂时取消；圆里不播颜色过渡，以免旧颜色闪一下。样式在各主题自己的样式表里，限定在 `html[data-theme="blank"]` 或 `html[data-theme="ema"]`。浏览器不支持视图过渡、动效暂停或减少动态时，点击直接切换。终末地仍用自己的版本。
 - **首页首次打开的进场**。只在第一次完整加载首页时播放：BlankLayout 和 EmaLayout 的 `<head>` 里有一段内联脚本，在第一次绘制之前给根元素加上 `data-intro`；动效暂停时（同在 `<head>` 里、先一步运行的偏好脚本已经判断过）或站内跳转途中（根元素带 `data-astro-transition`）不加。约两秒后脚本把它去掉，所以之后暂停再恢复也不会重播。站内跳转回首页时，由换页过渡负责入场。
-  - Blank（`styles/motion.css`）：眉题、“Blank Space.”、两行陈述、简介、↓ 按钮和三格索引依次上浮 14px 并淡入，每项 560ms，最后一项在 360ms 时开始。
-  - Ema（`styles/stage.css` 末尾）：纸面背景淡入；艾玛从不透明度 .35 上浮 26px，不从 0 开始，以免首屏最大的图片晚出现；眉题、名字、日记行、终端行依次上浮；最后是剧场卡和“向下浏览”。全部在 1.5 秒内结束。舞台脚本控制的 `transform` 不受影响，因为进场动画用的是单独的 `translate` 属性。
+  - Blank（`styles/motion.css`）：2026-12-25 收紧为上浮 `0.625rem`（10px）并淡入，每项 520ms（延迟 `0 / 55 / 140 / 195 / 245 / 305ms`），同时三格索引顶部墨线经 `bj-rule-draw`（`.bj-index a::before` 的 `scaleX(0→1)`，移动端次格沿用 `--blank-line`）依次划出；全程保持黑白印刷克制，无毛玻璃或模糊。
+  - Ema（`styles/stage.css` 末尾）：2026-12-25 升级为光学墨韵对焦进场（`k-intro-fade`、`k-intro-figure`、`k-intro-eyebrow`、`k-intro-title`、二拍樱色醒色的 `k-intro-alias`、`k-intro-rise`，磨砂玻璃元素 `.k-terminal` / `.k-cue` / 触屏与竖排 `.k-theatre` 采用无模糊且以 `transform` 合成的 `k-intro-glass` 以保留自身 `translate` 并避免桌面悬停隐藏的 `.k-theatre` 闪现，随后 `k-intro-glint` 在 `~/sakura.sh` 玻璃面单次掠光）；所有关键帧长度用 `rem` 或无单位数值，避免 `fluid-px` 注入 `var(--site-px)`（`tests/hero-entrance-translucency.test.mjs` 守约）。
 - **Blank 的滚动浮现**（`lib/reveal.mjs`）：首屏以下的栏目标题、文章行、项目、游戏行、关于页各块和文章结尾，第一次滚进视口时上浮 18px 并淡入，520ms，同一批之间相隔 60ms，最多相隔 240ms。打开页面时已在首屏里的内容不播放；从下方直接跳到页中间时，视口上方的内容也不播放。嵌在另一个目标里的元素跟随外层一起动。内容在 CSS 里始终可见，所以没有 JavaScript 时页面完整。做法和 Ema 内页原有的滚动浮现（`presentation.mjs`）相同。
 - **Blank 标题下划线的划出**：文章行、首页大块、索引格、项目名等标题在悬停时下划线从下方升上来并显现（`text-underline-offset` 和 `text-decoration-color` 的过渡），代替原来一下子出现；多行标题也逐行带线。按钮和图标按钮的底色、字色变化有 180ms 的过渡。
 - **Ema 首页目录卡**：鼠标悬停时卡片上浮 4px，彩色投影加深、边框带粉色，和收藏页的游戏柜一致。
@@ -406,7 +406,7 @@ Ema、终末地和明日方舟页脚的「回到顶部」链接带 `data-site-to
 
 - 给人读的字都用宋体（Noto Serif），只有日期、数量和按钮用黑体。全站六种字号：14 / 16 / 18 / 22 / 32 / 44px，手机上后四种改成 17 / 20 / 24 / 34px。字号写成 rem，`--site-px` 固定为 1px，大屏幕上不放大。
 - 正文一行 684px（38 个汉字）、行距两倍，桌面两边对齐，手机左对齐。所有文字从同一条左边线开始；图片和图片上方的标签可以更宽（1080px），宽屏上日期挂在左侧空白里。条目之间只用空白分开，不画线。
-- 只有黑白灰，页面上的颜色来自站主自己的图片。
+- 只有黑白灰，页面上的颜色来自站主自己的图片。2026-12-25 起在支持 `backdrop-filter` 的浏览器中为粘性顶栏 `.pl-header` 与右下角 `.site-theme-dock summary` / `.site-theme-options` 启用轻度磨砂透色（`color-mix(in oklab, var(--pl-bg) 82%, transparent)` + `blur(14px) saturate(1.4)`），滚过顶栏的照片色彩柔和晕染其上；位于 `.pl-header`（带 `view-transition-name`）内部的 `.site-language-options` 保持不透明，不支持时全部回退为实色 `--pl-bg`。
 - 标点和断行在构建时处理（`lib/type.mjs`，纯函数，`tests/plain.test.mjs` 有用例）：中文标题只在词与词之间换行；简中和日文的大字标题收掉全角标点多出的半个字宽，繁中标点居中，不收；数字和后面的单位不分开。标题有「：」时先在冒号后换行。
 
 文案：首页那段话、作品介绍和关于页都是整句，四种语言写在 `src/core/i18n/plain-messages.ts`。句子里的 `{frostbloom}` 这类占位是首页可以展开的词、头像和链接。改文案时四种语言的占位要一致，测试会核对。事实以文章、项目条目和个人资料为准。
@@ -418,7 +418,7 @@ Ema、终末地和明日方舟页脚的「回到顶部」链接带 `data-site-to
 - 图片从原位放大，方向键换下一张，说明文字用图片的 `alt`。列表里的配图取文章自己的第一张横图，没有就不显示。
 - 「接着读」按系列、共同标签、标题里共同的词、分类和时间挑三篇。
 
-动效（`lib/`，样式在 `styles/motion.css`）：首页的小图从句子里长成下面的大图；列表标题移动成文章标题，返回时再回去；作品截图随鼠标左右翻看，手机上滑动；收藏封面随指针倾斜；角色头像指到谁，上面的标题就换成谁。没有自动播放和循环的动画。系统减少动态效果或站内暂停时全部停止，直接切换。没有 JavaScript 时，首页的词是普通链接，文章和收藏照常能看。
+动效（`lib/`，样式在 `styles/motion.css`）：首屏自述在首次完整加载时以轻柔光学落定（`pl-rise`：`translateY(.625rem)` + `blur(.1875rem)` → 无模糊，`0.62s`，`0 / 70 / 140ms` 错峰，行内头像 `.pl-portrait` 与小图 `.pl-thumb` 保持清晰 `pl-pop`）；首页的小图从句子里长成下面的大图；列表标题移动成文章标题，返回时再回去；作品截图随鼠标左右翻看，手机上滑动；收藏封面随指针倾斜；角色头像指到谁，上面的标题就换成谁。主题自身没有自动播放和循环的动画；季节落雪启用期间（`SEASONAL_SNOW_ENABLED`）挂载共用 `<SeasonalSnow />` 并在顶栏显示临时暂停／播放按钮（`.pl-tool.site-snow-motion`）。系统减少动态效果或站内暂停时全部停止，直接切换。没有 JavaScript 时，首页的词是普通链接，文章和收藏照常能看。
 
 接上的公共功能：搜索、四种语言、深浅色、分类筛选、收藏换架（`shelf-swap.mjs`）、随机抽一部、热力图、评论（`giscus-themes.mjs` 的 `plain-light` / `plain-dark`）、代码复制与折叠、标题链接、Discord 复制、友链。致谢和 404 用公共页面，`PageHead.astro` 在本主题下用读者语言的栏目名作标题。
 

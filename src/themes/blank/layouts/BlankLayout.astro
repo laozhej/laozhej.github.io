@@ -23,6 +23,8 @@ import SiteAttribution from "@/core/components/SiteAttribution.astro";
 import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
 import FontLinks from "@/core/fonts/FontLinks.astro";
 import CommandPalette from "@/core/components/CommandPalette.astro";
+import SeasonalSnow from "@/core/components/SeasonalSnow.astro";
+import { SEASONAL_SNOW_ENABLED } from "@/core/features/seasonal.mjs";
 import { pageTransition } from "@/core/navigation/animations.mjs";
 const { locale, t } = getI18n(Astro.url.pathname);
 const href = (target: string) => getThemePath("blank", target, locale);
@@ -88,6 +90,7 @@ const navItems = site.nav.map((item, index) => ({
             <span class="blank-mode-moon" aria-hidden="true"><Icon name="tabler:moon" size={19} /></span>
             <span class="blank-mode-sun" aria-hidden="true"><Icon name="tabler:sun" size={19} /></span>
           </button>
+          {SEASONAL_SNOW_ENABLED && <button class="blank-icon-button blank-theme-trigger site-snow-motion" type="button" data-motion-toggle data-motion-pause={t("ema.motion.pause")} data-motion-resume={t("ema.motion.resume")} data-motion-reduced={t("ema.motion.reduced")} hidden aria-pressed="false" aria-label={t("ema.motion.pause")} title={t("ema.motion.pause")}><Icon name="tabler:player-pause" size={19} data-motion-pause-icon aria-hidden="true" /><Icon name="tabler:player-play" size={19} data-motion-play-icon aria-hidden="true" hidden /></button>}
           <ThemeSwitcher floating />
         </div>
       </div>
@@ -112,6 +115,7 @@ const navItems = site.nav.map((item, index) => ({
         <a href="#blank-main" class="blank-back-top">{t("footer.top")} <Icon name="tabler:arrow-up" size={14} /></a>
       </div>
     </footer>
+    <SeasonalSnow />
     <CommandPalette />
     <script>
       import { registerThemeRuntime } from "@/core/themes/runtime.mjs";

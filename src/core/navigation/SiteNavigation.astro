@@ -18,11 +18,14 @@ const build = process.env.GITHUB_SHA || "local-preview";
   import { mountThemePreference } from "../themes/preference.mjs";
   import { mountMotionPreference } from "../preferences/motion.mjs";
   import { mountSiteFeatures } from "../features/runtime.mjs";
+  import { keepSnowFalling } from "../features/seasonal.mjs";
   import { mountThemeRuntime } from "../themes/runtime.mjs";
   import { installShelfSwap } from "./shelf-swap.mjs";
 
-  // Document-level, installed once: moves between Collection pages keep the head and sidebar still.
+  // Document-level, installed once: moves between Collection pages keep the head and sidebar still,
+  // and seasonal snow stays on one clock across in-site navigation and motion unpauses.
   installShelfSwap(document, window);
+  keepSnowFalling(document);
   installNavigationLifecycle(document, window, () => {
     const cleanups = [
       mountMotionPreference(document, window),

@@ -29,6 +29,8 @@ import SocialLinks from "@/core/components/SocialLinks.astro";
 import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
 import { getFontSources } from "@/core/fonts/sources";
 import CommandPalette from "@/core/components/CommandPalette.astro";
+import SeasonalSnow from "@/core/components/SeasonalSnow.astro";
+import { SEASONAL_SNOW_ENABLED, EMA_SNOW_REPLACES_PETALS } from "@/core/features/seasonal.mjs";
 import { pageTransition } from "@/core/navigation/animations.mjs";
 import { TRACKS } from "../lib/radio.mjs";
 import { emaPetals, petalStyle } from "../lib/petals.mjs";
@@ -126,8 +128,11 @@ const navHints: Record<string, string> = { home: "front page", blog: "notes", pr
         </div>
       </section>
     </div>
-    {/* Falling petals (../lib/petals.mjs, ../styles/petals.css). */}
-    <div class="ema-sakura" aria-hidden="true">{emaPetals().map((petal) => <span class="ema-petal" data-depth={petal.depth} data-shape={petal.shape} data-sway={petal.sway} data-flip={petal.flip} style={petalStyle(petal)}><span><i></i></span></span>)}</div>
+    {/* Falling petals (../lib/petals.mjs, ../styles/petals.css), paused while seasonal snow replaces them. */}
+    {!(SEASONAL_SNOW_ENABLED && EMA_SNOW_REPLACES_PETALS) && (
+      <div class="ema-sakura" aria-hidden="true">{emaPetals().map((petal) => <span class="ema-petal" data-depth={petal.depth} data-shape={petal.shape} data-sway={petal.sway} data-flip={petal.flip} style={petalStyle(petal)}><span><i></i></span></span>)}</div>
+    )}
+    <SeasonalSnow />
     <CommandPalette />
     <script>
       import { registerThemeRuntime } from "@/core/themes/runtime.mjs";

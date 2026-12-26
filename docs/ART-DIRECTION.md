@@ -74,7 +74,7 @@ Every statement carries one of four labels. Dated sections preserve earlier revi
 
 ### 3.1 Manga cover references for Ema's backgrounds
 
-**Approved** (covers reviewed 2026-11-11, direction confirmed 2026-11-26). Koi’s early volumes of 《请问您今天要来点兔子吗？》 are the primary reference for the background. Draw the paper colour, screentone dots, pale sakura washes and soft glow in code. Use the covers to judge the balance of colour, fine lines and open space. Characters, ribbons, props and recognisable scenes stay on the covers.
+**Approved** (covers reviewed 2026-11-11, direction confirmed 2026-11-26). Koi’s early volumes of 《请问您今天要来点兔子吗？》 are the primary reference for the background. Draw the paper colour, screentone dots, pale sakura washes and soft glow in code. Use the covers to judge the balance of colour, fine lines and open space. Characters, ribbons, props and recognisable scenes stay on the covers. (2026-12-25: on the homepage storyboard, the four non-artwork breather panels replaced coarse screentone dots and diagonal hatching with silky four-layer SVG atmospheric washes, velvety radial blooms, gossamer curved light ribbons, and spun-silk hairline curves, preserving all 10 curated manga artwork panels, the cherry branch, and panel framing.)
 
 | Role | Manga | What to study | Official source |
 | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ Every statement carries one of four labels. Dated sections preserve earlier revi
 
 ## 6. Paper and texture
 
-- **Prototype.** The paper is colour: the cream page and the brighter panel paper. Every Ema page adds a sakura wash, a lavender wash and a faint 22 px dot grid (`theme.css`). `Storyboard.astro` draws the screentone dots, hatching and panel frames. No bitmap texture is loaded.
+- **Prototype.** The paper is colour: the cream page and the brighter panel paper. Every Ema page adds a sakura wash, a lavender wash and a faint 22 px dot grid (`theme.css`). `Storyboard.astro` draws the panel frames alongside four silky atmospheric breather panels (multi-stop pearl/sakura/lavender washes, velvety radial blooms, gossamer Bézier light ribbons, and spun-silk hairline curves, replacing the earlier screentone dots and diagonal hatching on 2026-12-25) while preserving all 10 curated manga artwork panels and the cherry branch. No bitmap texture is loaded.
 - **Proposed.** Keep the texture drawn in code. If review asks for a fine grain, draw that in code too (procedural SVG noise).
 - **Proposed.** No aged, stained, torn or crumpled paper, no washi fibres and no scanned book pages.
 - **Prototype** (2026-11-14, section 14). No paper grain was added. The owner's plan makes it optional ("没有纸纹也不算缺项"); if it is wanted later, procedural noise in code is the route, since the one bitmap candidate below has no established no-AI provenance.

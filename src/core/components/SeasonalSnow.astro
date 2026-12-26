@@ -1,0 +1,12 @@
+---
+import "../styles/snow.css";
+import { stripTheme } from "../themes/registry";
+import { SEASONAL_SNOW_ENABLED, snowDensityForPath } from "../features/seasonal.mjs";
+
+interface Props {
+  density?: "home" | "page" | "article";
+}
+
+const density = Astro.props.density ?? snowDensityForPath(stripTheme(Astro.url.pathname));
+---
+{SEASONAL_SNOW_ENABLED && <canvas class="site-snow" data-snow-density={density} aria-hidden="true"></canvas>}

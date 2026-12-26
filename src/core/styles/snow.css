@@ -1,0 +1,110 @@
+/* Seasonal snowfall across all five themes (v3 Hybrid: fine powdery snow + Nakaya ice crystals).
+   Imported only by SeasonalSnow.astro.
+   Single fixed Retina <canvas class="site-snow"> driven by seasonal.mjs using pre-rendered
+   soft-feathered powder/flurry puffs + crisp Nakaya crystal sprites in the active theme's
+   --snow-ink color (zero soap-bubble outlines, zero giant bokeh orbs, zero CSS keyframe
+   recalc overhead on Ema's typing homepage). */
+
+.site-snow {
+  /* Default Light (Blank #fff paper + #000 accent bands; cool monochrome graphite-silver) */
+  --snow-ink: #86909b;
+  color: var(--snow-ink);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 35;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+
+/* Plain Light (#fff Song-serif); placed before Default Dark so Plain Dark inherits Default Dark. */
+html[data-theme="plain"] .site-snow {
+  --snow-ink: #9098a3;
+  opacity: .9;
+}
+
+/* Default Dark (Blank #141414 and Plain #121315) */
+html[data-color-mode="dark"] .site-snow {
+  --snow-ink: #e8edf2;
+}
+html[data-theme="plain"][data-color-mode="dark"] .site-snow {
+  opacity: 1;
+}
+
+/* Ema Light (#fbf7ef warm cream + sakura-wisteria silk) & Dark (#201f28 twilight) */
+html[data-theme="ema"] .site-snow { --snow-ink: #858cb0; }
+html[data-theme="ema"][data-color-mode="dark"] .site-snow { --snow-ink: #f0ecf9; }
+
+/* Endfield Light (#f4f4f2 / #fff industrial paper) & Dark (#191919 / #222) */
+html[data-theme="endfield"] .site-snow { --snow-ink: #838e98; }
+html[data-theme="endfield"][data-color-mode="dark"] .site-snow { --snow-ink: #e2e8ee; }
+
+/* Arknights Light (#eceae4 / #f7f6f2 archive paper) & Dark (#0d0f11 / #15181b terminal) */
+html[data-theme="arknights"] .site-snow { --snow-ink: #768f9c; }
+html[data-theme="arknights"][data-color-mode="dark"] .site-snow { --snow-ink: #e2f1f6; }
+
+/* Softer opacity on long-form article reading views (placed after theme scopes). */
+.site-snow[data-snow-density="article"] { opacity: .76; }
+html[data-theme="plain"] .site-snow[data-snow-density="article"] { opacity: .72; }
+
+/* Hard accessibility and print stops (zero paint before JS runs too). */
+html[data-motion-paused="true"] .site-snow { display: none; }
+@media (prefers-reduced-motion: reduce) { .site-snow { display: none; } }
+@media (forced-colors: active) { .site-snow { display: none; } }
+@media print { .site-snow { display: none; } }
+
+/* Temporary motion pause/play button in Blank and Plain headers while SEASONAL_SNOW_ENABLED is on.
+   Blank styles its tooltip on ::before so journal.css's ::after 44px tap target stays untouched;
+   Plain's .pl-tool is already 44x44px and styles its tooltip on ::after. */
+.site-snow-motion { position: relative; }
+.site-snow-motion[aria-disabled="true"] { cursor: default; color: var(--blank-muted); }
+.blank-icon-button.site-snow-motion::before {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 32px));
+  padding: 6px 10px;
+  background: var(--blank-ink);
+  color: var(--blank-paper);
+  font: 400 var(--blank-fs-xs, .75rem)/1.6 var(--blank-sans);
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+}
+.blank-icon-button.site-snow-motion:focus-visible::before { visibility: visible; }
+.pl-tool.site-snow-motion::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 32px));
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--blank-ink);
+  color: var(--blank-paper);
+  font: 400 var(--blank-fs-xs, .875rem)/1.5 var(--blank-sans);
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+}
+.pl-tool.site-snow-motion:focus-visible::after { visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  .blank-icon-button.site-snow-motion:hover::before,
+  .pl-tool.site-snow-motion:hover::after { visibility: visible; }
+  .blank-icon-button.site-snow-motion:hover { background: var(--blank-soft); }
+}
+
+/* Keep Blank's five 44px header controls inside a 360px phone viewport (including ja) without overflow. */
+@media (max-width: 420px) {
+  .blank-header-inner:has(.site-snow-motion) { width: calc(100% - 24px); column-gap: 6px; }
+  .blank-header-actions:has(.site-snow-motion) { gap: 4px; }
+  .blank-header-actions:has(.site-snow-motion) .site-language-menu > summary { min-width: 44px; justify-content: center; padding-inline: 5px; gap: 3px; }
+}

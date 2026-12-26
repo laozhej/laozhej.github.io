@@ -14,20 +14,37 @@
   --k-tint-gold: #f1e7d4;
   --k-tint-mint: #e2eee8;
   --k-terminal-bg: rgba(255, 253, 249, .96);
-  --k-terminal-ink: #533b4c;
+  --k-terminal-ink: #4a3444;
   --k-accent: #a64c77;
   --k-shadow: 0 14px 34px rgba(120, 72, 96, .12);
-  --k-cue-bg: rgba(255, 253, 249, .96);
+  --k-cue-bg: rgba(255, 253, 250, .70);
   --sb-paper: #fffdf9;
-  --sb-ink: rgba(84, 82, 102, .42);
-  --sb-ink-soft: rgba(84, 82, 102, .26);
-  --sb-dot: rgba(196, 160, 178, .38);
-  --sb-dot-lav: rgba(160, 152, 196, .32);
-  --sb-hatch: rgba(196, 182, 160, .34);
-  --sb-speed: rgba(120, 112, 150, .16);
-  --sb-bloom: rgba(246, 226, 233, .7);
-  --sb-bloom-core: rgba(199, 107, 146, .3);
-  --sb-petal: rgba(232, 160, 188, .45);
+  --sb-ink: rgba(84, 82, 102, .30);
+  --sb-ink-soft: rgba(84, 82, 102, .22);
+  /* Silky atmospheric breather washes (light: warm sunlit cream-pearl, whisper sakura & soft lavender). */
+  --sb-silk-blossom-a: #f8e2eb;
+  --sb-silk-blossom-b: #fcf2f5;
+  --sb-silk-blossom-c: #ece5f8;
+  --sb-silk-mist-a: #fcf4f6;
+  --sb-silk-mist-b: #f7e6ee;
+  --sb-silk-mist-c: #ece7f7;
+  --sb-silk-lav-a: #eae3f7;
+  --sb-silk-lav-b: #f7e6ee;
+  --sb-silk-lav-c: #fcf2ec;
+  --sb-silk-veil-a: #f8e4ec;
+  --sb-silk-veil-b: #fbf2f6;
+  --sb-silk-veil-c: #ebe5f7;
+  --sb-aura-rose: rgba(242, 182, 208, .50);
+  --sb-aura-lav: rgba(198, 186, 238, .48);
+  --sb-aura-pearl: rgba(255, 254, 250, .94);
+  --sb-sheen: rgba(255, 255, 253, .76);
+  --sb-sheen-peak: rgba(255, 255, 255, .96);
+  --sb-sheen-rose: rgba(238, 178, 206, .42);
+  --sb-sheen-lav: rgba(196, 184, 236, .42);
+  --sb-thread: rgba(255, 255, 255, .94);
+  --sb-thread-rose: rgba(206, 138, 172, .48);
+  --sb-petal-a: rgba(238, 168, 198, .66);
+  --sb-petal-b: rgba(226, 146, 180, .24);
   --ef-glow: #fde8ef;
   /* The still life (Codex's draft of the owner's art plan, chosen on 2026-11-27) takes its colours from
      the theme: ink lines at low strength, paper and ink-tinted fills, one small touch of the soft pink.
@@ -52,21 +69,38 @@ html[data-color-mode="dark"] #ema-stage {
   --k-tint-lav: #302d45;
   --k-tint-gold: #38322a;
   --k-tint-mint: #2a3632;
-  --k-terminal-bg: rgba(42, 40, 51, .82);
-  --k-terminal-ink: #ead5e2;
+  --k-terminal-bg: rgba(42, 38, 56, .42);
+  --k-terminal-ink: #f5e8f1;
   --k-accent: #f2aec8;
   --k-shadow: 0 14px 34px rgba(0, 0, 0, .35);
-  --k-cue-bg: rgba(42, 40, 51, .82);
+  --k-cue-bg: rgba(46, 40, 62, .40);
   --sb-paper: #433e54;
-  --sb-ink: rgba(232, 224, 244, .34);
-  --sb-ink-soft: rgba(220, 214, 236, .22);
-  --sb-dot: rgba(242, 174, 200, .2);
-  --sb-dot-lav: rgba(195, 185, 236, .18);
-  --sb-hatch: rgba(220, 214, 236, .11);
-  --sb-speed: rgba(220, 214, 236, .1);
-  --sb-bloom: rgba(122, 76, 99, .5);
-  --sb-bloom-core: rgba(242, 174, 200, .5);
-  --sb-petal: rgba(242, 174, 200, .4);
+  --sb-ink: rgba(232, 224, 244, .26);
+  --sb-ink-soft: rgba(220, 214, 236, .18);
+  /* Silky atmospheric breather washes (dark: velvety moonlit twilight plum, rose-silk & midnight iris). */
+  --sb-silk-blossom-a: #3a2b3f;
+  --sb-silk-blossom-b: #2c283d;
+  --sb-silk-blossom-c: #262336;
+  --sb-silk-mist-a: #292539;
+  --sb-silk-mist-b: #332a40;
+  --sb-silk-mist-c: #27253a;
+  --sb-silk-lav-a: #2c2842;
+  --sb-silk-lav-b: #362c44;
+  --sb-silk-lav-c: #2a263b;
+  --sb-silk-veil-a: #372c42;
+  --sb-silk-veil-b: #2e2a41;
+  --sb-silk-veil-c: #282438;
+  --sb-aura-rose: rgba(242, 174, 200, .17);
+  --sb-aura-lav: rgba(186, 174, 238, .15);
+  --sb-aura-pearl: rgba(240, 224, 248, .10);
+  --sb-sheen: rgba(244, 226, 248, .11);
+  --sb-sheen-peak: rgba(255, 240, 250, .16);
+  --sb-sheen-rose: rgba(242, 174, 200, .15);
+  --sb-sheen-lav: rgba(195, 185, 236, .13);
+  --sb-thread: rgba(255, 242, 250, .24);
+  --sb-thread-rose: rgba(242, 174, 200, .28);
+  --sb-petal-a: rgba(246, 186, 212, .52);
+  --sb-petal-b: rgba(212, 146, 182, .14);
   --ef-glow: #4a3445;
 }
 
@@ -103,7 +137,7 @@ html[data-color-mode="dark"] #ema-stage .k-scene::after {
   background-image: url("/themes/ema/cherry-blossom/dark.svg");
 }
 #ema-stage .k-camera { position: absolute; inset: -24px; }
-#ema-stage .k-back { position: absolute; inset: 0; backface-visibility: hidden; opacity: .9; --sb-focus: 54.5% 57%; --sb-reach: 23% 54%; }
+#ema-stage .k-back { position: absolute; inset: 0; backface-visibility: hidden; opacity: .94; --sb-focus: 54.5% 57%; --sb-reach: 23% 54%; }
 /* The panels thin out around Ema: lower contrast and density right behind her, full strength at the sides. */
 #ema-stage .sb {
   display: block; width: 100%; height: 100%;
@@ -124,14 +158,36 @@ html[data-color-mode="dark"] #ema-stage .sb .sb-art {
   mix-blend-mode: multiply;
   filter: contrast(.92) brightness(.96) saturate(.95);
 }
-#ema-stage .sb .sb-frame { fill: none; stroke: var(--sb-ink); stroke-width: 2.2; stroke-linejoin: round; }
-#ema-stage .sb .sb-dot { fill: var(--sb-dot); }
-#ema-stage .sb .sb-dot-lav { fill: var(--sb-dot-lav); }
-#ema-stage .sb .sb-hatch { stroke: var(--sb-hatch); stroke-width: 1.5; }
-#ema-stage .sb .sb-speed path { stroke: var(--sb-speed); stroke-width: 1.4; }
-#ema-stage .sb .sb-bloom path { fill: var(--sb-bloom); stroke: var(--sb-ink-soft); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-#ema-stage .sb .sb-core { fill: var(--sb-bloom-core); }
-#ema-stage .sb .sb-petal path { fill: var(--sb-petal); }
+#ema-stage .sb .sb-frame { fill: none; stroke: var(--sb-ink); stroke-width: 1.7; stroke-linejoin: round; }
+#ema-stage .sb .sb-s-blossom-a { stop-color: var(--sb-silk-blossom-a); }
+#ema-stage .sb .sb-s-blossom-b { stop-color: var(--sb-silk-blossom-b); }
+#ema-stage .sb .sb-s-blossom-c { stop-color: var(--sb-silk-blossom-c); }
+#ema-stage .sb .sb-s-mist-a { stop-color: var(--sb-silk-mist-a); }
+#ema-stage .sb .sb-s-mist-b { stop-color: var(--sb-silk-mist-b); }
+#ema-stage .sb .sb-s-mist-c { stop-color: var(--sb-silk-mist-c); }
+#ema-stage .sb .sb-s-lav-a { stop-color: var(--sb-silk-lav-a); }
+#ema-stage .sb .sb-s-lav-b { stop-color: var(--sb-silk-lav-b); }
+#ema-stage .sb .sb-s-lav-c { stop-color: var(--sb-silk-lav-c); }
+#ema-stage .sb .sb-s-veil-a { stop-color: var(--sb-silk-veil-a); }
+#ema-stage .sb .sb-s-veil-b { stop-color: var(--sb-silk-veil-b); }
+#ema-stage .sb .sb-s-veil-c { stop-color: var(--sb-silk-veil-c); }
+#ema-stage .sb .sb-s-aura-rose { stop-color: var(--sb-aura-rose); }
+#ema-stage .sb .sb-s-aura-lav { stop-color: var(--sb-aura-lav); }
+#ema-stage .sb .sb-s-aura-pearl { stop-color: var(--sb-aura-pearl); }
+#ema-stage .sb .sb-s-sheen { stop-color: var(--sb-sheen); }
+#ema-stage .sb .sb-s-sheen-peak { stop-color: var(--sb-sheen-peak); }
+#ema-stage .sb .sb-s-sheen-rose { stop-color: var(--sb-sheen-rose); }
+#ema-stage .sb .sb-s-sheen-lav { stop-color: var(--sb-sheen-lav); }
+#ema-stage .sb .sb-s-thread { stop-color: var(--sb-thread); }
+#ema-stage .sb .sb-s-thread-rose { stop-color: var(--sb-thread-rose); }
+#ema-stage .sb .sb-s-petal-a { stop-color: var(--sb-petal-a); }
+#ema-stage .sb .sb-s-petal-b { stop-color: var(--sb-petal-b); }
+#ema-stage .sb .sb-ribbon { opacity: .66; }
+#ema-stage .sb .sb-ribbon-b { opacity: .54; }
+#ema-stage .sb .sb-ribbon-c { opacity: .48; }
+#ema-stage .sb .sb-thread { fill: none; stroke-width: .9; stroke-linecap: round; opacity: .72; }
+#ema-stage .sb .sb-thread-soft { stroke-width: .7; opacity: .52; }
+#ema-stage .sb .sb-petal path { fill: url(#sb-petal-fill); }
 #ema-stage .sb .sb-still :is(path, rect, ellipse) { stroke: var(--sb-still-line); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
 #ema-stage .sb .sb-still .sb-still-paper { fill: var(--sb-still-paper); }
 #ema-stage .sb .sb-still .sb-still-cover { fill: var(--sb-still-cover); }
@@ -140,29 +196,49 @@ html[data-color-mode="dark"] #ema-stage .sb .sb-art {
 #ema-stage .sb .sb-still .sb-still-pink { fill: var(--sb-still-pink); stroke: none; }
 #ema-stage .sb .sb-still :is(.sb-still-rule, .sb-still-rule *) { fill: none; stroke: var(--sb-still-rule); stroke-width: 1; }
 #ema-stage .sb .sb-still .sb-still-line { fill: none; }
-/* The window light (Codex's draft): one slanted patch of paper light from the viewer's upper left, with
-   the faint cross of a window's bars, fading out at its edges. Static; it stays put when the poses
-   change, and lies behind every content and character layer. */
+/* The window light and soft ambient glass backlight: one slanted patch of window light from the upper left,
+   paired with a gentle sakura-lavender bloom behind the copy and terminal so the frosted glass refracts real light.
+   Static; stays put when poses change, and lies behind every content and character layer. */
 #ema-stage .k-window-light {
   position: absolute; inset: 0; pointer-events: none;
 }
 #ema-stage .k-window-light::before {
-  content: ""; position: absolute; left: 19%; top: -8%; width: 29%; height: 34%;
-  transform: skewX(22deg); transform-origin: 0 0;
+  content: ""; position: absolute; left: 14%; top: -10%; width: 36%; height: 52%;
+  transform: skewX(20deg); transform-origin: 0 0;
   background:
-    linear-gradient(90deg, transparent 46%, color-mix(in srgb, var(--blank-ink) 4%, transparent) 48% 51%, transparent 53%),
-    linear-gradient(180deg, transparent 48%, color-mix(in srgb, var(--blank-ink) 4%, transparent) 50% 53%, transparent 55%),
-    color-mix(in srgb, var(--sb-paper) 12%, transparent);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 24%, transparent 72%);
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 24%, transparent 72%);
+    linear-gradient(90deg, transparent 46%, rgba(67, 72, 97, .04) 48% 51%, transparent 53%),
+    linear-gradient(180deg, transparent 48%, rgba(67, 72, 97, .04) 50% 53%, transparent 55%),
+    linear-gradient(155deg, rgba(255, 253, 248, .50) 0%, rgba(255, 248, 246, .26) 54%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 22%, transparent 74%);
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 22%, transparent 74%);
+}
+html[data-color-mode="dark"] #ema-stage .k-window-light::before {
+  background:
+    linear-gradient(90deg, transparent 46%, rgba(255, 240, 248, .05) 48% 51%, transparent 53%),
+    linear-gradient(180deg, transparent 48%, rgba(255, 240, 248, .05) 50% 53%, transparent 55%),
+    linear-gradient(155deg, rgba(244, 202, 226, .14) 0%, rgba(195, 185, 236, .08) 50%, transparent 82%);
+  mix-blend-mode: screen;
+}
+#ema-stage .k-window-light::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 34% 40% at 22% 54%, rgba(251, 224, 236, .34) 0%, rgba(232, 226, 248, .18) 52%, transparent 100%);
+}
+html[data-color-mode="dark"] #ema-stage .k-window-light::after {
+  background: radial-gradient(ellipse 34% 40% at 22% 54%, rgba(242, 174, 200, .11) 0%, rgba(195, 185, 236, .06) 52%, transparent 100%);
+  mix-blend-mode: screen;
 }
 #ema-stage .sb .sb-line :is(rect, path) { fill: none; stroke: var(--sb-ink-soft); stroke-width: 1.8; stroke-linecap: round; }
-/* A paper veil keeps the identity text readable and lets the stage fade into the page. */
+/* A translucent paper veil keeps the identity text readable while letting the storyboard breathe through. */
 #ema-stage .k-veil {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    radial-gradient(ellipse 35% 47% at 21% 44%, color-mix(in srgb, var(--blank-paper) 92%, transparent), color-mix(in srgb, var(--blank-paper) 54%, transparent) 62%, transparent 100%),
-    linear-gradient(180deg, transparent 78%, color-mix(in srgb, var(--blank-paper) 78%, transparent) 94%, var(--blank-paper) 100%);
+    radial-gradient(ellipse 38% 50% at 21% 45%, color-mix(in oklab, var(--blank-paper) 64%, transparent), color-mix(in oklab, var(--blank-paper) 34%, transparent) 58%, transparent 100%),
+    linear-gradient(180deg, transparent 78%, color-mix(in oklab, var(--blank-paper) 78%, transparent) 94%, var(--blank-paper) 100%);
+}
+html[data-color-mode="dark"] #ema-stage .k-veil {
+  background:
+    radial-gradient(ellipse 38% 50% at 21% 45%, color-mix(in oklab, var(--blank-paper) 54%, transparent), color-mix(in oklab, var(--blank-paper) 26%, transparent) 58%, transparent 100%),
+    linear-gradient(180deg, transparent 78%, color-mix(in oklab, var(--blank-paper) 78%, transparent) 94%, var(--blank-paper) 100%);
 }
 
 /* Ema: the full-height front layer, bottom-anchored at the centre of the stage. */
@@ -203,7 +279,10 @@ html[data-color-mode="dark"] #ema-stage .sb .sb-art {
   opacity: var(--copy-opacity, 1);
   transform: translateY(calc(var(--k-lift) + (1 - var(--copy-opacity, 1)) * -30px));
   transition: opacity 220ms ease, transform 220ms ease;
-  text-shadow: 0 1px 8px var(--k-glow), 0 0 16px var(--k-glow);
+  text-shadow: 0 1px 10px rgba(255, 253, 249, .9);
+}
+html[data-color-mode="dark"] #ema-stage .k-copy {
+  text-shadow: 0 1px 12px rgba(18, 16, 26, .52), 0 0 20px rgba(242, 174, 200, .08);
 }
 #ema-stage :is(.k-eyebrow, .k-kicker) {
   display: inline-flex; align-items: center; gap: 8px; margin: 0;
@@ -215,44 +294,90 @@ html[data-color-mode="dark"] #ema-stage .sb .sb-art {
   content: ""; flex: none; width: 8px; height: 8px; border: 2px solid var(--ema-blush); border-radius: 2px;
   background: #e59ab7; box-shadow: 3px 3px 0 var(--ema-lav-wash); transform: rotate(-12deg);
 }
+#ema-stage .k-eyebrow::before {
+  background: linear-gradient(135deg, #f8c6da, #df89ac);
+  box-shadow: 0 0 10px rgba(242, 174, 200, .42), 2px 2px 0 color-mix(in oklab, var(--ema-lav-wash) 70%, transparent);
+}
 #ema-stage .k-title {
   margin: 0; font: 400 66px/1.02 var(--ema-title-font); letter-spacing: 0; color: var(--blank-ink);
-  text-shadow: none; filter: drop-shadow(3px 4px 0 var(--k-title-shadow)) drop-shadow(0 1px 8px var(--k-glow));
+  text-shadow: 2px 3px 0 rgba(239, 197, 211, .72), 0 1px 10px rgba(255, 253, 249, .88), 0 0 22px rgba(255, 253, 249, .62);
+}
+html[data-color-mode="dark"] #ema-stage .k-title {
+  color: #f7f3fa;
+  text-shadow: 0 1px 0 rgba(255, 246, 252, .20), 2px 3px 0 rgba(168, 92, 130, .42), 0 0 22px rgba(242, 174, 200, .22), 0 2px 14px rgba(18, 16, 26, .55);
 }
 /* The owner's name in the CJK serif, the alias in the wordmark face. */
 #ema-stage .k-title--name { font: 600 calc(var(--k-name-size, 72px) * var(--k-name-scale, 1))/1.12 var(--blank-serif); letter-spacing: .04em; }
-#ema-stage .k-title-alias { font: 400 .6em/1 var(--ema-title-font); letter-spacing: 0; color: var(--ema-pink); white-space: nowrap; }
+#ema-stage .k-title-alias {
+  display: inline-block; font: 400 .6em/1 var(--ema-title-font); letter-spacing: 0; color: var(--ema-pink); white-space: pre;
+  text-shadow: 2px 3px 0 rgba(239, 197, 211, .64), 0 0 14px rgba(255, 253, 249, .76);
+}
+html[data-color-mode="dark"] #ema-stage .k-title-alias {
+  color: #f6bbd2;
+  text-shadow: 2px 3px 0 rgba(118, 56, 88, .42), 0 0 18px rgba(242, 174, 200, .34);
+}
 html:lang(en) #ema-stage { --k-name-scale: .8; }
 html:lang(en) #ema-stage .k-title--name { font-family: var(--ema-title-font); font-weight: 400; line-height: 1.06; letter-spacing: 0; }
 #ema-stage .k-diary { margin: 16px 0 0; font: 500 var(--blank-fs-md, 16px)/1.9 var(--blank-serif); letter-spacing: .04em; color: var(--blank-ink); }
 #ema-stage .k-terminal {
+  position: relative; overflow: hidden; isolation: isolate;
   display: grid; gap: 8px; width: 396px; max-width: 100%; min-height: 76px;
   margin: 20px 0 0; padding: 10px 14px 12px;
-  border: 1px solid color-mix(in srgb, var(--ema-pink-soft) 78%, var(--blank-line)); border-radius: 12px;
-  background: color-mix(in srgb, var(--k-terminal-bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(12px) saturate(1.18); backdrop-filter: blur(12px) saturate(1.18);
-  box-shadow: 5px 6px 0 color-mix(in srgb, var(--k-tint-pink) 85%, transparent), 0 12px 28px rgba(120, 72, 96, .12);
+  border: 1px solid rgba(255, 255, 255, .82); border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 253, 250, .58) 0%, rgba(252, 246, 242, .46) 58%, rgba(248, 238, 244, .52) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.55) brightness(1.03);
+  backdrop-filter: blur(18px) saturate(1.55) brightness(1.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .94), inset 0 -1px 0 rgba(156, 72, 114, .08), 0 0 0 1px rgba(156, 72, 114, .12), 0 10px 28px rgba(120, 72, 96, .10), 0 2px 6px rgba(96, 74, 60, .06);
   font: var(--blank-fs-sm, 13px)/1.6 var(--blank-mono); color: var(--k-terminal-ink); text-shadow: none;
 }
 html[data-color-mode="dark"] #ema-stage .k-terminal {
-  border-color: color-mix(in srgb, var(--ema-pink-soft) 72%, var(--blank-line));
-  box-shadow: 5px 6px 0 color-mix(in srgb, var(--k-tint-pink) 92%, transparent), 0 14px 30px rgba(0, 0, 0, .38);
+  border-color: rgba(255, 232, 244, .20);
+  background: linear-gradient(145deg, rgba(58, 52, 78, .36) 0%, rgba(36, 32, 50, .44) 55%, rgba(48, 36, 56, .38) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(1.6) brightness(1.06);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 250, .28), inset 0 -1px 0 rgba(242, 174, 200, .09), 0 12px 32px rgba(10, 8, 18, .34), 0 2px 10px rgba(242, 174, 200, .08);
+}
+#ema-stage .k-terminal::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .96) 0%, rgba(239, 197, 211, .45) 48%, rgba(214, 205, 236, .30) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+html[data-color-mode="dark"] #ema-stage .k-terminal::before {
+  background: linear-gradient(135deg, rgba(255, 242, 249, .45) 0%, rgba(242, 174, 200, .14) 40%, rgba(195, 185, 236, .06) 72%, rgba(255, 236, 246, .20) 100%);
+}
+#ema-stage .k-terminal::after {
+  content: ""; position: absolute; inset: -20% auto -20% 0; width: 42%; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .36) 46%, rgba(255, 236, 246, .52) 52%, transparent 100%);
+}
+html[data-color-mode="dark"] #ema-stage .k-terminal::after {
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 242, 250, .14) 46%, rgba(242, 174, 200, .24) 52%, transparent 100%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #ema-stage .k-terminal { background: rgba(255, 253, 249, .92); }
+  html[data-color-mode="dark"] #ema-stage .k-terminal { background: rgba(34, 31, 46, .88); }
+}
+@media (forced-colors: active) {
+  #ema-stage .k-terminal::before, #ema-stage .k-terminal::after { display: none; }
 }
 #ema-stage .k-terminal-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding-bottom: 7px; border-bottom: 1px dashed color-mix(in srgb, var(--ema-pink-soft) 68%, var(--blank-line));
+  padding-bottom: 7px; border-bottom: 1px solid rgba(156, 72, 114, .14);
 }
+html[data-color-mode="dark"] #ema-stage .k-terminal-bar { border-bottom-color: rgba(255, 228, 242, .14); }
 #ema-stage .k-terminal-dots { display: inline-flex; gap: 6px; }
-#ema-stage .k-terminal-dots i { width: 8px; height: 8px; border-radius: 50%; background: #f2a7c3; }
-#ema-stage .k-terminal-dots i:nth-child(2) { background: #9fd2f5; }
-#ema-stage .k-terminal-dots i:nth-child(3) { background: #a7d8bf; }
+#ema-stage .k-terminal-dots i { width: 8px; height: 8px; border-radius: 50%; background: #f2a7c3; color: #f2a7c3; }
+#ema-stage .k-terminal-dots i:nth-child(2) { background: #9fd2f5; color: #9fd2f5; }
+#ema-stage .k-terminal-dots i:nth-child(3) { background: #a7d8bf; color: #a7d8bf; }
+html[data-color-mode="dark"] #ema-stage .k-terminal-dots i { box-shadow: 0 0 8px color-mix(in oklab, currentColor 55%, transparent); }
 #ema-stage .k-terminal-tag { font: 600 10.5px/1 var(--blank-mono); letter-spacing: .06em; color: var(--blank-muted); }
+html[data-color-mode="dark"] #ema-stage .k-terminal-tag { color: #d2cbe0; }
 #ema-stage .k-terminal-row { display: flex; align-items: flex-start; gap: 7px; min-height: 22px; }
 #ema-stage .k-terminal-prompt { flex: none; font-weight: 700; color: var(--ema-lav); }
 #ema-stage .k-terminal svg { flex: none; margin-top: 2px; color: var(--k-accent); }
 /* All lines share one grid cell: the invisible ones hold the height of the longest, so the copy above
-   never jumps while a line wraps or is erased. */
-#ema-stage .k-line { display: grid; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+   never jumps while a line wraps or is erased. Containment isolates typing ticks from the frosted shell. */
+#ema-stage .k-line { display: grid; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; contain: layout style; }
 #ema-stage .k-line > * { grid-area: 1 / 1; }
 #ema-stage .k-ghost { visibility: hidden; }
 #ema-stage .k-caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 2px; vertical-align: -.2em; background: #e59ab7; animation: k-blink 1.05s steps(1, end) infinite; }
@@ -269,9 +394,19 @@ html[data-color-mode="dark"] #ema-stage .k-terminal {
      identity text): longer hints and pose names grow it downwards, so its top never jumps between poses
      or locales and never reaches the notebook drawn above it. */
   translate: 0 calc(var(--k-lift) - 72px);
-  background: var(--k-card); border: 1px solid var(--ema-line-strong); border-radius: 4px;
-  box-shadow: 6px 7px 0 var(--k-tint-lav);
+  background: linear-gradient(150deg, rgba(255, 253, 250, .72), rgba(252, 246, 242, .58));
+  border: 1px solid rgba(255, 255, 255, .82); border-radius: 10px;
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 0 0 1px rgba(156, 72, 114, .10), 0 10px 26px rgba(120, 72, 96, .10);
   opacity: var(--copy-opacity, 1); transition: opacity 220ms ease;
+}
+html[data-color-mode="dark"] #ema-stage .k-theatre {
+  background: linear-gradient(150deg, rgba(56, 50, 76, .48), rgba(34, 30, 48, .54));
+  border-color: rgba(255, 232, 244, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 250, .24), 0 12px 28px rgba(10, 8, 18, .36);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #ema-stage .k-theatre { background: var(--k-card); }
 }
 #ema-stage .k-theatre[hidden] { display: none; }
 #ema-stage .k-theatre-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; color: var(--blank-ink); }
@@ -316,11 +451,19 @@ html[data-color-mode="dark"] #ema-stage .k-terminal {
 #ema-stage .k-note-open[hidden] { display: none; }
 #ema-stage .k-cue {
   position: absolute; z-index: 5; left: var(--k-ema-x, 50%); bottom: 20px; translate: -50% 0;
-  display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 13px;
-  border: 1px solid var(--blank-line); border-radius: 6px; background: var(--k-cue-bg); color: var(--k-accent);
+  display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, .82); border-radius: 999px; background: var(--k-cue-bg); color: var(--ema-pink);
   font: 700 var(--blank-fs-xs, 12px)/1 var(--blank-mono); white-space: nowrap; text-decoration: none;
-  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 0 0 1px rgba(156, 72, 114, .12), 0 6px 18px rgba(120, 72, 96, .10);
   opacity: var(--cue-opacity, 1); transition: opacity 220ms ease;
+}
+html[data-color-mode="dark"] #ema-stage .k-cue {
+  border-color: rgba(255, 232, 244, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 250, .22), 0 8px 22px rgba(10, 8, 18, .32);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #ema-stage .k-cue { background: var(--k-card); }
 }
 #ema-stage .k-cue-arrows { display: inline-flex; gap: 1px; font-size: 17px; font-weight: 900; }
 #ema-stage .k-cue-arrows i { display: inline-block; font-style: normal; transform: rotate(90deg); animation: k-arrow 1.5s ease-in-out infinite; }
@@ -702,7 +845,7 @@ html:has(#ema-stage .ema-notice[open]) { overflow: hidden; }
 @keyframes k-blink { 50% { opacity: 0; } }
 /* The three arrows (already staggered) now swell and fade in a slow wave instead of switching on and off. */
 @keyframes k-arrow { 0%, 100% { opacity: .3; } 35% { opacity: 1; } }
-@keyframes k-terminal-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
+@keyframes k-terminal-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -.25rem, 0); } }
 
 @media (hover: hover) and (pointer: fine) {
   #ema-stage :is(.k-theatre-buttons button, .k-rail-arrows button:not(:disabled), .x):hover { border-color: var(--ema-pink); background: var(--ema-blush); }
@@ -715,7 +858,7 @@ html:has(#ema-stage .ema-notice[open]) { overflow: hidden; }
 
 /* Short windows: the identity text rises, so the light stays above it. */
 @media (max-height: 720px) {
-  #ema-stage .k-window-light::before { top: -10%; height: 30%; }
+  #ema-stage .k-window-light::before { top: -10%; height: 42%; }
   #ema-stage .k-scene::after {
     top: 64px; width: min(18vw, 15svh); transform: translateX(-16%);
   }
@@ -749,7 +892,7 @@ html:has(#ema-stage .ema-notice[open]) { overflow: hidden; }
     top: auto; right: auto; left: 50%; bottom: var(--k-theatre-bottom); translate: -50% 0;
     grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kicker buttons" "status buttons" "hint hint";
     align-items: center; width: min(360px, calc(100% - 32px)); gap: 0 10px; padding: 10px 10px 8px 14px;
-    border-radius: 16px; box-shadow: 4px 5px 0 var(--k-tint-lav);
+    border-radius: 16px;
   }
   #ema-stage .k-theatre .k-kicker { grid-area: kicker; }
   #ema-stage .k-theatre-status { grid-area: status; }
@@ -760,8 +903,13 @@ html:has(#ema-stage .ema-notice[open]) { overflow: hidden; }
   #ema-stage .k-back { --sb-focus: 50% 66%; --sb-reach: 48% 42%; }
   #ema-stage .k-veil {
     background:
-      linear-gradient(180deg, color-mix(in srgb, var(--blank-paper) 74%, transparent) 0%, color-mix(in srgb, var(--blank-paper) 56%, transparent) 26%, transparent 46%),
-      linear-gradient(180deg, transparent 78%, color-mix(in srgb, var(--blank-paper) 78%, transparent) 94%, var(--blank-paper) 100%);
+      linear-gradient(180deg, color-mix(in oklab, var(--blank-paper) 64%, transparent) 0%, color-mix(in oklab, var(--blank-paper) 42%, transparent) 26%, transparent 46%),
+      linear-gradient(180deg, transparent 78%, color-mix(in oklab, var(--blank-paper) 78%, transparent) 94%, var(--blank-paper) 100%);
+  }
+  html[data-color-mode="dark"] #ema-stage .k-veil {
+    background:
+      linear-gradient(180deg, color-mix(in oklab, var(--blank-paper) 58%, transparent) 0%, color-mix(in oklab, var(--blank-paper) 36%, transparent) 26%, transparent 46%),
+      linear-gradient(180deg, transparent 78%, color-mix(in oklab, var(--blank-paper) 78%, transparent) 94%, var(--blank-paper) 100%);
   }
   #ema-stage .k-scene::after {
     top: 70px; width: clamp(102px, 27vw, 150px); transform: translateX(-32%);
@@ -861,30 +1009,41 @@ html[data-motion-paused="true"] #ema-stage :is(.k-caret, .k-cue-arrows i) { anim
 html[data-motion-paused="true"] #ema-stage :is(.k-rain-again, .k-rain-again svg, .k-rail-arrows button, .k-rail-viewport::before, .k-rail-viewport::after) { transition: none; }
 html[data-motion-paused="true"] #ema-stage .k-rain-again:active { transform: none; }
 
-/* Motion (2026-11-27, owner's request to add and refine motion).
-   First full visit: the paper fades up, Ema rises, then the words follow one line at a time. The attribute
-   comes from EmaLayout and is gone after two seconds; on in-site navigation the page transition does this. */
-@keyframes k-intro-fade { from { opacity: 0; } }
-@keyframes k-intro-figure { from { opacity: .35; translate: 0 26px; } }
-@keyframes k-intro-rise { from { opacity: 0; translate: 0 16px; } }
+/* Motion (2026-11-27, owner's request to add and refine motion; optical ink-focus wake & glass glint, 2026-12-25).
+   First full visit: the paper settles, Ema rises, then the eyebrow, title, sakura alias, diary, and frosted glass
+   elements arrive in an optical focus wake (rem lengths keep fluid-px from injecting var(--site-px) into keyframes).
+   The attribute comes from EmaLayout and is gone after two seconds; on in-site navigation the page transition does this. */
+@keyframes k-intro-fade { from { opacity: 0; scale: 1.018; } }
+@keyframes k-intro-figure { from { opacity: .28; translate: 0 1.375rem; } }
+@keyframes k-intro-eyebrow { from { opacity: 0; translate: -.375rem .375rem; filter: blur(.1875rem); } to { opacity: 1; translate: 0 0; filter: none; } }
+@keyframes k-intro-title { from { opacity: 0; translate: 0 .875rem; scale: .985; filter: blur(.5rem) brightness(1.08); } to { opacity: 1; translate: 0 0; scale: 1; filter: none; } }
+@keyframes k-intro-alias { from { opacity: 0; translate: -.5rem .25rem; filter: blur(.375rem) saturate(.45); } to { opacity: 1; translate: 0 0; filter: none; } }
+@keyframes k-intro-rise { from { opacity: 0; translate: 0 .75rem; filter: blur(.25rem); } to { opacity: 1; translate: 0 0; filter: none; } }
+@keyframes k-intro-glass { from { opacity: 0; transform: translate3d(0, 1rem, 0) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes k-intro-glint { 0% { opacity: 0; transform: translate3d(-120%, 0, 0) skewX(-18deg); } 22% { opacity: 1; } 100% { opacity: 0; transform: translate3d(240%, 0, 0) skewX(-18deg); } }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-back { animation: k-intro-fade 900ms ease-out backwards; }
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-frames { animation: k-intro-figure 1000ms cubic-bezier(.22, 1, .36, 1) 80ms backwards; }
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage :is(.k-copy > *, .k-theatre, .k-cue) { animation: k-intro-rise 700ms cubic-bezier(.22, 1, .36, 1) backwards; }
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-copy > :nth-child(1) { animation-delay: 240ms; }
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-copy > :nth-child(2) { animation-delay: 320ms; }
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-copy > :nth-child(3) { animation-delay: 400ms; }
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-copy > :nth-child(n+4) { animation-delay: 480ms; }
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-theatre { animation-delay: 560ms; }
-  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-cue { animation-delay: 720ms; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-back { animation: k-intro-fade 820ms var(--blank-ease) backwards; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-frames { animation: k-intro-figure 900ms var(--blank-ease) 60ms backwards; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-eyebrow { animation: k-intro-eyebrow 480ms var(--blank-ease) 180ms backwards; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-title { animation: k-intro-title 740ms var(--blank-ease) 250ms backwards; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-title-alias { animation: k-intro-alias 640ms var(--blank-ease) 390ms backwards; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-diary { animation: k-intro-rise 580ms var(--blank-ease) 440ms backwards; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-terminal { animation: k-intro-glass 620ms var(--blank-ease) 540ms backwards; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-terminal::after { animation: k-intro-glint 720ms var(--blank-ease) 760ms both; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-theatre { animation: k-intro-glass 560ms var(--blank-ease) 600ms backwards; }
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-cue { animation: k-intro-glass 540ms var(--blank-ease) 700ms backwards; }
   html:not([data-intro]):not([data-motion-paused="true"]) #ema-stage .k-terminal { animation: k-terminal-float 5.2s ease-in-out infinite; }
+}
+/* On fine-pointer desktop viewports the theatre stays hover-hidden until pointed at; never flash it during intro. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1101px), (hover: hover) and (pointer: fine) and (min-width: 761px) and (orientation: landscape) {
+  html[data-intro]:not([data-motion-paused="true"]) #ema-stage .k-theatre { animation: none; }
 }
 
 /* Contents leaves lift towards the pointer and their coloured shadow deepens, as the game cabinets do. */
 @media (hover: hover) and (pointer: fine) {
   #ema-stage .k-terminal { transition: border-color 180ms ease, box-shadow 220ms var(--blank-ease); }
-  #ema-stage .k-terminal:hover { border-color: color-mix(in srgb, var(--ema-pink) 56%, var(--ema-line-strong)); box-shadow: 7px 8px 0 color-mix(in srgb, var(--k-tint-pink) 95%, transparent), 0 16px 32px rgba(120, 72, 96, .16); }
-  html[data-color-mode="dark"] #ema-stage .k-terminal:hover { box-shadow: 7px 8px 0 color-mix(in srgb, var(--k-tint-pink) 95%, transparent), 0 16px 34px rgba(0, 0, 0, .44); }
+  #ema-stage .k-terminal:hover { border-color: rgba(255, 255, 255, .96); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(156, 72, 114, .14), 0 0 0 1px rgba(156, 72, 114, .22), 0 14px 32px rgba(120, 72, 96, .15), 0 2px 10px rgba(242, 174, 200, .16); }
+  html[data-color-mode="dark"] #ema-stage .k-terminal:hover { border-color: rgba(255, 232, 244, .34); box-shadow: inset 0 1px 0 rgba(255, 244, 250, .38), inset 0 -1px 0 rgba(242, 174, 200, .16), 0 16px 36px rgba(10, 8, 18, .44), 0 2px 16px rgba(242, 174, 200, .18); }
   #ema-stage .k-leaf { transition: translate 260ms cubic-bezier(.22, 1, .36, 1), box-shadow 260ms cubic-bezier(.22, 1, .36, 1), border-color 200ms ease; }
   #ema-stage .k-leaf:hover { translate: 0 -4px; box-shadow: 9px 11px 0 var(--leaf-tint); border-color: color-mix(in srgb, var(--ema-pink) 46%, var(--ema-line-strong)); }
   html[data-motion-paused="true"] #ema-stage .k-leaf:hover { translate: none; }

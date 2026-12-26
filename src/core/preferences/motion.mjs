@@ -41,12 +41,14 @@ export function mountMotionPreference(doc, win) {
   const restore = () => { userPaused = readMotionPreference(win); apply(); };
   const storage = (event) => { if (event.key === MOTION_STORAGE_KEY || event.key === null) restore(); };
   buttons.forEach((button) => button.addEventListener("click", toggle));
+  doc.addEventListener("site:motion-toggle", toggle);
   media.addEventListener("change", apply);
   win.addEventListener("storage", storage);
   win.addEventListener("pageshow", restore);
   apply();
   return () => {
     buttons.forEach((button) => button.removeEventListener("click", toggle));
+    doc.removeEventListener("site:motion-toggle", toggle);
     media.removeEventListener("change", apply);
     win.removeEventListener("storage", storage);
     win.removeEventListener("pageshow", restore);

@@ -26,6 +26,7 @@ import SocialLinks from "@/core/components/SocialLinks.astro";
 import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
 import FontLinks from "@/core/fonts/FontLinks.astro";
 import CommandPalette from "@/core/components/CommandPalette.astro";
+import SeasonalSnow from "@/core/components/SeasonalSnow.astro";
 import { sectionWords } from "../lib/sections.mjs";
 const { locale, t } = getI18n(Astro.url.pathname);
 const href = (path: string) => getThemePath("arknights", path, locale);
@@ -126,6 +127,7 @@ const host = Astro.site?.host ?? "";
       <div class="ak-footer-bottom"><SiteAttribution /><a href={href("/credits/")}>{t("footer.credits")}</a><a href="#arknights-main" data-site-top>{t("footer.top")} ↑</a></div>
     </footer>
     <ThemeSwitcher floating />
+    <SeasonalSnow />
     <CommandPalette />
     <script>
       import { registerThemeRuntime } from "@/core/themes/runtime.mjs";

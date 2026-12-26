@@ -116,6 +116,18 @@ html[data-theme="plain"] {
   .site-theme-dock { right: 24px; bottom: 24px; }
   .site-theme-dock summary { width: 46px; height: 46px; border-radius: 50%; background: var(--pl-bg); color: var(--pl-mid); box-shadow: 0 0 0 1px var(--pl-line); transition: color .15s ease; }
   .site-theme-dock :is(.site-theme-title, .site-theme-no) { display: none; }
+  /* Subtle frosted chrome where supported: photos scrolling beneath softly tint the bar and theme dock.
+     Applied directly to .pl-header (which has view-transition-name, creating a backdrop root);
+     .site-language-options stays opaque inside that root while the outer theme dock blurs cleanly. */
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .pl-header,
+    .site-theme-options,
+    .site-theme-dock summary {
+      background: color-mix(in oklab, var(--pl-bg) 82%, transparent);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      backdrop-filter: blur(14px) saturate(1.4);
+    }
+  }
 
   /* Homepage: one paragraph. */
   .pl-say { padding-top: clamp(48px, 10vh, 120px); font-size: var(--pl-f5); line-height: 1.9; word-break: keep-all; overflow-wrap: anywhere; }

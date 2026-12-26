@@ -24,6 +24,7 @@ import SocialLinks from "@/core/components/SocialLinks.astro";
 import SiteNavigation from "@/core/navigation/SiteNavigation.astro";
 import FontLinks from "@/core/fonts/FontLinks.astro";
 import CommandPalette from "@/core/components/CommandPalette.astro";
+import SeasonalSnow from "@/core/components/SeasonalSnow.astro";
 import { pageTransition } from "@/core/navigation/animations.mjs";
 const { locale, t } = getI18n(Astro.url.pathname);
 const href = (path: string) => getThemePath("endfield", path, locale);
@@ -89,6 +90,7 @@ const navItems = site.nav.map((item, index) => ({
       <div class="ef-footer-bottom"><SiteAttribution /><a href={href("/credits/")}>{t("footer.credits")}</a><a href="#endfield-main" data-site-top>{t("footer.top")} ↑</a></div>
     </footer>
     <ThemeSwitcher floating />
+    <SeasonalSnow />
     <CommandPalette />
     <script>
       import { registerThemeRuntime } from "@/core/themes/runtime.mjs";

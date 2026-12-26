@@ -138,7 +138,7 @@ export function mountCommandPalette(doc, win) {
     return () => {};
   }
 
-  const hasMotionControl = Boolean(doc.querySelector?.("[data-motion-toggle]"));
+  const hasMotionControl = Boolean(doc.querySelector?.("[data-motion-toggle]") || doc.querySelector?.(".site-snow"));
   const actions = (meta.actions ?? []).filter((act) => act.action !== "motion" || hasMotionControl);
   const triggers = [...(doc.querySelectorAll?.("[data-site-cmdk-open]") ?? [])];
   const hiddenTriggers = triggers.filter((el) => el.hidden);
@@ -318,7 +318,9 @@ export function mountCommandPalette(doc, win) {
     }
     if (item.action === "motion") {
       await closePalette();
-      doc.querySelector("[data-motion-toggle]")?.click?.();
+      const motionBtn = doc.querySelector?.("[data-motion-toggle]");
+      if (motionBtn) motionBtn.click?.();
+      else doc.dispatchEvent?.(new (win.Event || Event)("site:motion-toggle"));
       return;
     }
     if (item.action === "theme") {

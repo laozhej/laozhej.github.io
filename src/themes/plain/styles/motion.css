@@ -34,11 +34,11 @@ html[data-theme="plain"] {
       :is(.pl-tool, .site-theme-dock summary) { transition: color .15s ease, transform .14s var(--pl-out); }
       :is(.site-theme-menu, .site-language-menu)[open] > nav { animation: pl-menu .22s var(--pl-out); transform-origin: 100% 0; }
       .site-theme-dock[open] > nav { transform-origin: 100% 100%; }
-      &[data-intro] .pl-say > * { animation: pl-rise .7s var(--pl-out) backwards; }
-      &[data-intro] .pl-say > :nth-child(2) { animation-delay: .08s; }
-      &[data-intro] .pl-say > :nth-child(3) { animation-delay: .16s; }
-      &[data-intro] .pl-say :is(.pl-thumb, .pl-portrait) { animation: pl-pop .5s var(--pl-out) .42s backwards; }
-      &[data-intro] .pl-say > :nth-child(3) .pl-thumb { animation-delay: .56s; }
+      &[data-intro] .pl-say > * { animation: pl-rise .62s var(--pl-out) backwards; }
+      &[data-intro] .pl-say > :nth-child(2) { animation-delay: .07s; }
+      &[data-intro] .pl-say > :nth-child(3) { animation-delay: .14s; }
+      &[data-intro] .pl-say :is(.pl-thumb, .pl-portrait) { animation: pl-pop .5s var(--pl-out) .38s backwards; }
+      &[data-intro] .pl-say > :nth-child(3) .pl-thumb { animation-delay: .5s; }
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -50,6 +50,6 @@ html[data-theme="plain"] {
 }
 @keyframes pl-fade-in { from { opacity: 0; } }
 @keyframes pl-fade-out { to { opacity: 0; } }
-@keyframes pl-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pl-rise { from { opacity: 0; transform: translateY(.625rem); filter: blur(.1875rem); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes pl-pop { from { opacity: 0; transform: scale(.9); } }
-@keyframes pl-menu { from { opacity: 0; transform: scale(.95) translateY(4px); } }
+@keyframes pl-menu { from { opacity: 0; transform: scale(.95) translateY(.25rem); } }

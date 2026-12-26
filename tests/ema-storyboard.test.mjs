@@ -40,6 +40,16 @@ test("the storyboard panels blend cleanly in both colour modes without inverting
   assert.match(stage, /#ema-stage \.k-signal-bg\s*\{/);
 });
 
+test("the storyboard breather panels use silky atmospheric gradients instead of dot or hatching patterns", () => {
+  assert.doesNotMatch(storyboard, /<pattern\b|sb-dots|sb-hatch|sb-speed/);
+  assert.doesNotMatch(stage, /--sb-dot|--sb-hatch|--sb-speed/);
+  assert.match(storyboard, /id="sb-silk-mist"/);
+  assert.match(storyboard, /id="sb-ribbon-a"/);
+  assert.match(storyboard, /id="sb-aura-rose"/);
+  assert.match(stage, /--sb-silk-mist-a:/);
+  assert.match(stage, /--sb-sheen-peak:/);
+});
+
 test("Ema's images carry no filter in any state or colour mode", () => {
   let checked = 0;
   for (const css of [stage, theme]) {

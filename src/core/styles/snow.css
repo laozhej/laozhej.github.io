@@ -1,8 +1,8 @@
-/* Seasonal snowfall across all five themes (v3 Hybrid: fine powdery snow + Nakaya ice crystals).
+/* Seasonal snowfall across all five themes (v4 Hybrid: fuller natural soft snow + 8-pointed octagonal snowflakes).
    Imported only by SeasonalSnow.astro.
    Single fixed Retina <canvas class="site-snow"> driven by seasonal.mjs using pre-rendered
-   soft-feathered powder/flurry puffs + crisp Nakaya crystal sprites in the active theme's
-   --snow-ink color (zero soap-bubble outlines, zero giant bokeh orbs, zero CSS keyframe
+   soft-feathered powder/flurry puffs + crisp 8-pointed octagonal crystal sprites in the active
+   theme's --snow-ink color (zero soap-bubble outlines, zero giant bokeh orbs, zero CSS keyframe
    recalc overhead on Ema's typing homepage). */
 
 .site-snow {
@@ -13,6 +13,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   z-index: 35;
   display: block;
   pointer-events: none;

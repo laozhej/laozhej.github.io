@@ -123,7 +123,6 @@ body[data-arknights] ::selection { background:var(--ak-signal); color:var(--ak-o
 .ak-header .site-language-options a[aria-current] { background:var(--ak-signal); color:var(--ak-on-signal); }
 .ak-motion-toggle::after { content:attr(aria-label); position:absolute; top:calc(100% + 10px); right:-1px; z-index:2; width:max-content; max-width:min(240px,calc(100vw - 32px)); padding:6px 10px; border-left:3px solid var(--ak-signal); background:var(--ak-ink); color:var(--ak-field); font:400 12px/1.6 var(--ak-text); white-space:normal; pointer-events:none; visibility:hidden; }
 .ak-motion-toggle:focus-visible::after { visibility:visible; }
-.ak-motion-toggle[aria-disabled="true"] { cursor:default; color:var(--ak-ink-2); }
 @media(hover:hover) and (pointer:fine) { .ak-motion-toggle:hover::after { visibility:visible; } }
 .ak-header .blank-reading-track { position:absolute; left:0; right:0; bottom:-1px; height:3px; background:transparent; }
 .ak-header .blank-reading-track span { display:block; height:100%; background:var(--ak-trace); transform:scaleX(0); transform-origin:left; }

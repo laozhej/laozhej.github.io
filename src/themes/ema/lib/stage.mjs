@@ -53,16 +53,13 @@ export function mountEmaStage(doc, win) {
   const profile = root.querySelector('[data-k-profile]');
   const back = root.querySelector('[data-k-back]');
   const front = root.querySelector('[data-k-front]');
-  const reduced = win.matchMedia('(prefers-reduced-motion: reduce)');
   const wide = win.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
   const fine = win.matchMedia('(hover: hover) and (pointer: fine)');
   const lockClass = 'is-ema-stage-locked';
   const removers = [];
   const timers = new Set();
   let disposed = false;
-  let userPaused = false;
-  try { userPaused = win.localStorage.getItem('ema-home-motion-paused') === 'true'; } catch (_) {}
-  const paused = () => html.dataset.motionPaused === 'true' || userPaused || reduced.matches;
+  const paused = () => html.dataset.motionPaused === 'true';
   const canAnimate = () => !disposed && !paused() && !doc.hidden;
   const listen = (target, type, handler, options) => {
     if (!target) return;
@@ -117,7 +114,7 @@ export function mountEmaStage(doc, win) {
     stage.classList.add('is-docked');
     setProgress(1);
     cancelTimer(releaseTimer);
-    releaseTimer = later(release, reduced.matches ? 0 : 900);
+    releaseTimer = later(release, paused() ? 0 : 900);
   }
   function settle() {
     if (gate !== 'pulling') return;
@@ -362,9 +359,9 @@ export function mountEmaStage(doc, win) {
   listen(doc, 'keydown', onKey);
   listen(doc, 'focusin', onFocusIn);
   root.querySelectorAll('[data-k-cue]').forEach((link) => listen(link, 'click', skip));
-  listen(doc, 'site:motion-change', (event) => { userPaused = Boolean(event.detail?.userPaused); applyMode(); });
+  listen(doc, 'site:motion-change', applyMode);
   listen(doc, 'visibilitychange', applyMode);
-  [reduced, wide, fine].forEach((query) => listen(query, 'change', applyMode));
+  [wide, fine].forEach((query) => listen(query, 'change', applyMode));
   listen(win, 'pagehide', () => { resetDepth(); stopTyping(); win.clearTimeout(clockTimer); });
   listen(win, 'pageshow', applyMode);
   applyMode();

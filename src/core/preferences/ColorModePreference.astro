@@ -25,8 +25,11 @@ const {
     const color = mode === "dark" ? meta?.dataset.colorModeDark : meta?.dataset.colorModeLight;
     if (color) meta.setAttribute("content", color);
     // The shared pause preference too, so paused motion never plays before the module script runs.
-    let paused;
-    try { paused = localStorage.getItem(motionKey) === "true"; } catch {}
-    document.documentElement.dataset.motionPaused = String(Boolean(paused) || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let motion;
+    try { motion = localStorage.getItem(motionKey); } catch {}
+    // Match motion.mjs before first paint, including the legacy "false" (follow the browser).
+    document.documentElement.dataset.motionPaused = String(
+      motion === "true" || (motion !== "play" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    );
   })();
 </script>

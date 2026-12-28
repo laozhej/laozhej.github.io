@@ -60,7 +60,7 @@ function harness({ paused = false, reduced = false, transitions = true } = {}) {
   const classes = new Set();
   const animations = [];
   let switches = 0;
-  const html = { dataset: { motionPaused: String(paused) }, classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c), contains: (c) => classes.has(c) }, animate: (frames, options) => animations.push({ frames, options }) };
+  const html = { dataset: { motionPaused: String(paused || reduced) }, classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c), contains: (c) => classes.has(c) }, animate: (frames, options) => animations.push({ frames, options }) };
   const button = {
     closest: (selector) => (selector === "[data-color-mode-toggle]" ? button : null),
     getBoundingClientRect: () => ({ left: 100, top: 10, width: 40, height: 40 }),
@@ -112,4 +112,15 @@ test("light/dark reveal: paused, reduced or unsupported, the switch happens at o
     assert.equal(h.switches(), 1, JSON.stringify(options));
     assert.equal(h.animations.length, 0, JSON.stringify(options));
   }
+});
+
+test("manual play restores the colour reveal while the browser still requests reduction", async () => {
+  const h = harness({ reduced: true });
+  const cleanup = mountColorModeReveal(h.doc, h.win);
+  h.doc.documentElement.dataset.motionPaused = "false";
+  h.dispatch({ target: h.button, detail: 0 });
+  await Promise.resolve();
+  assert.equal(h.switches(), 1);
+  assert.equal(h.animations.length, 1);
+  cleanup();
 });

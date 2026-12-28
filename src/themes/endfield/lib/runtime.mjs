@@ -67,9 +67,8 @@ export function revealCircle(x, y, width, height) {
 
 export function mountEndfield(doc, win) {
   const html = doc.documentElement;
-  const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
   const fine = win.matchMedia("(hover: hover) and (pointer: fine)");
-  const moving = () => html.dataset.motionPaused !== "true" && !reduced.matches;
+  const moving = () => html.dataset.motionPaused !== "true";
   const cleanups = [];
   const on = (target, type, handler, options) => {
     if (!target) return;

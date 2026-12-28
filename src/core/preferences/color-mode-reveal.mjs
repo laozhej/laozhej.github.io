@@ -12,8 +12,7 @@ export function revealRadius(x, y, width, height) {
 
 export function mountColorModeReveal(doc, win, { duration = 480, easing = "cubic-bezier(0.23, 1, 0.32, 1)" } = {}) {
   const html = doc.documentElement;
-  const reduced = win.matchMedia?.("(prefers-reduced-motion: reduce)");
-  const still = () => html.dataset.motionPaused === "true" || Boolean(reduced?.matches);
+  const still = () => html.dataset.motionPaused === "true";
   let replaying = false;
   const onClick = (event) => {
     const button = event.target?.closest?.("[data-color-mode-toggle]");

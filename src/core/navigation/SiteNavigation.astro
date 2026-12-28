@@ -70,8 +70,4 @@ const build = process.env.GITHUB_SHA || "local-preview";
   html[data-shelf-swap]::view-transition-old(collection-shelf) { animation: site-page-out 200ms cubic-bezier(0.23, 1, 0.32, 1) both; }
   html[data-shelf-swap]::view-transition-new(collection-shelf) { animation: site-page-in 280ms cubic-bezier(0.23, 1, 0.32, 1) both; }
   [data-collection-marker] { transform-origin: 0 0; }
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-    [data-astro-transition-fallback] main { animation: none !important; }
-  }
 </style>

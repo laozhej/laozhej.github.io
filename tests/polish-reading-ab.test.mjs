@@ -36,7 +36,7 @@ function collectionTransitionHarness({ theme = "ema", paused = false, reduced = 
   let finishResolve;
   let vtCalls = 0;
   const html = {
-    dataset: { theme, motionPaused: String(paused) },
+    dataset: { theme, motionPaused: String(paused || reduced) },
     hasAttribute: (attr) => attr === "data-shelf-swap" && shelfSwap,
     classList: {
       add: (c) => classes.add(c),
@@ -123,6 +123,12 @@ test("collection filtering runs View Transitions on category/sort/reset, cleans 
     assert.equal(skip.vtCalls(), 0, JSON.stringify(opts));
     done();
   }
+  const optedIn = collectionTransitionHarness({ reduced: true });
+  optedIn.html.dataset.motionPaused = "false";
+  const stop = mountCollection(optedIn.root, optedIn.win);
+  optedIn.buttons[1].dispatchEvent(new Event("click"));
+  assert.equal(optedIn.vtCalls(), 1, "manual play enables filtering even with a browser reduction request");
+  stop();
   const err = collectionTransitionHarness({ throwVT: true });
   const doneErr = mountCollection(err.root, err.win);
   err.buttons[1].dispatchEvent(new Event("click"));

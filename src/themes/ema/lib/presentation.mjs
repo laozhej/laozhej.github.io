@@ -2,12 +2,11 @@
 export function mountEmaPresentation(doc, win) {
   const header = doc.querySelector('.ema-header');
   if (!header) return () => {};
-  const reduced = win.matchMedia('(prefers-reduced-motion: reduce)');
   const animations = new Set();
   const removers = [];
   let frame = 0;
   let disposed = false;
-  const paused = () => reduced.matches || doc.documentElement.dataset.motionPaused === 'true';
+  const paused = () => doc.documentElement.dataset.motionPaused === 'true';
   const listen = (target, name, handler, options) => {
     target.addEventListener(name, handler, options);
     removers.push(() => target.removeEventListener(name, handler, options));
@@ -130,7 +129,6 @@ export function mountEmaPresentation(doc, win) {
   };
   listen(doc, 'site:motion-change', refresh);
   listen(doc, 'visibilitychange', refresh);
-  listen(reduced, 'change', refresh);
   update();
   return () => {
     disposed = true;

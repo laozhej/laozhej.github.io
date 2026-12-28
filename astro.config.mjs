@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 import icon from "astro-icon";
 import sitemap from "@astrojs/sitemap";
+import { motionPreference } from "./src/core/styles/motion-preference.mjs";
 import { fluidPx } from "./src/core/styles/fluid-px.mjs";
 import { blogLinkPreviews } from "./src/core/content/blog-link-previews.mjs";
 import { isIndexedPath } from "./src/core/themes/routing.mjs";
@@ -25,5 +26,5 @@ export default defineConfig({
     processor: satteri({ hastPlugins: [blogLinkPreviews] }),
     shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
   },
-  vite: { css: { postcss: { plugins: [fluidPx()] } } },
+  vite: { css: { postcss: { plugins: [fluidPx(), motionPreference()] } } },
 });

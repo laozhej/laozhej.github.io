@@ -53,7 +53,7 @@ import ColorModePreference from "@/core/preferences/ColorModePreference.astro";
 
 导航使用共享 `LanguageSwitcher`（由统一导航生命周期初始化语言偏好）。语言按钮的可访问名称是「切换语言」加上按钮上显示的语言代码（例如「切换语言 简中」），这样用语音操作的人说出看到的字也能点中它（WCAG 2.5.3）；悬停提示仍只写「切换语言」。深浅色按钮保留 `data-color-mode-toggle`、`data-label-dark`、`data-label-light`、`aria-label` 和初始 `aria-pressed="false"`，并在 JS 初始化前设为 `hidden`；按钮外观由主题提供。标签均通过 `t()` 取得各语言译文。
 
-全站使用 `site-locale`、`blank-color-mode` 和 `site-theme` 三个偏好键。深浅色沿用旧名字以保留访客设置，实际已经全主题共用。未手动选择时实时跟随系统；手动选择后优先使用该选择。每按一次深浅色按钮都切到另一种模式；切到的正好是系统当前的模式时，删掉保存的选择，页面重新跟随系统（2026-11-27 站主同意修改原来“手动选择后一直保持”的规则，条件是体验和交互不受影响）。所以按钮的外观、动效和每次按下的结果都和以前相同，只是不再把和系统相同的模式存下来；改版前已经存下的选择保留，直到访客再按按钮。不另设“自动”按钮。同源页面和标签页共用深浅色选择，不会同步到另一个设备。
+全站使用 `site-locale`、`blank-color-mode`、`site-theme` 和 `ema-home-motion-paused` 四个偏好键。深浅色沿用旧名字以保留访客设置，实际已经全主题共用。未手动选择时实时跟随系统；手动选择后优先使用该选择。每按一次深浅色按钮都切到另一种模式；切到的正好是系统当前的模式时，删掉保存的选择，页面重新跟随系统（2026-11-27 站主同意修改原来“手动选择后一直保持”的规则，条件是体验和交互不受影响）。所以按钮的外观、动效和每次按下的结果都和以前相同，只是不再把和系统相同的模式存下来；改版前已经存下的选择保留，直到访客再按按钮。不另设“自动”按钮。同源页面和标签页共用深浅色选择，不会同步到另一个设备。
 
 ## 读屏念出的名称
 
@@ -61,7 +61,7 @@ import ColorModePreference from "@/core/preferences/ColorModePreference.astro";
 
 - 顶栏的站名链接：名称是看得见的字依次排列，再加「首页」（`a11y.home`）。版次标记（`BLANK / 01`、`EMA / 02`、`EF / 03`、`AK / 04`）在布局里是一个常量，显示和名称都用它，两处不会对不上。站名链接里的几段字之间留一个空格：链接是 flex 行，空格不画出来，但把可见文字当成一串读时，字和字不会粘在一起。终末地和明日方舟页脚的站名链接也是看得见的字（站名和 `Base`）。
 - 收藏页游戏柜（Ema）和海报卡上的商店链接：`games.opens` 以链接上显示的「Steam」或「官网」开头，后面是游戏名和「在新窗口打开」，不用括号（有的检查工具比较时会去掉括号里的部分）。
-- 动效按钮：系统要求减少动态时，名称（`ema.motion.reduced`）以按钮上显示的「动效」开头。终末地和明日方舟的动效按钮只有图标，这句话出现在它们的悬停提示里。
+- 动效按钮：跟随浏览器减少动态时，名称（`ema.motion.reduced`）以按钮上显示的「动效」开头，说明暂停原因和开启操作。终末地和明日方舟的动效按钮只有图标，这句话出现在它们的悬停提示里。
 - 导航区域：顶栏是「主导航」（`a11y.navigation`），每页只有这一个；页脚的栏目链接是「页脚导航」（`a11y.footerNavigation`）；页脚的社交链接是「页脚：在其他地方找到我」（`social.footerHeading`，由 `SocialLinks` 的 `label` 传入），关于页正文里的那一组仍叫「在其他地方找到我」；Blank 首页的计数条是「索引」（`home.index`），和终末地、明日方舟首页的同类区域同名。
 - `tests/a11y-names.test.mjs` 守着这几条。
 
@@ -149,9 +149,17 @@ import { pageTransition } from "@/core/navigation/animations.mjs";
 
 挂载函数接收 `(document, window)`，可返回清理函数；不要在其中再次调用 `mountSiteFeatures`。生命周期只挂载 `html[data-theme]` 对应的运行时，因此其他主题的页面不会加载或执行它。首次从别的主题进入时，布局脚本在页面替换之后才执行，登记时会立即挂载到当前页面；同一主题重复登记会被忽略。Blank 的 `lib/runtime.mjs` 只处理 404 路径提示；Ema 的 `lib/runtime.mjs` 组合 `mountEmaHome`、`mountEmaPresentation` 与 `mountEmaConsole`。可复用功能继续放在 `src/core/features`。
 
-页面正文使用 200ms 淡出和 280ms 淡入／轻微位移，页头保持稳定；不支持原生 View Transition 时由 Astro 的动画回退接管。终末地在支持 View Transition 的浏览器里改用自己的换页动效（见「终末地工业风」一节），其余不变。暂停动效或系统 reduced motion 时跳过过渡。手动偏好沿用 `ema-home-motion-paused`，由共享 `motion.mjs` 管理，`html[data-motion-paused]` 反映最终状态，`site:motion-change` 在 document 上广播 `{ paused, userPaused, reduced }`，`motion.mjs` 同时监听 `site:motion-toggle` 以支持跨主题的 `⌘K` 动效切换。Ema、终末地与明日方舟各页面都有暂停／播放按钮，图标、鼠标提示与键盘提示保持一致。2026-12-25 起全站有一层临时的季节落雪，见下一段。
+页面正文使用 200ms 淡出和 280ms 淡入／轻微位移，页头保持稳定；不支持原生 View Transition 时由 Astro 的动画回退接管。终末地在支持 View Transition 的浏览器里改用自己的换页动效（见「终末地工业风」一节），其余不变。动效暂停时跳过过渡。
 
-季节落雪：总开关是 `src/core/features/seasonal.mjs` 里的 `SEASONAL_SNOW_ENABLED`（`EMA_SNOW_REPLACES_PETALS` 决定樱色档案是否用雪代替花瓣），关掉这一行就整层移除。`SeasonalSnow.astro` 在每套主题里放一个固定的 `<canvas class="site-snow">`，`seasonal.mjs` 只管画布、逐帧循环和页面生命周期，雪的样子和运动都在 `snow-field.mjs`（2026-12-28 重写，PR #150）。做法是把屏幕当作镜头看进一片正在下的雪，每片雪只有一个「远近」，大小、速度、清晰度都由它决定：远处的细雪多而慢，近处的大片少而快，并且略微虚焦；所有雪花共用一阵时强时弱的风和同一个缓慢变化的无散度湍流场，相邻的雪花会一起偏，每片自己再带一点翻飘；位置用纯随机，保留真实的疏密，不要换成均匀分布。雪花是几粒软绒叠成的不规则小团，不画六角或八角的冰晶图案。数量按窗口面积算（`SNOW_DENSITY`：首页、内页、文章三档，文章最稀、最慢、没有大片），滚动时近处的雪跟着页面略动。颜色在 `snow.css`：`--snow-ink` 是雪本身，浅色页面用偏冷的浅色，`--snow-light` 是里面的一点白，免得白底上看起来像灰尘；深色页面只用接近白色的 `--snow-ink`。画布高度用 `100lvh`，手机工具栏收放时不会重建画布。暂停动效、`prefers-reduced-motion: reduce`、`forced-colors: active`、打印、页面隐藏和 `pagehide` 时停止循环并清空画布；站内跳转、切换主题或深浅色、改变窗口大小时立即重画。落雪启用期间 Blank 与简约的顶栏临时多一个 `[data-motion-toggle]` 暂停／播放按钮。测试是 `tests/seasonal-snow.test.mjs`。
+### 动效偏好
+
+五套主题的顶栏都有暂停／播放按钮，搜索面板也可切换。首次访问跟随浏览器的 `prefers-reduced-motion`，一般播放，收到 `reduce` 时暂停。浏览器请求减少动态时仍可手动开启。切回与浏览器一致的状态，就恢复自动跟随。下文的“系统减少动态”均指未手动覆盖时的默认行为。
+
+- `src/core/preferences/motion.mjs` 沿用 `ema-home-motion-paused`。保存的 `true` 表示暂停，`play` 表示主动开启，未设置或旧值 `false` 都跟随浏览器。首次绘制、站内换页、切换语言和主题、其他标签页都采用同一规则。无法写入存储时，选择仅保留到当前文档关闭或重载。
+- `html[data-motion-paused]` 表示最终状态。各主题和落雪按此值控制动效，监听 `site:motion-change` 更新。事件中的 `paused` 是最终结果，`userPaused` 是手动暂停，`reduced` 是浏览器报告的原始值。
+- 主题样式仍使用标准媒体查询。`src/core/styles/motion-preference.mjs` 在构建时将播放条件绑定到最终状态，并让减弱动效规则在主动播放时失效。无脚本时保留减少动态的样式。打印和强制颜色等独立条件不受播放偏好影响。
+
+季节落雪：总开关是 `src/core/features/seasonal.mjs` 里的 `SEASONAL_SNOW_ENABLED`（`EMA_SNOW_REPLACES_PETALS` 决定樱色档案是否用雪代替花瓣），关掉这一行就整层移除。`SeasonalSnow.astro` 在每套主题里放一个固定的 `<canvas class="site-snow">`，`seasonal.mjs` 只管画布、逐帧循环和页面生命周期，雪的样子和运动都在 `snow-field.mjs`（2026-12-28 重写，PR #150）。做法是把屏幕当作镜头看进一片正在下的雪，每片雪只有一个「远近」，大小、速度、清晰度都由它决定：远处的细雪多而慢，近处的大片少而快，并且略微虚焦；所有雪花共用一阵时强时弱的风和同一个缓慢变化的无散度湍流场，相邻的雪花会一起偏，每片自己再带一点翻飘；位置用纯随机，保留真实的疏密，不要换成均匀分布。雪花是几粒软绒叠成的不规则小团，不画六角或八角的冰晶图案。数量按窗口面积算（`SNOW_DENSITY`：首页、内页、文章三档，文章最稀、最慢、没有大片），滚动时近处的雪跟着页面略动。颜色在 `snow.css`：`--snow-ink` 是雪本身，浅色页面用偏冷的浅色，`--snow-light` 是里面的一点白，免得白底上看起来像灰尘；深色页面只用接近白色的 `--snow-ink`。画布高度用 `100lvh`，手机工具栏收放时不会重建画布。暂停动效、`forced-colors: active`、打印、页面隐藏和 `pagehide` 时停止循环并清空画布；站内跳转、切换主题或深浅色、改变窗口大小时立即重画。关闭落雪不会移除任何主题的动效按钮。测试是 `tests/seasonal-snow.test.mjs`。
 
 Blank 首页（`src/themes/blank/pages/HomePage.astro`，结构对照见 REFERENCE.md）：首屏是两条眉标、大字站名、两句宣言、简介和「关于我」、往下的方块按钮，底部三格索引分别打开最新一篇、第一个项目和一款喜欢的游戏；01 是最新一篇的黑底条加最多三行编号文章，没有文章时是一行空状态，缺少译文时标明原文语言；02 实践与项目（2026-11-29 起，原来是常用工具清单）左边是作品页的说明 `projects.intro`，右边每个项目一行：编号、名称、类型、状态、开发记录篇数和最近一篇的日期，整行打开作品页里的这一项（`/projects/#<id>`），不放图片；最后是一条近况。常用工具只在关于页。项目和开发记录的对应关系由共用的 `src/core/content/project-logs.mjs` 算出，终末地和明日方舟的首页也用它。
 

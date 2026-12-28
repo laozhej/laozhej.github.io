@@ -1,29 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { EMA_SNOW_REPLACES_PETALS, SEASONAL_SNOW_ENABLED, keepSnowFalling, snowDensityForPath } from "../src/core/features/seasonal.mjs";
 import {
-  EMA_SNOW_REPLACES_PETALS,
-  OCTAGONAL_ARM_COUNT,
-  OCTAGONAL_ARM_STEP,
-  OCTAGONAL_CRYSTALS,
-  SEASONAL_SNOW_ENABLED,
-  SNOW_COUNT,
-  SNOW_SPECIES,
-  createSnowParticles,
-  keepSnowFalling,
-  parseCssRgb,
-  particleWrapMargins,
-  remapSnowParticles,
-  seasonalSnowFlakes,
-  snowDensityForPath,
-  snowMotionScale,
-  snowSwayOffset,
-  snowTargetCount,
-  snowVerticalSpeed,
-  snowWrapBounds,
-  stepSnowParticles,
-  winterWind,
-} from "../src/core/features/seasonal.mjs";
+  FLAKE_SIZE, FLAKE_TIERS, SNOW_DENSITY, SNOW_POOL, breeze, buildSnowSprites, createDrawOrder, createSnowField,
+  createSnowFlakes, parseCssRgb, resizeSnowField, snowPixelRatio, snowTargetCount, stepSnowField, turbulence,
+} from "../src/core/features/snow-field.mjs";
 import { mountMotionPreference, MOTION_STORAGE_KEY } from "../src/core/preferences/motion.mjs";
 import { mountCommandPalette } from "../src/core/features/command-palette.mjs";
 
@@ -37,315 +19,270 @@ const walk = (dir, out = []) => {
   }
   return out;
 };
+const mean = (list) => list.reduce((sum, value) => sum + value, 0) / list.length;
+const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
+const HOME = { width: 1440, height: 900, density: "home", count: snowTargetCount("home", 1440, 900) };
 
-test("seasonal flags and deterministic hybrid flakes blend fuller natural snow (~78%) with 8-pointed octagonal crystals (~22%)", () => {
-  // Keep flag checks boolean-typed so flipping the 1-line SEASONAL_SNOW_ENABLED switch leaves npm test green.
+/** Run a field for some seconds at a frame rate, from `from` seconds on. */
+function fall(field, seconds, { fps = 60, from = 0, ...view } = {}) {
+  const options = { ...HOME, ...view };
+  for (let frame = 1; frame <= Math.round(seconds * fps); frame++) {
+    stepSnowField(field, { ...options, dt: 1 / fps, time: from + frame / fps });
+  }
+  return field;
+}
+
+test("the flake pool is repeatable and has the size mix of real depth: many far specks, few near flakes", () => {
+  // Boolean checks only, so the one-line SEASONAL_SNOW_ENABLED switch leaves npm test green.
   assert.equal(typeof SEASONAL_SNOW_ENABLED, "boolean");
   assert.equal(typeof EMA_SNOW_REPLACES_PETALS, "boolean");
 
-  assert.deepEqual(SNOW_COUNT, {
-    home: 176,
-    page: 96,
-    article: 52,
-    phoneHome: 88,
-    phonePage: 48,
-    phoneArticle: 26,
-  });
-
-  const flakes = seasonalSnowFlakes();
-  assert.equal(flakes.length, SNOW_COUNT.home);
-  assert.deepEqual(seasonalSnowFlakes(), flakes);
-
-  let powderCount = 0;
-  let crystalCount = 0;
-  const shapesSeen = new Set();
-  const speciesSeen = new Set();
-
-  for (const flake of flakes) {
-    speciesSeen.add(flake.species);
-    const spec = SNOW_SPECIES[flake.species];
-    assert.ok(spec, `known species ${flake.species}`);
-    assert.ok(flake.size >= spec.size[0] - 0.05 && flake.size <= spec.size[1] + 0.05, `${flake.species} size ${flake.size}`);
-    assert.ok(flake.speed >= spec.speed[0] - 0.05 && flake.speed <= spec.speed[1] + 0.05, `${flake.species} speed ${flake.speed}`);
-    assert.ok(flake.lift >= spec.lift[0] - 0.01 && flake.lift <= spec.lift[1] + 0.01, `${flake.species} lift ${flake.lift}`);
-    assert.ok(flake.swayAmp1 >= spec.sway[0] - 0.05 && flake.swayAmp1 <= spec.sway[1] + 0.05, `${flake.species} sway ${flake.swayAmp1}`);
-    assert.ok(flake.z >= spec.depth[0] - 0.01 && flake.z <= spec.depth[1] + 0.01, `${flake.species} z ${flake.z}`);
-    assert.ok(flake.nx >= 0 && flake.nx < 1 && flake.ny >= 0 && flake.ny < 1, "normalized low-discrepancy coordinates");
-    assert.ok(flake.darkAlpha >= spec.darkAlpha[0] - 0.01 && flake.darkAlpha <= spec.darkAlpha[1] + 0.01);
-    assert.ok(flake.lightAlpha >= spec.lightAlpha[0] - 0.01 && flake.lightAlpha <= spec.lightAlpha[1] + 0.01);
-    if (flake.isCrystal) {
-      crystalCount++;
-      shapesSeen.add(flake.shape);
-      assert.ok([1, 2, 3].includes(flake.shape), `crystal shape ${flake.shape}`);
-      assert.ok(flake.size >= 11.5 && flake.size <= 20.0, `octagonal crystal size ${flake.size}px`);
-      assert.ok(flake.spinSpeed !== 0, "crystals rotate gently");
-    } else {
-      powderCount++;
-      assert.equal(flake.shape, 0);
-      assert.ok(flake.size >= 2.5 && flake.size <= 7.3, `natural soft snow stays crisp (${flake.size}px), never giant bokeh orbs`);
-    }
-  }
-
-  assert.equal(powderCount, 137);
-  assert.equal(crystalCount, 39);
-  assert.deepEqual([...shapesSeen].sort((a, b) => a - b), [1, 2, 3]);
-  assert.deepEqual([...speciesSeen].sort(), ["crystalMid", "crystalNear", "flurry-a", "flurry-b", "powder"]);
-  assert.ok(flakes.some((f) => f.isCrystal && f.flutter) && flakes.some((f) => f.isCrystal && !f.flutter));
-
-  // Verify all 3 crystal definitions are strictly 8-pointed / octagonal at exact 45° (Math.PI / 4) intervals.
-  assert.equal(OCTAGONAL_ARM_COUNT, 8);
-  assert.ok(Math.abs(OCTAGONAL_ARM_STEP - Math.PI / 4) < 1e-12);
-  for (const id of [1, 2, 3]) {
-    const crystal = OCTAGONAL_CRYSTALS[id];
-    assert.ok(crystal, `crystal ${id} exists`);
-    assert.equal(crystal.armCount, 8, `crystal ${id} has 8 arms`);
-    assert.ok(Math.abs(crystal.armStep - Math.PI / 4) < 1e-12, `crystal ${id} uses exact Math.PI / 4 step`);
-    assert.equal(crystal.hub.length, 8, `crystal ${id} has 8-vertex octagonal hub/lattice`);
-    assert.equal(crystal.arms.length, 8, `crystal ${id} has exactly 8 radial arms`);
-    assert.equal(crystal.chevrons.length, 8, `crystal ${id} has chevrons on all 8 arms`);
-    for (let i = 0; i < 8; i++) {
-      const expectedAngle = i * (Math.PI / 4) - Math.PI / 2;
-      assert.ok(
-        Math.abs(crystal.arms[i].angle - expectedAngle) < 1e-9,
-        `crystal ${id} arm ${i} aligned at exact 45° step`,
-      );
-    }
-  }
-
-  // Ensure seasonal.mjs uses 8-arm Math.PI / 4 symmetry and contains no legacy 6-arm hex crystal loop.
-  const src = read("src/core/features/seasonal.mjs");
-  assert.match(src, /Math\.PI\s*\/\s*4/);
-  assert.doesNotMatch(src, /Math\.PI\s*\/\s*3/);
-  assert.doesNotMatch(src, /NAKAYA_CRYSTALS/);
-
-  // Gentle organic winter breeze breathes smoothly between calm lulls and soft winter gusts.
-  for (let t = 0; t < 120; t += 7) {
-    const w = winterWind(t);
-    assert.ok(w > -2 && w < 20, `gentle breeze ${w} px/s at t=${t}`);
-  }
-});
-
-test("every density count in SNOW_COUNT covers width and height evenly and preserves the powder+crystal blend", () => {
-  const flakes = seasonalSnowFlakes();
-  for (const [name, count] of Object.entries(SNOW_COUNT)) {
+  const flakes = createSnowFlakes();
+  assert.equal(flakes.length, SNOW_POOL);
+  assert.deepEqual(createSnowFlakes(), flakes);
+  const share = (list, low, high) => list.filter((f) => f.size >= low && f.size < high).length / list.length;
+  // Every count a page can ask for shows the same mix, because the pool is a fair sample from the front.
+  for (const count of [30, 95, 350, SNOW_POOL]) {
     const shown = flakes.slice(0, count);
-    const across = shown.map(({ nx }) => nx).sort((a, b) => a - b);
-    const down = shown.map(({ ny }) => ny).sort((a, b) => a - b);
-    for (const [axis, values] of [["across", across], ["down", down]]) {
-      const gaps = values.slice(1).map((value, index) => value - values[index]);
-      gaps.push(values[0] + 1 - values.at(-1));
-      const maxGap = Math.max(...gaps);
-      assert.ok(maxGap < 2.5 / count, `${name} (${count}) ${axis}: max gap ${maxGap.toFixed(4)} >= ${(2.5 / count).toFixed(4)}`);
-    }
-    const crystalList = shown.filter((f) => f.isCrystal);
-    const crystals = crystalList.length;
-    const fine = shown.length - crystals;
-    assert.ok(crystals >= 6 && fine >= crystals * 3, `${name} (${count}): ${fine} fine + ${crystals} crystals`);
+    assert.ok(share(shown, 0, 6) > 0.55 && share(shown, 0, 6) < 0.8, `${count}: distant share ${share(shown, 0, 6)}`);
+    assert.ok(share(shown, 11, 99) > 0.03 && share(shown, 11, 99) < 0.16, `${count}: near share ${share(shown, 11, 99)}`);
+  }
+  for (const flake of flakes) {
+    assert.ok(flake.size >= FLAKE_SIZE[0] && flake.size <= FLAKE_SIZE[1]);
+    assert.ok(flake.opacity > 0.4 && flake.opacity < 1);
+    const [, kind, shapes] = FLAKE_TIERS.find(([limit]) => flake.size <= limit);
+    const [name, shape] = flake.sprite.split("-");
+    assert.ok(name === kind && Number(shape) < shapes, flake.sprite);
+  }
+  // Blurred near flakes are more transparent than the ones in focus.
+  const opacity = (low, high) => mean(flakes.filter((f) => f.size >= low && f.size < high).map((f) => f.opacity));
+  assert.ok(opacity(16, 99) < opacity(8, 11) && opacity(3, 4) < opacity(8, 11));
+});
 
-    // Frame-0 crystal minimum pairwise spacing: R2 stream guarantees no tight crystal clumps on any viewport.
-    const viewW = name.startsWith("phone") ? 390 : 1440;
-    const viewH = name.startsWith("phone") ? 844 : 900;
-    let minNormDist = Infinity;
-    let minPxDist = Infinity;
-    for (let a = 0; a < crystalList.length; a++) {
-      for (let b = a + 1; b < crystalList.length; b++) {
-        const dx = crystalList[a].nx - crystalList[b].nx;
-        const dy = crystalList[a].ny - crystalList[b].ny;
-        minNormDist = Math.min(minNormDist, Math.hypot(dx, dy));
-        minPxDist = Math.min(minPxDist, Math.hypot(dx * viewW, dy * viewH));
+test("snow has the clumps and gaps of chance, not the even spacing of a pattern", () => {
+  const field = createSnowField(createSnowFlakes(HOME.count), HOME.width, HOME.height);
+  // Flakes per 8x5 cell: independent points have a variance close to their mean, an even spread far below it.
+  const cells = new Array(40).fill(0);
+  for (const { px, py } of field) {
+    if (px >= 0 && px < 1440 && py >= 0 && py < 900) cells[Math.floor(px / 180) + 8 * Math.floor(py / 180)]++;
+  }
+  const average = mean(cells);
+  const spread = mean(cells.map((n) => (n - average) ** 2)) / average;
+  assert.ok(spread > 0.55 && spread < 1.8, `variance to mean ${spread.toFixed(2)}`);
+});
+
+test("near flakes fall faster than distant ones, and all of them share the wind", () => {
+  const field = createSnowField(createSnowFlakes(HOME.count), HOME.width, HOME.height);
+  const before = field.map(({ px, py }) => [px, py]);
+  fall(field, 1);
+  const moved = field.map((p, i) => ({ size: p.size, dx: p.px - before[i][0], dy: p.py - before[i][1] }))
+    .filter(({ dx, dy }) => Math.abs(dx) < 300 && dy > -300); // not wrapped in this second
+  const speed = (low, high) => mean(moved.filter((m) => m.size >= low && m.size < high).map((m) => m.dy));
+  assert.ok(speed(12, 99) > 3 * speed(0, 4), `${speed(12, 99)} against ${speed(0, 4)}`);
+  assert.ok(speed(0, 4) > 14, "distant snow still falls");
+  assert.ok(moved.every((m) => m.dy > 0), "nothing rises on its own");
+  // One breeze: distant and near snow slant at the same angle.
+  const slant = (low, high) => {
+    const group = moved.filter((m) => m.size >= low && m.size < high);
+    return mean(group.map((m) => m.dx)) / mean(group.map((m) => m.dy));
+  };
+  assert.ok(Math.abs(slant(9, 99) - slant(0, 5)) < 0.16, `${slant(9, 99)} against ${slant(0, 5)}`);
+
+  // The breeze comes and goes, and never blows harder than the snow falls.
+  const winds = Array.from({ length: 600 }, (_, second) => breeze(second));
+  assert.ok(Math.min(...winds) < 0.05 && Math.max(...winds) > 0.55 && Math.max(...winds) < 0.8 && Math.min(...winds) > -0.15);
+});
+
+test("the turbulence carries neighbours together and has no sources or sinks", () => {
+  let near = 0;
+  let far = 0;
+  for (let i = 0; i < 200; i++) {
+    const [x, y, layer, time] = [(i * 977) % 6000, (i * 613) % 4000, i % 40, i * 1.3];
+    const here = turbulence(x, y, layer, time);
+    const beside = turbulence(x + 25, y + 15, layer, time);
+    const away = turbulence(x + 2100, y - 1700, layer, time);
+    near += Math.hypot(here.x - beside.x, here.y - beside.y);
+    far += Math.hypot(here.x - away.x, here.y - away.y);
+    // Divergence, by central differences.
+    const e = 0.5;
+    const divergence = (turbulence(x + e, y, layer, time).x - turbulence(x - e, y, layer, time).x
+      + turbulence(x, y + e, layer, time).y - turbulence(x, y - e, layer, time).y) / (2 * e);
+    assert.ok(Math.abs(divergence) < 1e-7, `divergence ${divergence}`);
+    assert.ok(Math.hypot(here.x, here.y) < 0.67, "an eddy never beats gravity");
+  }
+  assert.ok(near < far * 0.2, `neighbours differ by ${near.toFixed(2)}, strangers by ${far.toFixed(2)}`);
+});
+
+test("minutes of falling leave no bare side and no heap, on desktop and on a phone", () => {
+  for (const view of [HOME, { width: 390, height: 844, density: "home", count: SNOW_POOL }]) {
+    const field = createSnowField(createSnowFlakes(), view.width, view.height);
+    // Whole pool, so the shares below measure the motion and not the luck of a small sample.
+    fall(field, 90, { ...view, count: SNOW_POOL, fps: 30 });
+    const inside = field.filter((p) => p.x >= 0 && p.x < view.width && p.y >= 0 && p.y < view.height);
+    for (const [axis, size] of [["x", view.width], ["y", view.height]]) {
+      for (let band = 0; band < 5; band++) {
+        const share = inside.filter((p) => Math.floor(p[axis] / size * 5) === band).length / inside.length;
+        assert.ok(share > 0.12 && share < 0.3, `${view.width}px, ${axis} band ${band}: ${(share * 100).toFixed(0)}%`);
       }
     }
-    assert.ok(
-      minNormDist >= 0.09 && minPxDist >= 90,
-      `${name} (${count}) crystal min spacing: norm=${minNormDist.toFixed(3)}, px=${minPxDist.toFixed(1)}px`,
-    );
   }
 });
 
-test("viewport-responsive amplitude scaling, wrap buffers, depth buoyancy hierarchy, 30s coverage, and 60Hz/120Hz invariance", () => {
-  // (a) Viewport-responsive amplitude & wind scaling across 360px, 390px, 1366px, 1440px, 1920px
-  const widths = [360, 390, 1366, 1440, 1920];
-  const scales = widths.map((w) => snowMotionScale(w, "home"));
-  for (let i = 1; i < scales.length; i++) {
-    assert.ok(scales[i].sway > scales[i - 1].sway, `sway scales monotonically from ${widths[i - 1]}px to ${widths[i]}px`);
-    assert.ok(scales[i].wind > scales[i - 1].wind, `wind scales monotonically from ${widths[i - 1]}px to ${widths[i]}px`);
-  }
-  assert.equal(scales[0].sway, 0.42);
-  assert.equal(scales[3].sway, 1);
-  assert.equal(scales[4].sway, 1.18);
-  // Clamps cleanly on ultrawide and dampens calmly on article views.
-  assert.equal(snowMotionScale(2560, "home").sway, 1.18);
-  assert.ok(snowMotionScale(1440, "article").sway < snowMotionScale(1440, "page").sway);
-  assert.ok(snowMotionScale(1440, "page").sway < snowMotionScale(1440, "home").sway);
+test("the fall looks the same at 60 and 120 Hz, and flakes only wrap where nobody sees them", () => {
+  const slow = fall(createSnowField(createSnowFlakes(), 1440, 900), 5, { fps: 60 });
+  const fast = fall(createSnowField(createSnowFlakes(), 1440, 900), 5, { fps: 120 });
+  const apart = slow.map((p, i) => {
+    const dx = Math.abs(p.x - fast[i].x);
+    const dy = Math.abs(p.y - fast[i].y);
+    return Math.max(Math.min(dx, 1440 + p.pad * 2 - dx), Math.min(dy, 900 + p.pad * 2 - dy));
+  });
+  // A flake that wraps one frame earlier meets slightly different air, hence the looser limit on the worst one.
+  assert.ok(median(apart) < 0.1 && Math.max(...apart) < 3, `median ${median(apart)}, worst ${Math.max(...apart)}`);
 
-  // (b) Wrap buffers strictly clear maxRadius + maxSwayAmp on every viewport (zero edge clipping/popping)
-  const baseFlakes = seasonalSnowFlakes(SNOW_COUNT.home);
-  for (const [w, h, density] of [
-    [360, 780, "home"],
-    [390, 844, "home"],
-    [1366, 620, "home"],
-    [1440, 900, "home"],
-    [1440, 900, "article"],
-    [1920, 1080, "home"],
-  ]) {
-    const b = snowWrapBounds(w, h, density);
-    assert.ok(b.wrapPadX > b.maxRadius + b.maxSwayAmp, `${w}x${h} ${density}: wrapPadX ${b.wrapPadX} > ${b.maxRadius + b.maxSwayAmp}`);
-    assert.ok(b.wrapPadY > b.maxRadius, `${w}x${h} ${density}: wrapPadY ${b.wrapPadY} > ${b.maxRadius}`);
-    assert.ok(b.topFade >= 40 && b.bottomFade >= 48, `${w}x${h} smooth vertical fade zones`);
-    for (const f of baseFlakes) {
-      const m = particleWrapMargins(f, w, h, b.scale.sway);
-      const maxAbsSway = (f.swayAmp1 + f.swayAmp2) * b.scale.sway;
-      assert.ok(m.padX > f.size * 0.5 + maxAbsSway, `particle ${f.species} padX ${m.padX} clears radius + maxSway`);
-      assert.ok(m.padX <= b.wrapPadX, `particle padX stays within global wrapPadX`);
-      // Verify analytical sway never exceeds (swayAmp1 + swayAmp2) * swayScale
-      const offset = Math.abs(snowSwayOffset(f, 12.34, b.scale.sway));
-      assert.ok(offset <= maxAbsSway + 1e-6);
-    }
+  const field = createSnowField(createSnowFlakes(), 1440, 900);
+  fall(field, 0.1);
+  let wraps = 0;
+  for (let frame = 7; frame < 900; frame++) {
+    const last = field.map(({ x, y }) => [x, y]);
+    stepSnowField(field, { ...HOME, dt: 1 / 60, time: frame / 60 });
+    field.forEach((p, i) => {
+      const [x, y] = last[i];
+      if (Math.abs(p.x - x) < 200 && Math.abs(p.y - y) < 200) return;
+      wraps++;
+      const hidden = (cx, cy) => cx < -p.size / 2 || cx > 1440 + p.size / 2 || cy < -p.size / 2 || cy > 900 + p.size / 2;
+      assert.ok(hidden(x, y) && hidden(p.x, p.y), `flake ${i} jumped in view`);
+    });
   }
-
-  // (c) Depth-ordered vertical buoyancy & sway hierarchy (powder < flurry-a < flurry-b / crystalNear)
-  const avg = (arr, fn) => arr.reduce((s, x) => s + fn(x), 0) / arr.length;
-  const bySpecies = (sp) => baseFlakes.filter((f) => f.species === sp);
-  assert.ok(avg(bySpecies("powder"), (f) => f.swayAmp1) < avg(bySpecies("flurry-a"), (f) => f.swayAmp1));
-  assert.ok(avg(bySpecies("flurry-a"), (f) => f.swayAmp1) < avg(bySpecies("flurry-b"), (f) => f.swayAmp1));
-  assert.ok(avg(bySpecies("crystalMid"), (f) => f.swayAmp1) < avg(bySpecies("crystalNear"), (f) => f.swayAmp1));
-  assert.ok(avg(bySpecies("powder"), (f) => f.lift) < avg(bySpecies("flurry-a"), (f) => f.lift));
-  assert.ok(avg(bySpecies("flurry-a"), (f) => f.lift) < avg(bySpecies("crystalNear"), (f) => f.lift));
-  // Buoyancy keeps descent positive and slows flakes gently during peak gusts.
-  const nearCrystal = bySpecies("crystalNear")[0];
-  for (let t = 0; t < 60; t += 3) {
-    const vy = snowVerticalSpeed(nearCrystal, t, 1);
-    assert.ok(vy >= nearCrystal.speed * 0.61 && vy <= nearCrystal.speed * 1.06, `calm buoyant speed ${vy}`);
-  }
-
-  // (d) After 15s and 30s of continuous breeze + sway, coverage stays balanced across [0, W] x [0, H]
-  // with zero upwind (left 15%) or downwind (right 15%) dead-zones on desktop and phone!
-  for (const [label, w, h, count, density, minSide, minBandY] of [
-    ["desktop-home", 1440, 900, SNOW_COUNT.home, "home", 14, 20],
-    ["phone-home", 390, 844, SNOW_COUNT.phoneHome, "home", 6, 9],
-    ["desktop-article", 1440, 900, SNOW_COUNT.article, "article", 4, 6],
-  ]) {
-    const scale = snowMotionScale(w, density);
-    const particles = createSnowParticles(baseFlakes.slice(0, count), w, h, count, density);
-    let simTime = 0;
-    const dt = 1 / 60;
-    for (const targetSec of [15, 30]) {
-      const steps = Math.round((targetSec - simTime) * 60);
-      for (let s = 0; s < steps; s++) {
-        simTime += dt;
-        stepSnowParticles(particles, dt, simTime, count, scale);
-      }
-      const visible = particles.filter((p) => p.x >= 0 && p.x <= w && p.y >= 0 && p.y <= h);
-      const left15 = visible.filter((p) => p.x < w * 0.15).length;
-      const right15 = visible.filter((p) => p.x > w * 0.85).length;
-      const top20 = visible.filter((p) => p.y < h * 0.2).length;
-      const bottom20 = visible.filter((p) => p.y > h * 0.8).length;
-      assert.ok(left15 >= minSide, `${label} @ ${targetSec}s upwind left 15% has ${left15} (< ${minSide})`);
-      assert.ok(right15 >= minSide, `${label} @ ${targetSec}s downwind right 15% has ${right15} (< ${minSide})`);
-      assert.ok(top20 >= minBandY, `${label} @ ${targetSec}s top 20% has ${top20} (< ${minBandY})`);
-      assert.ok(bottom20 >= minBandY, `${label} @ ${targetSec}s bottom 20% has ${bottom20} (< ${minBandY})`);
-    }
-  }
-
-  // (e) 60Hz vs 120Hz frame-rate invariance over t = 5s (midpoint RK2 + analytical sway < 0.05px error)
-  const scale1440 = snowMotionScale(1440, "home");
-  const p60 = createSnowParticles(baseFlakes, 1440, 900, SNOW_COUNT.home, "home");
-  const p120 = createSnowParticles(baseFlakes, 1440, 900, SNOW_COUNT.home, "home");
-  for (let s = 1; s <= 300; s++) stepSnowParticles(p60, 1 / 60, s / 60, SNOW_COUNT.home, scale1440);
-  for (let s = 1; s <= 600; s++) stepSnowParticles(p120, 1 / 120, s / 120, SNOW_COUNT.home, scale1440);
-  for (let i = 0; i < p60.length; i++) {
-    let dx = Math.abs(p60[i].x - p120[i].x);
-    if (dx > p60[i].spanX * 0.5) dx = Math.abs(dx - p60[i].spanX);
-    let dy = Math.abs(p60[i].y - p120[i].y);
-    if (dy > p60[i].spanY * 0.5) dy = Math.abs(dy - p60[i].spanY);
-    assert.ok(dx < 0.05 && dy < 0.05, `flake ${i} 60Hz vs 120Hz drift dx=${dx.toFixed(4)} dy=${dy.toFixed(4)}`);
-  }
-
-  // (f) Resize remap preserves smooth torus coverage without clumping or NaN coordinates
-  remapSnowParticles(p60, 390, 844, "home", 5);
-  const visPhone = p60.slice(0, SNOW_COUNT.phoneHome).filter((p) => p.x >= 0 && p.x <= 390 && p.y >= 0 && p.y <= 844);
-  assert.ok(visPhone.length >= 55 && visPhone.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y)));
+  assert.ok(wraps > 50, "the run was long enough to wrap");
 });
 
-test("snowDensityForPath, snowTargetCount, and parseCssRgb handle all routes, viewports, and colors", () => {
-  assert.equal(snowDensityForPath("/"), "home");
-  assert.equal(snowDensityForPath(""), "home");
-  assert.equal(snowDensityForPath("/?ref=top"), "home");
-  assert.equal(snowDensityForPath("/blog/"), "page");
-  assert.equal(snowDensityForPath("/blog/my-first-post/"), "article");
-  assert.equal(snowDensityForPath("/blog/my-first-post/?foo=1#sec"), "article");
-  assert.equal(snowDensityForPath("/about/"), "page");
-  assert.equal(snowDensityForPath("/collection/games/"), "page");
-
-  assert.equal(snowTargetCount("home", 1440), SNOW_COUNT.home);
-  assert.equal(snowTargetCount("page", 1440), SNOW_COUNT.page);
-  assert.equal(snowTargetCount("article", 1440), SNOW_COUNT.article);
-  assert.equal(snowTargetCount("home", 390), SNOW_COUNT.phoneHome);
-  assert.equal(snowTargetCount("page", 390), SNOW_COUNT.phonePage);
-  assert.equal(snowTargetCount("article", 360), SNOW_COUNT.phoneArticle);
-
-  assert.deepEqual(parseCssRgb("rgb(134, 144, 155)"), { r: 134, g: 144, b: 155 });
-  assert.deepEqual(parseCssRgb("rgba(226, 241, 246, 0.9)"), { r: 226, g: 241, b: 246 });
-  assert.deepEqual(parseCssRgb("#f0ecf9"), { r: 240, g: 236, b: 249 });
+test("scrolling moves near flakes a little with the page and distant ones hardly at all", () => {
+  const flakes = createSnowFlakes();
+  const [still, scrolled] = [createSnowField(flakes, 1440, 900), createSnowField(flakes, 1440, 900)];
+  const step = { ...HOME, count: SNOW_POOL, dt: 1 / 60, time: 1 / 60 };
+  stepSnowField(still, step);
+  stepSnowField(scrolled, { ...step, scrolled: 100 });
+  const shift = (low, high) => mean(still.map((p, i) => [p, p.py - scrolled[i].py])
+    .filter(([p, d]) => p.size >= low && p.size < high && Math.abs(d) < 200).map(([, d]) => d));
+  assert.ok(shift(14, 99) > 12 && shift(14, 99) < 21, `near ${shift(14, 99)}`);
+  assert.ok(shift(0, 4) > 0 && shift(0, 4) < 5, `far ${shift(0, 4)}`);
 });
 
-test("snow.css and SeasonalSnow.astro obey anti-slop, token, layering, dynamic viewport, and hard-stop contracts", () => {
+test("density follows the page kind and the window area; large flakes stay off pages people read", () => {
+  for (const [path, density] of [
+    ["/", "home"], ["", "home"], ["/?ref=top", "home"], ["/blog/", "page"], ["/blog/my-first-post/", "article"],
+    ["/blog/my-first-post/?foo=1#sec", "article"], ["/about/", "page"], ["/collection/games/", "page"],
+  ]) assert.equal(snowDensityForPath(path), density, path);
+
+  for (const [width, height] of [[360, 780], [390, 844], [1440, 900], [2560, 1440], [5120, 2880]]) {
+    const [home, page, article] = ["home", "page", "article"].map((density) => snowTargetCount(density, width, height));
+    assert.ok(home > page && page > article && article >= 30 && home <= SNOW_POOL, `${width}: ${home}/${page}/${article}`);
+  }
+  assert.ok(snowTargetCount("home", 2560, 1440) > snowTargetCount("home", 1440, 900) * 1.6, "a big window is not left bare");
+  assert.equal(snowTargetCount("unknown", 1440, 900), snowTargetCount("home", 1440, 900));
+
+  // Going from the home page to an article fades the extra and the largest flakes out instead of cutting them.
+  const field = createSnowField(createSnowFlakes(), 1440, 900);
+  stepSnowField(field, { ...HOME, dt: 1, time: 0 });
+  const largest = Math.max(...field.filter((p) => p.presence === 1).map((p) => p.size));
+  assert.ok(largest > SNOW_DENSITY.article.largest);
+  const article = { ...HOME, density: "article", count: snowTargetCount("article", 1440, 900) };
+  stepSnowField(field, { ...article, dt: 1 / 60, time: 0.1 });
+  assert.ok(field.some((p) => p.presence > 0.9 && p.presence < 1));
+  fall(field, 1, { ...article, from: 0.1 });
+  const shown = field.filter((p) => p.presence > 0);
+  assert.ok(shown.length <= article.count && shown.every((p) => p.size <= SNOW_DENSITY.article.largest));
+  const resting = field.filter((p) => p.presence === 0).map((p) => [p, p.py]);
+  stepSnowField(field, { ...article, dt: 1 / 60, time: 1.2 });
+  assert.ok(resting.length > 500 && resting.every(([p, py]) => p.py === py), "flakes that are not shown are not simulated");
+
+  // Sharp on Retina, without a 5K backing store.
+  assert.equal(snowPixelRatio(1440, 900, 2), 2);
+  assert.equal(snowPixelRatio(390, 844, 3), 2);
+  assert.equal(snowPixelRatio(1440, 900, 1), 1);
+  assert.ok(snowPixelRatio(2560, 1440, 2) < 1.5 && snowPixelRatio(5120, 2880, 2) === 1);
+});
+
+test("a resize keeps every flake at its relative place", () => {
+  const field = createSnowField(createSnowFlakes(), 1440, 900);
+  fall(field, 2);
+  const place = (p, width, height) => [(p.px + p.pad) / (width + p.pad * 2), (p.py + p.pad) / (height + p.pad * 2)];
+  const before = field.map((p) => place(p, 1440, 900));
+  resizeSnowField(field, 1440, 900, 390, 844);
+  field.forEach((p, i) => place(p, 390, 844).forEach((value, axis) => assert.ok(Math.abs(value - before[i][axis]) < 1e-9)));
+});
+
+test("sprites are soft irregular flakes: every one the pool asks for exists, lit only on light paper", () => {
+  const made = [];
+  const doc = {
+    createElement: () => {
+      const log = { arcs: 0, lines: 0, lit: 0 };
+      made.push(log);
+      return {
+        getContext: () => ({
+          createRadialGradient: () => ({ addColorStop() {} }),
+          beginPath() {}, fill() {}, arc() { log.arcs++; }, lineTo() { log.lines++; }, stroke() { log.lines++; },
+          set globalCompositeOperation(value) { if (value === "source-atop") log.lit++; },
+        }),
+      };
+    },
+  };
+  const dark = buildSnowSprites(doc, [238, 243, 250], null, 2);
+  assert.ok(createSnowFlakes().every((flake) => dark[flake.sprite]?.width > 0));
+  assert.ok(made.every((log) => log.lines === 0 && log.lit === 0), "no drawn crystal lines, no shading on dark paper");
+  assert.ok(made.some((log) => log.arcs >= 6), "larger flakes are bundles of grains");
+  made.length = 0;
+  buildSnowSprites(doc, [163, 185, 214], [255, 255, 255], 2);
+  const specks = FLAKE_TIERS[0][2];
+  assert.ok(made.slice(0, specks).every((log) => log.lit === 0) && made.slice(specks).every((log) => log.lit === 1));
+
+  // Far to near, so blurred near flakes are painted over distant ones.
+  const order = createDrawOrder(createSnowField(createSnowFlakes(), 1440, 900));
+  assert.ok(order.every((p, i) => i === 0 || p.size >= order[i - 1].size));
+
+  assert.deepEqual(parseCssRgb("rgb(134, 144, 155)"), [134, 144, 155]);
+  assert.deepEqual(parseCssRgb("rgba(226, 241, 246, 0.9)"), [226, 241, 246]);
+  assert.deepEqual(parseCssRgb(" #f0ecf9"), [240, 236, 249]);
+  assert.deepEqual(parseCssRgb(""), [238, 243, 250]);
+});
+
+test("snow.css keeps the layer inert, tints it per theme and stops it hard", () => {
   const css = read("src/core/styles/snow.css");
-  const tpl = read("src/core/components/SeasonalSnow.astro");
   const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
-
-  // Anti-slop invariants: zero soap-bubble circles, zero CSS radial bokeh orbs, zero glow box-shadows.
-  assert.doesNotMatch(bare, /border-radius:\s*50%/);
-  assert.doesNotMatch(bare, /radial-gradient/);
-  assert.doesNotMatch(bare, /box-shadow/);
-  // Single canvas element (no CSS keyframe recalc overhead on typing homepage).
-  assert.doesNotMatch(bare, /@keyframes/);
-  assert.match(tpl, /<canvas class="site-snow" data-snow-density=\{density\} aria-hidden="true"><\/canvas>/);
-
-  // Zero [data-theme="blank"] in snow.css or base.css (blank-removable contract).
+  assert.match(read("src/core/components/SeasonalSnow.astro"), /<canvas class="site-snow" data-snow-density=\{density\} aria-hidden="true"><\/canvas>/);
+  assert.doesNotMatch(bare, /@keyframes|border-radius:\s*50%|radial-gradient|box-shadow/);
+  // Removing Blank must not need a change here.
   assert.doesNotMatch(css, /\[data-theme="blank"\]/);
   assert.doesNotMatch(read("src/core/styles/base.css"), /\[data-theme="blank"\]|site-snow/);
 
-  // Layering, containment, dynamic viewport height with fallback, and color token inheritance.
-  const containerBlock = bare.match(/\.site-snow \{[\s\S]*?\n\}/)?.[0] ?? "";
-  assert.match(containerBlock, /--snow-ink:\s*#86909b;/);
-  assert.match(containerBlock, /color:\s*var\(--snow-ink\);/);
-  assert.match(containerBlock, /position:\s*fixed;/);
-  assert.match(containerBlock, /height:\s*100%;/);
-  assert.match(containerBlock, /height:\s*100dvh;/);
-  assert.match(containerBlock, /z-index:\s*35;/);
-  assert.match(containerBlock, /pointer-events:\s*none;/);
-  assert.match(containerBlock, /contain:\s*strict;/);
+  const layer = bare.match(/\.site-snow \{[\s\S]*?\n\}/)?.[0] ?? "";
+  for (const rule of [
+    /color:\s*var\(--snow-ink\);/, /position:\s*fixed;/, /height:\s*100%;\s*height:\s*100lvh;/, /z-index:\s*35;/,
+    /pointer-events:\s*none;/, /contain:\s*strict;/, /--snow-light:\s*#ffffff;/,
+  ]) assert.match(layer, rule);
 
-  // Theme --snow-ink scopes for default light, plain light, default dark, and ema/endfield/arknights light+dark.
-  for (const selector of [
-    /\.site-snow \{/,
-    /html\[data-theme="plain"\] \.site-snow \{/,
-    /html\[data-color-mode="dark"\] \.site-snow \{/,
-    /html\[data-theme="ema"\] \.site-snow \{/,
-    /html\[data-theme="ema"\]\[data-color-mode="dark"\] \.site-snow \{/,
-    /html\[data-theme="endfield"\] \.site-snow \{/,
-    /html\[data-theme="endfield"\]\[data-color-mode="dark"\] \.site-snow \{/,
-    /html\[data-theme="arknights"\] \.site-snow \{/,
-    /html\[data-theme="arknights"\]\[data-color-mode="dark"\] \.site-snow \{/,
-  ]) {
-    assert.match(bare, selector, `missing token scope ${selector}`);
+  // Light paper: a cool shade light enough to be snow. Dark paper: near white and unshaded.
+  const luminance = (hex) => {
+    const [r, g, b] = parseCssRgb(hex);
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  };
+  const inks = [...bare.matchAll(/([^{}]+)\{[^{}]*?--snow-ink:\s*(#[\da-f]{6})/g)].map(([, selector, ink]) => [selector.trim(), ink]);
+  assert.equal(inks.length, 7);
+  for (const [selector, ink] of inks) {
+    const dark = /(?<!:not\()\[data-color-mode="dark"\]/.test(selector);
+    const [r, , b] = parseCssRgb(ink);
+    assert.ok(b > r, `${selector} is cool`);
+    if (dark) assert.ok(luminance(ink) > 0.92, `${selector} ${ink}`);
+    else assert.ok(luminance(ink) > 0.62 && luminance(ink) < 0.78, `${selector} ${ink}`);
   }
-  // Plain Light precedes Default Dark so Plain Dark inherits Default Dark --snow-ink.
-  assert.ok(
-    bare.indexOf('html[data-theme="plain"] .site-snow') < bare.indexOf('html[data-color-mode="dark"] .site-snow'),
-    "Plain Light precedes Default Dark so Plain Dark inherits Default Dark",
-  );
-  assert.match(bare, /\.site-snow\[data-snow-density="article"\] \{ opacity: \.76; \}/);
-  assert.match(bare, /html\[data-theme="plain"\] \.site-snow\[data-snow-density="article"\] \{ opacity: \.72; \}/);
+  assert.match(bare, /html\[data-color-mode="dark"\] \.site-snow \{[^}]*--snow-light:\s*none;/);
 
-  // Hard stops.
   assert.match(bare, /html\[data-motion-paused="true"\] \.site-snow \{ display: none; \}/);
   assert.match(bare, /@media \(prefers-reduced-motion: reduce\) \{ \.site-snow \{ display: none; \} \}/);
   assert.match(bare, /@media \(forced-colors: active\) \{ \.site-snow \{ display: none; \} \}/);
   assert.match(bare, /@media print \{ \.site-snow \{ display: none; \} \}/);
 
-  // Temporary pause button tooltip contract: Blank uses ::before (keeps ::after tap target), Plain uses ::after.
+  // The temporary pause button's tooltip: Blank on ::before (its ::after is the tap area), Plain on ::after.
   assert.match(bare, /\.blank-icon-button\.site-snow-motion::before \{/);
   assert.doesNotMatch(bare, /\.blank-icon-button\.site-snow-motion::after/);
   assert.match(bare, /\.pl-tool\.site-snow-motion::after \{/);
@@ -353,10 +290,11 @@ test("snow.css and SeasonalSnow.astro obey anti-slop, token, layering, dynamic v
 
 test("keepSnowFalling paints frame 0, drives rAF, cancels when paused/reduced/hidden/pagehide, and survives swaps", () => {
   const makeCtx = () => {
-    const calls = { drawImage: 0, clearRect: 0 };
+    const calls = { drawImage: 0, clearRect: 0, drawn: [] };
+    let translate = null;
     return {
       calls,
-      setTransform() {},
+      setTransform(a, b, c, d, e, f) { translate = f || null; },
       scale() {},
       clearRect() { calls.clearRect++; },
       beginPath() {},
@@ -367,7 +305,8 @@ test("keepSnowFalling paints frame 0, drives rAF, cancels when paused/reduced/hi
       fill() {},
       stroke() {},
       createRadialGradient() { return { addColorStop() {} }; },
-      drawImage() { calls.drawImage++; },
+      // Vertical centre of the flake in canvas pixels, whether it was drawn upright or through a transform.
+      drawImage(sprite, x, y, w, h) { calls.drawImage++; calls.drawn.push(translate ?? (y + h / 2) * 2); },
     };
   };
   const makeCanvas = (density = "home") => {
@@ -407,7 +346,8 @@ test("keepSnowFalling paints frame 0, drives rAF, cancels when paused/reduced/hi
       }
       return media;
     },
-    getComputedStyle: () => ({ color: "rgb(240, 236, 249)" }),
+    scrollY: 0,
+    getComputedStyle: () => ({ color: "rgb(240, 236, 249)", getPropertyValue: () => " none" }),
     requestAnimationFrame: (cb) => { const id = ++rafSeq; rafQueue.set(id, cb); return id; },
     cancelAnimationFrame: (id) => { if (rafQueue.delete(id)) cancelled++; },
   });
@@ -417,8 +357,8 @@ test("keepSnowFalling paints frame 0, drives rAF, cancels when paused/reduced/hi
   assert.equal(activeCanvas.height, 1800);
   const frame0Draws = activeCanvas._ctx.calls.drawImage;
   assert.ok(
-    frame0Draws >= Math.floor(SNOW_COUNT.home * 0.8) && frame0Draws <= SNOW_COUNT.home,
-    `draws visible subset (${frame0Draws}/${SNOW_COUNT.home}) synchronously on frame 0 while culling offscreen wings`,
+    frame0Draws >= Math.floor(HOME.count * 0.8) && frame0Draws <= HOME.count,
+    `draws the visible flakes (${frame0Draws} of ${HOME.count}) at once and skips those off screen`,
   );
   assert.equal(rafQueue.size, 1, "schedules rAF when motion is active");
 
@@ -438,6 +378,35 @@ test("keepSnowFalling paints frame 0, drives rAF, cancels when paused/reduced/hi
   doc.documentElement.dataset.motionPaused = "false";
   doc.dispatchEvent(new CustomEvent("site:motion-change", { detail: { paused: false } }));
   assert.equal(rafQueue.size, 1, "unpausing restarts rAF");
+
+  // Scrolling while paused must not be saved up and released as a jump afterwards.
+  const positions = () => activeCanvas._ctx.calls.drawn.splice(0);
+  const nextFrame = (now) => {
+    const [[id, cb]] = [...rafQueue.entries()];
+    rafQueue.delete(id);
+    positions();
+    cb(now);
+    return positions();
+  };
+  const scrollBy = (distance) => { win.scrollY += distance; win.dispatchEvent(new Event("scroll")); };
+  // The nearest flakes are painted last, so the ends of two frames' lists are the same few flakes.
+  const rise = (before, after) => median([1, 2, 3, 4, 5, 6, 7].map((k) => before.at(-k) - after.at(-k)));
+  nextFrame(100);
+  doc.documentElement.dataset.motionPaused = "true";
+  doc.dispatchEvent(new CustomEvent("site:motion-change"));
+  for (let i = 0; i < 10; i++) scrollBy(400);
+  doc.documentElement.dataset.motionPaused = "false";
+  doc.dispatchEvent(new CustomEvent("site:motion-change"));
+  let from = nextFrame(200);
+  assert.ok(rise(from, nextFrame(216)) < 0, "after a pause the snow just goes on falling");
+  // Scrolling the page moves it; a jump to another place does not.
+  scrollBy(300);
+  from = nextFrame(232);
+  assert.ok(rise(from, nextFrame(248)) > 1, "near flakes follow the page");
+  for (let now = 264; now < 2000; now += 16) nextFrame(now);
+  scrollBy(5000);
+  from = nextFrame(2016);
+  assert.ok(rise(from, nextFrame(2032)) < 0, "a jump is not camera movement");
 
   // bfcache pagehide cancels active rAF + pending resize syncRafId and clears backing store; pageshow resumes cleanly.
   win.dispatchEvent(new Event("resize"));

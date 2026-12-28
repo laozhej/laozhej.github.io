@@ -5,8 +5,8 @@
 // outside in their own outline (each corner's radius, only the line piece of a link that wraps, the tilt of a
 // tilted control), shrinks to a small faint ring over text and fields so it never covers what is being read,
 // fades after a pause and gives one short ripple on click. It runs only where a mouse or trackpad is the primary
-// pointer, never for touch or pen, and stays off while motion is paused (the header button) or the system asks
-// for reduced motion. The console's switch turns it off; the visitor's choice is remembered, the default is on.
+// pointer, never for touch or pen, and follows the effective site motion setting.
+// The console's switch turns it off; the visitor's choice is remembered, the default is on.
 //
 // Keeping it light: input handlers only note the pointer and ask for one animation frame. Each frame reads first
 // (at most one hit test, one measurement of the wrapped control and a few cached text boxes) and then writes
@@ -159,7 +159,7 @@ function createRing(doc, win) {
   // Events carry their time on the same clock; reading it is free.
   const stamp = (event) => (event?.timeStamp > 0 ? event.timeStamp : now());
   const reduced = () => reducedQuery.matches;
-  const paused = () => reduced() || root.dataset.motionPaused === 'true';
+  const paused = () => root.dataset.motionPaused === 'true';
   const style = (element) => win.getComputedStyle(element);
 
   let alive = true, wanted = readRingChoice(win), running = false, page = null, navigating = false;
@@ -525,7 +525,7 @@ function createRing(doc, win) {
     if (stateLabel) stateLabel.textContent = wanted ? stateLabel.dataset.on : stateLabel.dataset.off;
     if (card) card.hidden = !fine.matches;
     if (status) {
-      const reason = reduced() ? status.dataset.reduced : paused() ? status.dataset.paused : '';
+      const reason = !paused() ? '' : reduced() ? status.dataset.reduced : status.dataset.paused;
       status.textContent = reason ?? '';
       status.hidden = !reason;
     }

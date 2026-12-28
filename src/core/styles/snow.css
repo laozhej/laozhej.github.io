@@ -39,11 +39,10 @@ html[data-motion-paused="true"] .site-snow { display: none; }
 @media (forced-colors: active) { .site-snow { display: none; } }
 @media print { .site-snow { display: none; } }
 
-/* Temporary motion pause/play button in Blank and Plain headers while SEASONAL_SNOW_ENABLED is on.
+/* Motion pause/play button in Blank and Plain headers.
    Blank styles its tooltip on ::before so journal.css's ::after 44px tap target stays untouched;
    Plain's .pl-tool is already 44x44px and styles its tooltip on ::after. */
 .site-snow-motion { position: relative; }
-.site-snow-motion[aria-disabled="true"] { cursor: default; color: var(--blank-muted); }
 .blank-icon-button.site-snow-motion::before {
   content: attr(aria-label);
   position: absolute;

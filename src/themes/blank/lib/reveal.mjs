@@ -26,8 +26,7 @@ export function mountBlankReveal(doc, win) {
   const main = doc.querySelector("#blank-main, main");
   if (!main || !("IntersectionObserver" in win)) return () => {};
   const html = doc.documentElement;
-  const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
-  const still = () => reduced.matches || html.dataset.motionPaused === "true";
+  const still = () => html.dataset.motionPaused === "true";
   const running = new Set();
   const observer = new win.IntersectionObserver((entries) => {
     let order = 0;
@@ -53,12 +52,10 @@ export function mountBlankReveal(doc, win) {
   // Pausing motion stops anything still rising; the element is then simply where it belongs.
   const stop = () => { if (still()) { running.forEach((animation) => animation.cancel()); running.clear(); } };
   doc.addEventListener("site:motion-change", stop);
-  reduced.addEventListener?.("change", stop);
   return () => {
     observer.disconnect();
     running.forEach((animation) => animation.cancel());
     running.clear();
     doc.removeEventListener("site:motion-change", stop);
-    reduced.removeEventListener?.("change", stop);
   };
 }

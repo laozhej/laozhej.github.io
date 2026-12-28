@@ -1,6 +1,5 @@
 // Site-wide seasonal snowfall, the same weather on all five themes.
-// Flip SEASONAL_SNOW_ENABLED to false after the holidays to remove the snow layer
-// (and Blank's and Plain's temporary header pause button) in one line.
+// Flip SEASONAL_SNOW_ENABLED to false after the holidays to remove the snow layer.
 //
 // This file owns the fixed <canvas class="site-snow"> (SeasonalSnow.astro, snow.css), the frame loop and the page
 // lifecycle. What the snow looks like and how it moves is in snow-field.mjs.
@@ -26,7 +25,7 @@ export function keepSnowFalling(doc, win = doc?.defaultView ?? globalThis) {
     const never = { matches: false, addEventListener() {}, removeEventListener() {} };
     try { return win.matchMedia?.(query) ?? never; } catch { return never; }
   };
-  const stops = [match("(prefers-reduced-motion: reduce)"), match("(forced-colors: active)"), match("print")];
+  const stops = [match("(forced-colors: active)"), match("print")];
 
   let canvas = null;
   let context = null;

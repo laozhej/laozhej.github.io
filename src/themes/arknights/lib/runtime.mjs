@@ -1,6 +1,6 @@
 // The Arknights theme's page enhancements. Each answers something the reader does (opening a page, scrolling to another
 // sector, pointing at the board, changing page, switching the colour mode) and leaves the page exactly as it was when
-// motion is paused or the system asks for less. The page is complete without it.
+// motion is paused. The page is complete without it.
 
 const CUT = "cubic-bezier(.65,0,.35,1)";
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -130,9 +130,8 @@ function installPaging(doc, win, moving) {
 
 export function mountArknights(doc, win) {
   const html = doc.documentElement;
-  const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
   const fine = win.matchMedia("(hover: hover) and (pointer: fine)");
-  const moving = () => html.dataset.motionPaused !== "true" && !reduced.matches;
+  const moving = () => html.dataset.motionPaused !== "true";
   const cleanups = [];
   const on = (target, type, handler, options) => {
     if (!target) return;
@@ -242,7 +241,8 @@ export function mountArknights(doc, win) {
     arrivals = null;
     for (const sector of armed.splice(0)) delete sector.dataset.akArmed;
   };
-  if (moving() && sectors.length && "IntersectionObserver" in win) {
+  const arm = () => {
+    if (arrivals || !moving() || !sectors.length || !("IntersectionObserver" in win)) return;
     arrivals = new win.IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -251,12 +251,15 @@ export function mountArknights(doc, win) {
       }
     }, { rootMargin: "0px 0px -22% 0px" });
     for (const sector of sectors) {
-      if ("akEnter" in sector.dataset || sector.getBoundingClientRect().top < win.innerHeight - 40) continue;
+      if ("akShown" in sector.dataset || "akEnter" in sector.dataset || sector.getBoundingClientRect().top < win.innerHeight - 40) continue;
       sector.dataset.akArmed = "";
       armed.push(sector);
       arrivals.observe(sector);
     }
-    cleanups.push(disarm);
+  };
+  arm();
+  cleanups.push(disarm);
+  if (sectors.length) {
     // Focus reaching a sector that has not arrived yet (the keyboard) shows it as it is, without the entrance, so what
     // holds focus is never clipped.
     on(doc, "focusin", (event) => {
@@ -550,7 +553,7 @@ export function mountArknights(doc, win) {
   // 7. Motion paused: whatever is running shows its final state at once, sectors not yet reached are simply there, and
   // the board's cells go back to their places.
   on(doc, "site:motion-change", () => {
-    if (moving()) return;
+    if (moving()) return arm();
     restoreLabels();
     number?.classList.remove("is-turning");
     if (shown >= 0 && word) { win.cancelAnimationFrame(decoding); decoding = 0; word.textContent = sectors[shown]?.dataset.akWord ?? word.textContent; }

@@ -99,9 +99,9 @@ test("sectors below the first screen wait for the reader, and nothing waits with
   const running = [...arrivals.matchAll(/html:not\(\[data-motion-paused="true"\]\) \[data-ak-shown\]([^{]+)\{ animation-play-state:running; \}/g)].map((m) => m[1]).join(" ");
   for (const part of [".ak-head", ".ak-head-no", ".ak-lede", ".ak-log>li", ".ak-projects>li", ".ak-panels>li", ".ak-signals>div", ">.ak-ghost::before"]) assert.ok(running.includes(part), part);
   // The runtime arms only sectors that start below the window, never the first, and lets go of all of them when motion stops.
-  assert.match(runtime, /if \("akEnter" in sector\.dataset \|\| sector\.getBoundingClientRect\(\)\.top < win\.innerHeight - 40\) continue;/);
-  assert.match(runtime, /if \(moving\(\) && sectors\.length && "IntersectionObserver" in win\) \{/);
-  assert.match(runtime, /on\(doc, "site:motion-change", \(\) => \{\s*if \(moving\(\)\) return;[\s\S]*?disarm\(\);/);
+  assert.match(runtime, /if \("akShown" in sector\.dataset \|\| "akEnter" in sector\.dataset \|\| sector\.getBoundingClientRect\(\)\.top < win\.innerHeight - 40\) continue;/);
+  assert.match(runtime, /if \(arrivals \|\| !moving\(\) \|\| !sectors\.length \|\| !\("IntersectionObserver" in win\)\) return;/);
+  assert.match(runtime, /on\(doc, "site:motion-change", \(\) => \{\s*if \(moving\(\)\) return arm\(\);[\s\S]*?disarm\(\);/);
   // Focus never lands on a part still waiting: a sector reached by the keyboard is simply shown.
   assert.match(runtime, /on\(doc, "focusin", \(event\) => \{\s*const sector = event\.target\?\.closest\?\.\("\[data-ak-armed\]:not\(\[data-ak-shown\]\)"\);/);
   // Every entry knows its place for the stagger.
@@ -207,7 +207,7 @@ test("the footer links light in the signal and decode on pointing or keyboard fo
   // and the names announced come from aria-label, never from the label being decoded.
   assert.match(runtime, /if \(event\.pointerType === "touch" \|\| !fine\.matches\) return;/);
   assert.match(runtime, /keyboard = link\.matches\(":focus-visible"\)/);
-  assert.match(runtime, /if \(moving\(\)\) return;\s*restoreLabels\(\);/);
+  assert.match(runtime, /if \(moving\(\)\) return arm\(\);\s*restoreLabels\(\);/);
   assert.match(runtime, /cleanups\.push\(restoreLabels\);/);
   // Every footer link decodes, the section links included; those are named by their text, so while the runtime is mounted
   // they carry the same text as an aria-label, and a screen reader never hears a label mid-decode.

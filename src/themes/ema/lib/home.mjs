@@ -14,15 +14,13 @@ export function mountEmaHome(document, window) {
   const $ = (selector) => root.querySelector(selector);
   const $$ = (selector) => [...root.querySelectorAll(selector)];
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const desktop = window.matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)');
   const removers = [];
   const animations = new Set();
-  let disposed = false, pageSuspended = false, userPaused = false;
+  let disposed = false, pageSuspended = false;
   let scrollFrame = 0, heroVisible = true;
-  try { userPaused = window.localStorage.getItem('ema-home-motion-paused') === 'true'; } catch (_) {}
-  const motionPaused = () => document.documentElement?.dataset.motionPaused === 'true' || userPaused || reduced.matches;
+  const motionPaused = () => document.documentElement?.dataset.motionPaused === 'true';
   const suspended = () => document.hidden || pageSuspended;
   const canAnimate = () => !disposed && !motionPaused() && !suspended();
   function listen(target, event, handler, options) {
@@ -185,14 +183,11 @@ export function mountEmaHome(document, window) {
     frames.refresh();
     updateScroll();
   }
-  listen(document, 'site:motion-change', (event) => {
-    userPaused = Boolean(event.detail?.userPaused);
-    refreshMotion();
-  });
+  listen(document, 'site:motion-change', refreshMotion);
   listen(window, 'scroll', scheduleScroll, { passive: true });
   listen(window, 'resize', scheduleScroll, { passive: true });
   listen(document, 'visibilitychange', refreshMotion);
-  [reduced, fine, desktop].forEach((query) => listen(query, 'change', refreshMotion));
+  [fine, desktop].forEach((query) => listen(query, 'change', refreshMotion));
   function cleanup() {
     if (disposed) return;
     disposed = true;

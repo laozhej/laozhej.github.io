@@ -118,7 +118,6 @@ html[data-color-mode="dark"] body[data-ema] ::selection { background:var(--ema-p
 .ema-header .ema-settings-toggle {display:none;}
 .ema-motion-toggle::after {content:attr(aria-label);position:absolute;top:calc(100% + 9px);right:0;width:max-content;max-width:min(240px,calc(100vw - 32px));padding:6px 10px;border-radius:6px;background:var(--blank-ink);color:var(--blank-paper);font-size:var(--blank-fs-xs, 12px);line-height:1.6;white-space:normal;pointer-events:none;visibility:hidden;}
 .ema-motion-toggle:focus-visible::after {visibility:visible;}
-.ema-motion-toggle[aria-disabled="true"] {cursor:default;color:var(--blank-muted);}
 .ema-header .site-language-menu>summary {min-height:40px;border:1px solid var(--ema-glass-line);border-radius:var(--ema-r-pill);background:var(--ema-glass);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);}
 .ema-header .site-language-options {background:var(--ema-card);border-radius:var(--ema-r-md);box-shadow:var(--ema-shadow-panel);}
 html[data-theme="ema"] {--ema-glass:color-mix(in srgb,var(--ema-card) 70%,transparent);--ema-glass-line:color-mix(in srgb,var(--ema-line-strong) 62%,#fff);}

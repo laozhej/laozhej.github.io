@@ -441,10 +441,10 @@ test("keepSnowFalling paints frame 0, drives rAF, cancels when paused/reduced/hi
   assert.equal(activeCanvas.width, 1440, "DPR change 2 -> 1 resizes backing store cleanly");
   assert.equal(activeCanvas.height, 900);
 
-  // Reduced motion cancels rAF immediately.
+  // Forced colors and print still cancel rAF independently of motion.
   media.matches = true;
   media.dispatchEvent(new Event("change"));
-  assert.equal(rafQueue.size, 0, "reduced motion cancels rAF");
+  assert.equal(rafQueue.size, 0, "forced colors and print cancel rAF");
 
   // Absent canvas gracefully no-ops.
   media.matches = false;
@@ -486,7 +486,7 @@ test("all five layouts mount SeasonalSnow, SiteNavigation installs snow engine, 
   assert.match(ema, /\{!\(SEASONAL_SNOW_ENABLED && EMA_SNOW_REPLACES_PETALS\) && \(/);
   assert.match(ema, /<div class="ema-sakura" aria-hidden="true">\{emaPetals\(\)\.map\(/);
 
-  // Blank & Plain gate their temporary header pause buttons on SEASONAL_SNOW_ENABLED.
+  // Blank and Plain keep their motion buttons outside the snow season.
   for (const [file, cls] of [
     ["src/themes/blank/layouts/BlankLayout.astro", "blank-icon-button blank-theme-trigger site-snow-motion"],
     ["src/themes/plain/layouts/PlainLayout.astro", "pl-tool site-snow-motion"],
@@ -494,9 +494,10 @@ test("all five layouts mount SeasonalSnow, SiteNavigation installs snow engine, 
     const src = read(file);
     assert.match(
       src,
-      new RegExp(`\\{SEASONAL_SNOW_ENABLED && <button class="${cls}"[^>]*data-motion-toggle[^>]*data-motion-pause=\\{t\\("ema\\.motion\\.pause"\\)\\}`),
+      new RegExp(`<button class="${cls}"[^>]*data-motion-toggle[^>]*data-motion-pause=\\{t\\("ema\\.motion\\.pause"\\)\\}`),
       file,
     );
+    assert.doesNotMatch(src, /SEASONAL_SNOW_ENABLED/, file);
     assert.match(src, /tabler:player-pause/, file);
     assert.match(src, /tabler:player-play/, file);
   }
@@ -516,6 +517,7 @@ test("site:motion-toggle works through motion.mjs and Command Palette even with 
     localStorage: {
       getItem: (k) => values.get(k) ?? null,
       setItem: (k, v) => values.set(k, String(v)),
+      removeItem: (k) => values.delete(k),
     },
     setTimeout: (fn) => { fn(); return 1; },
     clearTimeout() {},
@@ -624,11 +626,12 @@ test("site:motion-toggle works through motion.mjs and Command Palette even with 
   media.dispatchEvent(new Event("change"));
   assert.equal(doc.documentElement.dataset.motionPaused, "true");
   doc.dispatchEvent(new Event("site:motion-toggle"));
-  assert.equal(values.get(MOTION_STORAGE_KEY), "false", "reduced motion blocks manual toggle");
+  assert.equal(values.get(MOTION_STORAGE_KEY), "play", "manual play overrides the browser request");
+  assert.equal(doc.documentElement.dataset.motionPaused, "false");
 
   stopCmdk();
   stopMotion();
   media.matches = false;
   doc.dispatchEvent(new Event("site:motion-toggle"));
-  assert.equal(values.get(MOTION_STORAGE_KEY), "false", "cleanup removed site:motion-toggle listener");
+  assert.equal(values.get(MOTION_STORAGE_KEY), "play", "cleanup removed site:motion-toggle listener");
 });

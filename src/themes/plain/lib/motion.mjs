@@ -1,7 +1,7 @@
 // Shared by the theme's modules: whether things may move, and the curve for things that fly.
 export const FLY = "cubic-bezier(.32, .72, 0, 1)";
 export const OUT = "cubic-bezier(.23, 1, .32, 1)";
-export const still = (doc, win) => doc.documentElement.dataset.motionPaused === "true" || Boolean(win.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+export const still = (doc) => doc.documentElement.dataset.motionPaused === "true";
 export const withMouse = (win) => Boolean(win.matchMedia?.("(hover: hover) and (pointer: fine)").matches);
 /** Adds listeners and returns a function that removes them all. */
 export function listeners() {

@@ -538,3 +538,14 @@ test("every Sakura Archive page renders the ring's switch", () => {
     assert.doesNotMatch(readFileSync(new URL(`../src/themes/ema/pages/${name}.astro`, import.meta.url), "utf8"), /cursorRing/);
   }
 });
+
+test("manual play restores the ring and clears the reduced-motion notice", () => {
+  const p = page({ reduced: true });
+  p.html.dataset.motionPaused = "false";
+  p.doc.dispatchEvent(new Event("site:motion-change"));
+  p.move(50, 60);
+  assert.ok(p.ring());
+  assert.equal(p.status.hidden, true);
+  assert.equal(p.status.textContent, "");
+  p.cleanup();
+});

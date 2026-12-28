@@ -107,7 +107,6 @@ body[data-endfield] ::selection { background:var(--ef-signal); color:var(--ef-on
 .ef-header .site-language-options a[aria-current] { background:var(--ef-signal); color:var(--ef-on-signal); }
 .ef-motion-toggle::after { content:attr(aria-label); position:absolute; top:calc(100% + 10px); right:0; z-index:2; width:max-content; max-width:min(240px,calc(100vw - 32px)); padding:6px 10px; background:var(--ef-ink); color:var(--ef-paper); font:400 12px/1.6 var(--ef-text); letter-spacing:0; white-space:normal; pointer-events:none; visibility:hidden; }
 .ef-motion-toggle:focus-visible::after { visibility:visible; }
-.ef-motion-toggle[aria-disabled="true"] { cursor:default; color:var(--ef-ink-2); }
 @media(hover:hover) and (pointer:fine) { .ef-motion-toggle:hover::after { visibility:visible; } }
 /* Credits and 404: this box has no gutters of its own, so its width is the content's. */
 .ef-content { --blank-width:clamp(1180px,100vw - 420px,1360px); padding-top:101px; }

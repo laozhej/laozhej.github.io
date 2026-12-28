@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { installNavigationLifecycle } from "../src/core/navigation/lifecycle.mjs";
-import { mountMotionPreference, MOTION_STORAGE_KEY } from "../src/core/preferences/motion.mjs";
+import { mountMotionPreference, motionIsPaused, MOTION_STORAGE_KEY } from "../src/core/preferences/motion.mjs";
 
 const node = (extra = {}) => Object.assign(new EventTarget(), {
   dataset: {}, attributes: {}, hidden: true,
@@ -17,6 +17,7 @@ function environment({ paused = false, reduced = false, blocked = false } = {}) 
     matchMedia: () => media,
     localStorage: {
       getItem(key) { if (blocked) throw new Error("Blocked"); return values.get(key); },
+      removeItem(key) { if (blocked) throw new Error("Blocked"); values.delete(key); },
       setItem(key, value) { if (blocked) throw new Error("Blocked"); values.set(key, value); },
     },
   });
@@ -169,17 +170,58 @@ test("the shared motion button keeps icons, broadcasts changes, and cleans up", 
   restore();
 });
 
-test("reduced motion overrides pause without replacing the saved manual preference", () => {
+test("browser reduction pauses by default, but the button can opt in and return to following it", () => {
   const p = environment({ reduced: true });
   const cleanup = mountMotionPreference(p.doc, p.win);
   assert.equal(p.button.title, "系统减少动态");
-  assert.equal(p.button.attributes["aria-disabled"], "true");
+  assert.notEqual(p.button.attributes["aria-disabled"], "true");
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "true");
+  assert.equal(p.values.get(MOTION_STORAGE_KEY), "false", "a legacy resume does not force motion");
   p.button.dispatchEvent(new Event("click"));
-  assert.equal(p.values.get(MOTION_STORAGE_KEY), "false");
+  assert.equal(p.values.get(MOTION_STORAGE_KEY), "play");
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "false");
+  assert.equal(p.button.title, "暂停动效");
+  assert.equal(p.button.attributes["aria-pressed"], "false");
+  assert.equal(motionIsPaused(p.win), false);
+  cleanup();
+
+  const stop = mountMotionPreference(p.doc, p.win);
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "false");
+  p.button.dispatchEvent(new Event("click"));
+  assert.equal(p.values.has(MOTION_STORAGE_KEY), false);
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "true");
   p.media.matches = false;
   p.media.dispatchEvent(new Event("change"));
   assert.equal(p.doc.documentElement.dataset.motionPaused, "false");
   assert.equal(p.button.title, "暂停动效");
+  stop();
+});
+
+test("changing the browser, another tab or restoring a page updates the effective preference", () => {
+  const p = environment();
+  p.values.clear();
+  const stop = mountMotionPreference(p.doc, p.win);
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "false");
+  p.media.matches = true;
+  p.media.dispatchEvent(new Event("change"));
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "true");
+  p.values.set(MOTION_STORAGE_KEY, "play");
+  p.win.dispatchEvent(Object.assign(new Event("storage"), { key: MOTION_STORAGE_KEY }));
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "false");
+  p.values.clear();
+  p.win.dispatchEvent(new Event("pageshow"));
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "true");
+  stop();
+});
+
+test("a manual opt-in works across Astro navigation when browser storage is blocked", () => {
+  const p = environment({ blocked: true, reduced: true });
+  const stop = mountMotionPreference(p.doc, p.win);
+  p.button.dispatchEvent(new Event("click"));
+  stop();
+  const cleanup = mountMotionPreference(p.doc, p.win);
+  assert.equal(motionIsPaused(p.win), false);
+  assert.equal(p.doc.documentElement.dataset.motionPaused, "false");
   cleanup();
 });
 

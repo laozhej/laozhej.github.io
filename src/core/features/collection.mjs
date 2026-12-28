@@ -142,7 +142,6 @@ export function mountCollection(root, win) {
     typeof doc.startViewTransition === "function" &&
     html.dataset?.motionPaused !== "true" &&
     html.dataset?.theme !== "endfield" &&
-    !win.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches &&
     !html.classList?.contains("site-filtering") &&
     !html.hasAttribute?.("data-shelf-swap")
   );

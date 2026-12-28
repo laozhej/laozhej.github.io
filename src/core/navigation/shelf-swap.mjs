@@ -45,7 +45,7 @@ export function installShelfSwap(doc, win) {
   let traverse = false;
   let before = null;
   const clear = () => { delete html().dataset.shelfSwap; delete html().dataset.shelfJump; };
-  const moving = () => !motionIsPaused(win) && !win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const moving = () => !motionIsPaused(win);
   // Where a shelf should start in the window: under the sticky sidebar, or (where the sidebar does not stick, on phones)
   // below the fixed header, as far down as the theme's own scroll padding.
   const offsetOf = (side) => {

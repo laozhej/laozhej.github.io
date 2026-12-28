@@ -51,7 +51,7 @@ export const emaMessages = {
     "ema.motion.pause": "暂停动效",
     "ema.motion.short": "动效",
     "ema.motion.resume": "启用动效",
-    "ema.motion.reduced": "动效：系统已开启减少动态，页面保持静态展示",
+    "ema.motion.reduced": "动效已按浏览器偏好暂停，点击开启",
     "ema.about.profile": "站主资料卡",
     "ema.about.kicker": "BEHIND THE ARCHIVE / 档案背后",
     "ema.about.status": "CURRENT STATUS / 现在",
@@ -95,7 +95,7 @@ export const emaMessages = {
     "ema.ring.off": "关",
     "ema.ring.note": "细圈跟随鼠标或触控板的指针，靠近按钮时环住它；系统指针照常显示。",
     "ema.ring.paused": "动效已暂停，光圈暂不显示。",
-    "ema.ring.reduced": "系统已开启减少动态，光圈不会显示。"
+    "ema.ring.reduced": "浏览器偏好减少动态，开启动效后可显示光圈。"
   },
   "zh-TW": {
     "ema.frames.label": "艾瑪的小劇場",
@@ -149,7 +149,7 @@ export const emaMessages = {
     "ema.motion.pause": "暫停動態效果",
     "ema.motion.short": "動態效果",
     "ema.motion.resume": "啟用動態效果",
-    "ema.motion.reduced": "動態效果：系統已開啟「減少動態效果」，頁面保持靜態顯示",
+    "ema.motion.reduced": "動態效果已依瀏覽器偏好暫停，點選開啟",
     "ema.about.profile": "站長資料卡",
     "ema.about.status": "CURRENT STATUS / 現在",
     "ema.about.letterKicker": "DEAR READER / 給來訪的你",
@@ -192,7 +192,7 @@ export const emaMessages = {
     "ema.ring.off": "關",
     "ema.ring.note": "細圈跟著滑鼠或觸控式軌跡板的游標移動，靠近按鈕時會圈住它；系統游標照常顯示。",
     "ema.ring.paused": "動態效果已暫停，光圈暫不顯示。",
-    "ema.ring.reduced": "系統已開啟「減少動態效果」，不會顯示光圈。",
+    "ema.ring.reduced": "瀏覽器偏好減少動態效果，開啟動態效果後即可顯示光圈。",
   },
   ja: {
     "ema.frames.label": "エマの小さな劇場",
@@ -245,7 +245,7 @@ export const emaMessages = {
     "ema.motion.pause": "動きを止める",
     "ema.motion.short": "動き",
     "ema.motion.resume": "動きを再開",
-    "ema.motion.reduced": "動き：システムの設定に合わせ、動きを抑えて表示しています",
+    "ema.motion.reduced": "動きはブラウザーの設定により停止中です。クリックして再開",
     "ema.about.profile": "プロフィールカード",
     "ema.about.kicker": "BEHIND THE ARCHIVE / アーカイブの裏側",
     "ema.about.status": "CURRENT STATUS / いま",
@@ -289,7 +289,7 @@ export const emaMessages = {
     "ema.ring.off": "オフ",
     "ema.ring.note": "マウスやトラックパッドのポインタに細いリングが付いて動き、ボタンに近づくと囲みます。通常のカーソルはそのまま表示されます。",
     "ema.ring.paused": "動きを止めているため、リングは表示されません。",
-    "ema.ring.reduced": "システムの設定で動きを減らしているため、リングは表示されません。"
+    "ema.ring.reduced": "ブラウザーの設定で動きを抑えています。動きを再開するとリングが表示されます。"
   },
   en: {
     "ema.frames.label": "A little scene with Ema",
@@ -342,7 +342,7 @@ export const emaMessages = {
     "ema.motion.pause": "Pause motion",
     "ema.motion.short": "Motion",
     "ema.motion.resume": "Resume motion",
-    "ema.motion.reduced": "Motion: reduced motion is enabled in your system; the page stays still",
+    "ema.motion.reduced": "Motion paused by browser preference. Click to enable",
     "ema.about.profile": "Profile card",
     "ema.about.kicker": "BEHIND THE ARCHIVE",
     "ema.about.status": "CURRENT STATUS",
@@ -386,6 +386,6 @@ export const emaMessages = {
     "ema.ring.off": "Off",
     "ema.ring.note": "A thin ring follows your mouse or trackpad pointer and wraps buttons as you near them; your usual pointer stays visible.",
     "ema.ring.paused": "Motion is paused, so the ring is hidden.",
-    "ema.ring.reduced": "Reduced motion is enabled in your system, so the ring stays hidden."
+    "ema.ring.reduced": "Your browser requests reduced motion. Enable motion to show the ring."
   }
 } as const;
